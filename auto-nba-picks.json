@@ -2,7 +2,7 @@
   "sport": "NBA",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-11-28T03:56:51Z",
+  "lastUpdated": "2026-11-28T13:07:31Z",
   "picks": [
     {
       "id": "nba-auto-401909088",
@@ -8299,14 +8299,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-27T12:34:15Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 116,
         "opponentPoints": 112
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Dallas Mavericks 11, Phoenix Suns 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Dallas Mavericks 11, Phoenix Suns 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 109,
+        "opponentPoints": 113
+      },
+      "resultVerifiedOn": "2026-11-28",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401909333",
@@ -8323,14 +8329,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-27T12:34:15Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 115,
         "opponentPoints": 110
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Los Angeles Lakers 10, San Antonio Spurs 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Los Angeles Lakers 10, San Antonio Spurs 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 99,
+        "opponentPoints": 96
+      },
+      "resultVerifiedOn": "2026-11-28",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401909334",
@@ -8347,14 +8359,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-27T12:34:15Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 117,
         "opponentPoints": 115
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Denver Nuggets 10, Utah Jazz 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Denver Nuggets 10, Utah Jazz 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 120,
+        "opponentPoints": 107
+      },
+      "resultVerifiedOn": "2026-11-28",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401909335",
@@ -8371,14 +8389,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-27T12:34:15Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 117,
         "opponentPoints": 112
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New Orleans Pelicans 12, LA Clippers 10. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New Orleans Pelicans 12, LA Clippers 10. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 104,
+        "opponentPoints": 105
+      },
+      "resultVerifiedOn": "2026-11-28",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401909336",
@@ -8395,14 +8419,140 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-27T12:34:15Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 115,
         "opponentPoints": 108
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Golden State Warriors 10, Portland Trail Blazers 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Golden State Warriors 10, Portland Trail Blazers 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 116,
+        "opponentPoints": 94
+      },
+      "resultVerifiedOn": "2026-11-28",
+      "resultSource": "ESPN public scoreboard"
+    },
+    {
+      "id": "nba-auto-401910046",
+      "sport": "NBA",
+      "gameId": "401910046",
+      "date": "2026-11-28",
+      "dateUTC": "2026-11-28T22:00Z",
+      "team": "Orlando Magic",
+      "opponent": "Washington Wizards",
+      "away": "Orlando Magic",
+      "home": "Washington Wizards",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-11-28T13:07:31Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamPoints": 115,
+        "opponentPoints": 114
+      },
+      "modelVersion": "score-form-v1",
+      "risk": "MODEL ESTIMATE",
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Orlando Magic 10, Washington Wizards 12. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+    },
+    {
+      "id": "nba-auto-401910047",
+      "sport": "NBA",
+      "gameId": "401910047",
+      "date": "2026-11-28",
+      "dateUTC": "2026-11-28T23:00Z",
+      "team": "Charlotte Hornets",
+      "opponent": "Brooklyn Nets",
+      "away": "Brooklyn Nets",
+      "home": "Charlotte Hornets",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-11-28T13:07:31Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamPoints": 116,
+        "opponentPoints": 109
+      },
+      "modelVersion": "score-form-v1",
+      "risk": "MODEL ESTIMATE",
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Brooklyn Nets 11, Charlotte Hornets 9. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+    },
+    {
+      "id": "nba-auto-401910048",
+      "sport": "NBA",
+      "gameId": "401910048",
+      "date": "2026-11-28",
+      "dateUTC": "2026-11-29T01:00Z",
+      "team": "Chicago Bulls",
+      "opponent": "Indiana Pacers",
+      "away": "Indiana Pacers",
+      "home": "Chicago Bulls",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-11-28T13:07:31Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamPoints": 118,
+        "opponentPoints": 114
+      },
+      "modelVersion": "score-form-v1",
+      "risk": "MODEL ESTIMATE",
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Indiana Pacers 11, Chicago Bulls 11. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+    },
+    {
+      "id": "nba-auto-401910049",
+      "sport": "NBA",
+      "gameId": "401910049",
+      "date": "2026-11-28",
+      "dateUTC": "2026-11-29T01:00Z",
+      "team": "Oklahoma City Thunder",
+      "opponent": "Milwaukee Bucks",
+      "away": "Oklahoma City Thunder",
+      "home": "Milwaukee Bucks",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-11-28T13:07:31Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamPoints": 115,
+        "opponentPoints": 112
+      },
+      "modelVersion": "score-form-v1",
+      "risk": "MODEL ESTIMATE",
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Oklahoma City Thunder 12, Milwaukee Bucks 13. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+    },
+    {
+      "id": "nba-auto-401910050",
+      "sport": "NBA",
+      "gameId": "401910050",
+      "date": "2026-11-28",
+      "dateUTC": "2026-11-29T01:30Z",
+      "team": "Houston Rockets",
+      "opponent": "Philadelphia 76ers",
+      "away": "Philadelphia 76ers",
+      "home": "Houston Rockets",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-11-28T13:07:31Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamPoints": 117,
+        "opponentPoints": 113
+      },
+      "modelVersion": "score-form-v1",
+      "risk": "MODEL ESTIMATE",
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Philadelphia 76ers 12, Houston Rockets 11. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
     }
   ]
 }
