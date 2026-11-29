@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-11-28T18:55:50Z",
+  "generatedAt": "2026-11-29T00:37:07Z",
   "date": "2026-11-28",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -9,72 +9,72 @@
       "dateUTC": "2026-11-28T21:00Z",
       "away": "Montreal Canadiens",
       "home": "Vegas Golden Knights",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "6"
     },
     {
       "id": "401892811",
       "dateUTC": "2026-11-28T23:00Z",
       "away": "Tampa Bay Lightning",
       "home": "Florida Panthers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "2",
+      "homeScore": "1"
     },
     {
       "id": "401892812",
       "dateUTC": "2026-11-29T00:00Z",
       "away": "Nashville Predators",
       "home": "Detroit Red Wings",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "2",
+      "homeScore": "0"
     },
     {
       "id": "401892813",
       "dateUTC": "2026-11-29T00:00Z",
       "away": "Winnipeg Jets",
       "home": "New Jersey Devils",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "2"
     },
     {
       "id": "401892814",
       "dateUTC": "2026-11-29T00:00Z",
       "away": "Calgary Flames",
       "home": "New York Rangers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "0"
     },
     {
       "id": "401892815",
       "dateUTC": "2026-11-29T00:00Z",
       "away": "Toronto Maple Leafs",
       "home": "Pittsburgh Penguins",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "0"
     },
     {
       "id": "401892816",
       "dateUTC": "2026-11-29T00:00Z",
       "away": "Ottawa Senators",
       "home": "Carolina Hurricanes",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "2"
     },
     {
       "id": "401892817",
       "dateUTC": "2026-11-29T00:00Z",
       "away": "Washington Capitals",
       "home": "St. Louis Blues",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "1",
+      "homeScore": "1"
     },
     {
       "id": "401892818",
