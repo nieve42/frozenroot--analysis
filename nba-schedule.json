@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-11-29T02:10:23Z",
+  "generatedAt": "2026-11-29T03:06:33Z",
   "date": "2026-11-28",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -27,18 +27,18 @@
       "dateUTC": "2026-11-29T01:00Z",
       "away": "Indiana Pacers",
       "home": "Chicago Bulls",
-      "status": "Halftime",
-      "awayScore": "58",
-      "homeScore": "50"
+      "status": "In Progress",
+      "awayScore": "95",
+      "homeScore": "91"
     },
     {
       "id": "401910049",
       "dateUTC": "2026-11-29T01:00Z",
       "away": "Oklahoma City Thunder",
       "home": "Milwaukee Bucks",
-      "status": "Halftime",
-      "awayScore": "64",
-      "homeScore": "58"
+      "status": "In Progress",
+      "awayScore": "103",
+      "homeScore": "105"
     },
     {
       "id": "401910050",
@@ -46,8 +46,8 @@
       "away": "Philadelphia 76ers",
       "home": "Houston Rockets",
       "status": "In Progress",
-      "awayScore": "26",
-      "homeScore": "38"
+      "awayScore": "70",
+      "homeScore": "85"
     }
   ]
 }
