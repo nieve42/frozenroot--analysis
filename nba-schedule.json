@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-11-28T20:58:41Z",
+  "generatedAt": "2026-11-29T02:10:23Z",
   "date": "2026-11-28",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -9,45 +9,45 @@
       "dateUTC": "2026-11-28T22:00Z",
       "away": "Orlando Magic",
       "home": "Washington Wizards",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "Final",
+      "awayScore": "116",
+      "homeScore": "91"
     },
     {
       "id": "401910047",
       "dateUTC": "2026-11-28T23:00Z",
       "away": "Brooklyn Nets",
       "home": "Charlotte Hornets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "Final",
+      "awayScore": "118",
+      "homeScore": "116"
     },
     {
       "id": "401910048",
       "dateUTC": "2026-11-29T01:00Z",
       "away": "Indiana Pacers",
       "home": "Chicago Bulls",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "Halftime",
+      "awayScore": "58",
+      "homeScore": "50"
     },
     {
       "id": "401910049",
       "dateUTC": "2026-11-29T01:00Z",
       "away": "Oklahoma City Thunder",
       "home": "Milwaukee Bucks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "Halftime",
+      "awayScore": "64",
+      "homeScore": "58"
     },
     {
       "id": "401910050",
       "dateUTC": "2026-11-29T01:30Z",
       "away": "Philadelphia 76ers",
       "home": "Houston Rockets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "26",
+      "homeScore": "38"
     }
   ]
 }
