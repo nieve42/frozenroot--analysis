@@ -55,7 +55,7 @@
       <a class="navlink" href="#control" data-page="control" aria-label="Patch notes and updates"><span>⚙</span><span class="nav-caption">Updates</span> Patch notes</a>
     </nav>
     <div class="mobile-nav-scroll-note">Swipe to see more sections →</div>
-    <div class="side-bottom"><div class="live-indicator"><span class="pulse"></span> OFFICIAL PICK ARCHIVE</div><p>Frozen picks. Independent analysis. No following the crowd.</p><span class="vtag">FROZEN ROOT / VERSION 2.1</span></div>
+    <div class="side-bottom"><div class="live-indicator"><span class="pulse"></span> OFFICIAL PICK ARCHIVE</div><p>Frozen picks. Independent analysis. No following the crowd.</p><span class="vtag">FROZEN ROOT / VERSION 3.0</span></div>
   </aside>
   <main class="main" id="dashboard">
     <header class="topbar"><div class="bread">FROZEN ROOT PREDICTION SYSTEM <span>/</span> <strong id="pageName">ALL-SPORTS DASHBOARD</strong></div><div class="topright"><span class="small-pill"><span class="tiny-blue-dot"></span> <span id="sportIndicator">FOUR-SPORT COMMAND CENTER</span></span><span class="round-avatar">R</span></div></header>
@@ -119,37 +119,54 @@
       <section class="page" id="page-method" aria-label="How Frozen Root predicts winners">
         <div class="eyebrow"><span class="line"></span> UNDER THE ICE / PREDICTION METHODOLOGY</div>
         <h1 class="subhero">THE <em>SYSTEM.</em></h1>
-        <p class="muted">How Frozen Root's automatic statistical engine calculates projected scores and winners for MLB, NFL, NBA and NHL. The model uses verified past results, not sportsbook odds or live ChatGPT judgments.</p>
+        <p class="muted">Frozen Root 3.0 evaluates verified scoring history, opponent strength, schedule workload and available sport-specific statistics. The advanced candidate is used only when it meets its historical validation gate.</p>
         <article class="panel frostpanel patch-release">
-          <div class="panel-title"><span>AI ENGINE · ENSEMBLE V2</span><span>FOUR SPORTS</span></div>
-          <h2>How a winner is calculated</h2>
-          <p>All four sports share the same statistical process, with different scoring scales, recency settings and home advantages.</p>
-          <div class="patch-group"><h3>01 / Collect verified data</h3><p>Read completed games from ESPN scoreboards for NFL, NBA and NHL, and MLB Stats API for baseball. Weight recent results more heavily and pull small samples toward a sport-specific scoring baseline.</p></div>
-          <div class="patch-group"><h3>02 / Project both teams' scores</h3><p>Estimate each team's scoring rate and points, runs or goals allowed. Combine a team's scoring rate with its opponent's defensive rate and apply the sport's home-field adjustment.</p><p><strong>Home expected score</strong> = (home scoring rate + away scoring allowed) ÷ 2 + half the home advantage.</p><p><strong>Away expected score</strong> = (away scoring rate + home scoring allowed) ÷ 2 − half the home advantage. Expected scores have a small lower bound.</p></div>
-          <div class="patch-group"><h3>03 / Compare team strength and rest</h3><p>Elo ratings begin at 1500 and update after historical results based on the expected and actual outcome. A candidate model combines the projected scoring difference, Elo difference and time since each team's last game. Rest is a simple capped feature, not a direct measurement of fatigue or travel.</p></div>
-          <div class="patch-group"><h3>04 / Train and validate the model</h3><p>When at least 80 eligible historical examples are available, train the candidate on the earlier 70% and evaluate it on the later 30%. Historical examples use results from games that started at least 24 hours earlier. Adopt the candidate only if validation accuracy is at least as good as the scoring baseline and log loss improves. Otherwise, use the scoring baseline alone.</p></div>
-          <div class="patch-group"><h3>05 / Select the winner</h3><p>A logistic function converts the selected model's weighted features into an experimental home-win probability. Sparse samples pull that probability toward 50%. If the home estimate is 50% or above, select home; otherwise select away. Round the projected score and ensure it reflects the selected winner; these scores are not independent simulations.</p></div>
-          <div class="patch-group"><h3>06 / Freeze and evaluate</h3><p>Save the automatic winner, projected score and probability before the scheduled start. Do not rewrite an earlier pick after the result. Grade verified outcomes and track win rate, Brier score, log loss and observed accuracy by probability band. These estimates are experimental, not independently calibrated guarantees.</p></div>
+          <div class="panel-title"><span>ADVANCED SPORTS INTELLIGENCE</span><span>FOUR SPORTS</span></div>
+          <h2>How the AI selects a winner</h2>
+          <div class="patch-group"><h3>01 / Data collection</h3><p>Read completed games and historical box scores from ESPN and MLB Stats API. NFL play-by-play EPA is requested from nflverse. Missing statistics are omitted or neutralized, never invented.</p></div>
+          <div class="patch-group"><h3>02 / Scoring and team strength</h3><p>Project home and away scores from each team's recent scoring and its opponent's scoring allowed, shrink toward league baselines and apply home advantage. Elo ratings, opponent-adjusted margins and recent workload measure strength and schedule pressure.</p></div>
+          <div class="patch-group"><h3>03 / Sport-specific statistics</h3><p>Use historical metrics with sufficient coverage for both teams. Missing features contribute zero rather than an assumed player or team advantage. The candidate learns coefficients from historical games.</p></div>
+          <div class="patch-group"><h3>04 / Validation gate</h3><p>Train on earlier games and compare the advanced candidate with a V2 baseline on a later holdout. Require at least 60 training and 25 validation examples, at least equal winner accuracy and lower log loss. If the gate fails, retain V2. This is a limited chronological test, not a multi-season guarantee.</p></div>
+          <div class="patch-group"><h3>05 / Winner and probability</h3><p>Convert model features to an experimental probability with a logistic function; sparse samples shrink toward 50%. Home is selected at 50% or above; otherwise away. Rounded score projections reflect the selected winner, not independent simulations.</p></div>
+          <div class="patch-group"><h3>06 / Freeze and evaluate</h3><p>Save pregame predictions and record verified outcomes separately. Track win rate, Brier score, log loss and probability-band accuracy. Historical picks are never rewritten.</p></div>
         </article>
-        <div class="sectionhead"><h2>Sport-specific calculations</h2><span>ACTIVE MODEL SETTINGS</span></div>
+        <div class="sectionhead"><h2>Sport-specific model inputs</h2><span>CONDITIONAL ON COVERAGE &amp; VALIDATION</span></div>
         <div class="method-grid">
-          <div class="panel method-card"><b>01 / MLB BASEBALL</b><h3>Runs scored and allowed</h3><p>Uses verified MLB team runs and opponent runs allowed, Elo and a rest-difference candidate. Recent scoring weights decay over a 35-day time constant; the model starts from a 4.45-run baseline per team and applies a 0.26-run home advantage.</p><p><strong>Output:</strong> predicted winner, team runs, total runs and experimental win probability.</p></div>
-          <div class="panel method-card"><b>02 / NFL FOOTBALL</b><h3>Points and team strength</h3><p>Uses verified team points scored and conceded, Elo and a rest-difference candidate. Scoring weights decay over 42 days; the baseline is 22 points per team, with a 2-point home advantage.</p><p><strong>Output:</strong> predicted winner, team points, total points and experimental win probability.</p></div>
-          <div class="panel method-card"><b>03 / NBA BASKETBALL</b><h3>Scoring form and rest</h3><p>Uses verified points scored and allowed, Elo and a rest-difference candidate. Scoring weights decay over 24 days; the baseline is 112 points per team, with a 2.5-point home advantage.</p><p><strong>Output:</strong> predicted winner, team points, total points and experimental win probability.</p></div>
-          <div class="panel method-card"><b>04 / NHL HOCKEY</b><h3>Goals and team strength</h3><p>Uses verified goals scored and allowed, Elo and a rest-difference candidate. Scoring weights decay over 24 days; the baseline is 3.05 goals per team, with a 0.28-goal home advantage.</p><p><strong>Output:</strong> predicted winner, team goals, total goals and experimental win probability.</p></div>
+          <div class="panel method-card"><b>01 / NFL FOOTBALL</b><h3>Passing and matchup efficiency</h3><p>Team passing yards per attempt, yards per play, sack-rate proxy for pass protection, turnovers, offensive and defensive EPA per run/pass play, passing EPA, opponent-adjusted form and schedule workload.</p><p><strong>Context only:</strong> source-reported injuries when available. No confirmed starting QB or individual line-player model.</p><p>Baseline 22 points; home advantage 2 points.</p></div>
+          <div class="panel method-card"><b>02 / NBA BASKETBALL</b><h3>Possession-based ratings</h3><p>Estimated possessions and pace, offensive and defensive points per 100 possessions, effective field-goal percentage, turnovers, rest and schedule workload.</p><p><strong>Context only:</strong> source-reported injuries when available; confirmed player availability is not yet weighted.</p><p>Baseline 112 points; home advantage 2.5 points.</p></div>
+          <div class="panel method-card"><b>03 / MLB BASEBALL</b><h3>Batting and pitching performance</h3><p>Team OPS where available, strikeouts minus walks, fielding-independent pitching component (without league constant), relief-pitch counts, workload and scoring form.</p><p><strong>Context only:</strong> MLB-reported probable pitchers and game weather when available. SIERA, xFIP, handedness splits and pitcher-specific availability are not yet weighted.</p><p>Baseline 4.45 runs; home advantage 0.26 runs.</p></div>
+          <div class="panel method-card"><b>04 / NHL HOCKEY</b><h3>Shot and special-teams performance</h3><p>Shot share, team save-rate proxy, power-play and penalty-kill conversion, opponent-adjusted form and schedule workload, where box scores provide the relevant data.</p><p><strong>Still needed:</strong> actual shot-quality xG, confirmed starting goalies and individual goalie forecasts.</p><p>Baseline 3.05 goals; home advantage 0.28 goals.</p></div>
         </div>
-        <div class="panel protocol"><h3>What's not included yet?</h3><p>The current automatic model does not directly use confirmed injuries, starting quarterbacks, NBA player availability, MLB starting pitchers or bullpen workloads, NHL starting goalies, weather, travel, advanced player statistics or sportsbook odds. These are potential future model improvements, not active inputs. The model's recent historical coverage is limited; improved win rates have not yet been demonstrated.</p></div>
-        <div class="panel protocol"><h3>Frozen means frozen.</h3><p>Automatic forecasts and manually confirmed official picks are separate records. Published pregame selections and forecasts remain fixed; verified final scores are recorded separately. No winner is guaranteed.</p><p><a href="https://github.com/nieve42/frozenroot--analysis/blob/main/scripts/forecast_v2.py" style="color:var(--ice2)">View the prediction engine source</a> · <a href="#control" style="color:var(--ice2)">Read patch notes</a></p></div>
+        <div class="panel protocol"><h3>Data coverage and limitations</h3><p>The advanced model is conditional: a statistic can be unavailable from the source, excluded for insufficient history, or receive little weight. Pregame context is recorded separately, not fed into the trained winner calculation. No verified historical injury, lineup or weather archive is currently connected. These are experimental forecasts; increased win rates have not yet been demonstrated.</p><p><a href="https://github.com/nieve42/frozenroot--analysis/blob/main/scripts/forecast_v3.py" style="color:var(--ice2)">Advanced model source</a> · <a href="#control" style="color:var(--ice2)">Release history</a></p></div>
       </section>
       <section class="page" id="page-control" aria-label="Frozen Root updates">
         <div class="eyebrow"><span class="line"></span> RELEASE NOTES / CHANGELOG</div>
         <h1 class="subhero">FROZEN ROOT <em>UPDATES.</em></h1>
         <p class="muted">Track the evolution of Frozen Root, from prediction engine upgrades to website improvements. Latest releases appear first.</p>
+        <article class="panel frostpanel patch-release" aria-labelledby="release-30-title">
+          <div class="panel-title"><span>VERSION 3.0 · MAJOR UPDATE</span><time datetime="2026-11-29" class="pickdate">NOV 29, 2026</time></div>
+          <h2 id="release-30-title">Frozen Root 3.0 — Advanced Sports Intelligence</h2>
+          <p>Sport-specific statistical candidate, stronger matchup and workload features, and a chronological validation gate. V2 remains the fallback when the advanced candidate does not qualify.</p>
+          <div class="hero-tags"><span>LATEST RELEASE</span><span>4 SPORTS</span><span>EXPERIMENTAL</span></div>
+          <div class="patch-group"><h3>Prediction engine</h3><ul>
+            <li>NFL: historical pass efficiency, EPA per play, pass-protection proxy and opponent-adjusted performance.</li>
+            <li>NBA: estimated pace, possession-based offensive and defensive ratings, shooting efficiency and turnovers.</li>
+            <li>MLB: historical batting OPS, strikeout/walk metrics, FIP component and relief-pitch workload.</li>
+            <li>NHL: shot share, team save-rate proxy, power play and penalty kill.</li>
+            <li>All sports: opponent-adjusted margins, schedule workload and validation against V2.</li>
+          </ul></div>
+          <div class="patch-group"><h3>Pregame context and website</h3><ul>
+            <li>Capture source-reported injuries, MLB probable pitchers and weather when available, without unvalidated probability adjustments.</li>
+            <li>Recheck game time after data retrieval so late fetches do not create retrospective forecasts.</li>
+            <li>Expanded The System page and retained previous version notes and a pre-2.0 historical log.</li>
+          </ul></div>
+          <div class="patch-group"><h3>Not yet complete</h3><p>Verified starting quarterbacks and goalies, individual offensive-line ratings, player availability adjustments, SIERA, xFIP, batting splits, weather effects, shot-quality xG and multi-season validation require additional reliable historical data. Source coverage and prediction improvement are not guaranteed.</p></div>
+        </article>
         <article class="panel frostpanel patch-release" aria-labelledby="release-21-title">
           <div class="panel-title"><span>VERSION 2.1 · MINOR UPDATE</span><time datetime="2026-11-29" class="pickdate">NOV 29, 2026</time></div>
           <h2 id="release-21-title">Frozen Root 2.1 Updates</h2>
           <p>Expanded The System page into a complete explanation of how the automatic AI predicts winners in all four sports.</p>
-          <div class="hero-tags"><span>LATEST RELEASE</span><span>4 SPORTS</span><span>METHODOLOGY</span></div>
+          <div class="hero-tags"><span>MINOR RELEASE</span><span>4 SPORTS</span><span>METHODOLOGY</span></div>
           <div class="patch-group"><h3>Website improvements</h3><ul>
             <li>Added a six-step guide to score projections, Elo, rest, model validation, winner selection and result tracking.</li>
             <li>Documented each sport's actual scoring baseline, recency settings and home advantage.</li>
@@ -194,6 +211,12 @@
             <p>Verified injuries, player availability, starting pitchers and goalies, advanced sport-specific statistics, score simulations, pregame refreshes, longer multi-season backtests and independently validated probability calibration.</p>
             <p>Version 2.0 is an experimental statistical upgrade. Improved win rates have not yet been demonstrated; historical picks are not recalculated.</p>
           </div>
+        </article>
+        <article class="panel patch-release" aria-labelledby="release-legacy-title">
+          <div class="panel-title"><span>HISTORICAL LOG · BEFORE 2.0</span></div>
+          <h2 id="release-legacy-title">Frozen Root 1.x — Foundation</h2>
+          <p>Grouped legacy changes recorded in the repository. Exact individual minor-version numbers and release dates were not assigned, so this entry does not invent them.</p>
+          <div class="patch-group"><h3>Original website and prediction tracking</h3><ul><li>Launched the ice-blue prediction dashboard and official pick archive.</li><li>Added separate MLB, NFL, NBA and NHL score forecasts and records.</li><li>Added automatic schedule updates, statistical winner forecasts and final-result settlement.</li><li>Added all-sports overview, seasonal archives, accuracy tracking and mobile layout.</li></ul></div>
         </article>
         <details class="panel protocol patch-owner">
           <summary>Owner publishing instructions</summary>

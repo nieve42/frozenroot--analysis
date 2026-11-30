@@ -41,6 +41,7 @@ jobs:
       - name: Generate new frozen automatic NHL winners and projected scores
         run: python scripts/auto_sports_picks.py --sport nhl
       - name: Publish NHL slate and completed-game win/loss results
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -9,6 +9,7 @@ A forecast's winner and projected score never change after publication.
 import json
 import math
 import forecast_v2 as v2
+import forecast_v3 as v3
 import sys
 import time
 from collections import defaultdict
@@ -176,7 +177,7 @@ def make_pick(g, rates, now, rows=None, trained=None):
     p_home = None
     report = {}
     if rows is not None and trained is not None:
-        p_home, home_runs, away_runs, _, report = v2.estimate(rows, home, away, now, 'mlb', trained)
+        p_home, home_runs, away_runs, _, report = (v3.estimate if len(trained)==3 else v2.estimate)(rows, home, away, now, 'mlb', trained)
     take_home = p_home >= .5 if p_home is not None else home_runs >= away_runs
     ra, rh = max(0, int(away_runs+0.5)), max(0, int(home_runs+0.5))
     if ra == rh:
@@ -209,13 +210,13 @@ def make_pick(g, rates, now, rows=None, trained=None):
         "automated": True, "locked": True,
         "createdAt": now.isoformat(timespec="seconds").replace("+00:00","Z"),
         "status": "pending", "projectedScore": score,
-        "modelVersion": v2.VERSION if p_home is not None else "mlb-score-form-v1",
+        "modelVersion": report.get("activeModel",v2.VERSION) if p_home is not None else "mlb-score-form-v1",
         **({"winProbability":round(max(p_home,1-p_home),4), "probabilityStatus":"experimental estimate", "validation":report} if p_home is not None else {}),
         "risk": "LOW DATA" if low_data else "MODEL ESTIMATE",
-        "analysis": f"Verified scoring, Elo and rest candidate with chronological validation, "
+        "analysis": f"Verified scoring, Elo, workload and available batting/pitching box-score metrics with chronological validation, "
                     f"recent game samples: {away} {na}, {home} {nh}. Modest home-field adjustment. "
-                    "Statistical forecast only; does not verify starting pitchers, confirmed lineups, "
-                    "bullpen availability, weather or injuries. No sportsbook odds are used."
+                     "Statistical forecast only; probable pitchers and weather may be captured as context, not weighted inputs. "
+                    "No confirmed lineup or injury adjustments. No sportsbook odds are used."
     }
 
 
@@ -283,8 +284,10 @@ def main():
         when, result = utc_dt(game.get("gameDate")), completed(game)
         home, away = team_name(game,"home"), team_name(game,"away")
         if when and when < now and result and home and away and game.get("gameType") in GAME_TYPES:
-            rows.append(dict(date=when,home=home,away=away,home_score=result["home"],away_score=result["away"]))
-    trained = v2.train(rows,"mlb") if needs_model else None
+            rows.append(dict(id=game.get("gamePk"),date=when,home=home,away=away,home_score=result["home"],away_score=result["away"]))
+    if needs_model:
+        rows = v3.enrich(rows,"mlb")
+    trained = v3.train(rows,"mlb") if needs_model else None
     rates_cache = {}
     added = 0
     for g in sorted(upcoming, key=lambda x: str(x.get("startUTC") or "")):
@@ -294,8 +297,12 @@ def main():
         playoff = str(g.get("gameType")) in PLAYOFF_TYPES
         if playoff not in rates_cache:
             rates_cache[playoff] = rates_for(final_games, now, playoff)
-        pick = make_pick(g, rates_cache[playoff], now, rows, trained)
+        if utc_dt(g.get("startUTC")) <= datetime.now(timezone.utc):
+            continue
+        context=v3.pregame_context("mlb",game_id,g.get("home"),g.get("away"))
+        pick = make_pick(g, rates_cache[playoff], datetime.now(timezone.utc), rows, trained)
         if pick:
+            pick["pregameContext"]=context
             entries.append(pick)
             known.add(game_id)
             added += 1
