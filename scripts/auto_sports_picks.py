@@ -10,6 +10,7 @@ import argparse
 import json
 import math
 import forecast_v2 as v2
+import forecast_v3 as v3
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -180,7 +181,7 @@ def forecast(game, config, rates, when, now, sport, rows=None, trained=None):
     p_home = None
     report = {}
     if rows is not None and trained is not None:
-        p_home, expected_home, expected_away, _, report = v2.estimate(rows, home, away, now, sport, trained)
+        p_home, expected_home, expected_away, _, report = (v3.estimate if len(trained)==3 else v2.estimate)(rows, home, away, now, sport, trained)
     home_wins = p_home >= .5 if p_home is not None else expected_home >= expected_away
     # Non-tied integer projected score, while preserving winner orientation.
     away_score = max(0,int(math.floor(expected_away+0.5)))
@@ -223,11 +224,11 @@ def forecast(game, config, rates, when, now, sport, rows=None, trained=None):
         "createdAt":now.isoformat(timespec="seconds").replace("+00:00","Z"),
         "status":"pending",
         "projectedScore":score,
-        "modelVersion":v2.VERSION if p_home is not None else "score-form-v1",
+        "modelVersion":report.get("activeModel",v2.VERSION) if p_home is not None else "score-form-v1",
         **({"winProbability":round(max(p_home,1-p_home),4), "probabilityStatus":"experimental estimate", "validation":report} if p_home is not None else {}),
         "risk":"LOW DATA" if low_data else "MODEL ESTIMATE",
         "analysis":f"{note} Recent game samples: {away} {n_a}, {home} {n_h}. "
-                   "Score/Elo/rest candidate is evaluated chronologically against a scoring baseline. Probability is experimental, not verified calibration. "
+                   "Scoring, Elo, opponent-adjusted form, workload and available sport-specific box-score metrics are evaluated chronologically. Probability is experimental. "
                    "and does not account for confirmed injuries, lineups or betting odds."
     }
 
@@ -363,7 +364,9 @@ def main():
     official_settled = settle(official.get("picks") or [], outcomes, now, config, schedule_games)
     rates = expected_rates(config, outcomes, now)
     rows = [r for event in outcomes.values() if (r := final_event(event, now)) and r["season_type"] in (2,3)]
-    trained = v2.train(rows, sport) if needs_forecast else None
+    if needs_forecast:
+        rows = v3.enrich(rows,sport)
+    trained = v3.train(rows, sport) if needs_forecast else None
     known_ids={str(p.get("gameId")) for p in entries}
     manual_ids={str(p.get("gameId")) for p in official.get("picks",[]) if p.get("locked")}
     added=0
