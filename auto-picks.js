@@ -27,6 +27,21 @@
     const s=String(p.status||'pending').toLowerCase();
     return ['win','loss','pending','void','push'].includes(s)?s:'pending';
   }
+  function probability(p){
+    return typeof p?.winProbability==='number' && p.winProbability>=.5 && p.winProbability<=1
+      ? (100*p.winProbability).toFixed(1)+'% estimated win probability' : '';
+  }
+  function diagnostics(picks){
+    const graded=picks.filter(p=>probability(p)&&['win','loss'].includes(p.status));
+    if(!graded.length)return 'V2 probability validation: no graded predictions yet.';
+    const brier=graded.reduce((s,p)=>s+(p.winProbability-(p.status==='win'?1:0))**2,0)/graded.length;
+    const groups=[[.5,.6],[.6,.7],[.7,.8],[.8,1.01]].map(([lo,hi])=>{
+      const rows=graded.filter(p=>p.winProbability>=lo&&p.winProbability<hi);
+      if(!rows.length)return '';
+      return Math.round(lo*100)+'–'+Math.min(100,Math.round(hi*100))+'%: '+(100*rows.filter(p=>p.status==='win').length/rows.length).toFixed(1)+'% correct (n='+rows.length+')';
+    }).filter(Boolean);
+    return 'V2 experimental probabilities · '+graded.length+' graded · Brier '+brier.toFixed(3)+' · '+groups.join(' · ');
+  }
   function latestCard(s,p){
     if(!p)return '<div class="loading">No automatic '+s.label+' picks have been published yet. The next scheduled update will make pregame forecasts for eligible games.</div>';
     const predicted=score(p,s.field);
@@ -50,7 +65,7 @@
       '<div class="pickchips"><span class="chip locked">❄ FROZEN PREGAME</span>'+
       '<span class="chip '+status(p)+'">'+safe(status(p).toUpperCase())+'</span>'+
       '<span class="chip">STATISTICAL MODEL · NOT CHATGPT</span>'+window.FrozenRootReliability.badge(p,s.sport,true)+'</div>'+
-      projected+final+
+      (probability(p)?'<p class="nfl-info"><strong>'+safe(probability(p))+'</strong> · experimental, not guaranteed or independently calibrated</p>':'')+projected+final+
       '<p class="nfl-info">'+safe(p.analysis||'Automatically calculated from verified previous game scores.')+'</p></div>'+
       '<div class="feature-note"><strong>MODEL NOTE</strong><span>'+safe(p.risk||'Estimated scores are uncertain and not betting advice.')+'</span></div>';
   }
@@ -67,7 +82,7 @@
         '<small class="actual-history-winner">WINNER: '+safe(actual.team>actual.opponent?p.team:actual.team<actual.opponent?p.opponent:'TIE')+'</small>':
         '<small class="actual-unavailable">'+(status(p)==='void'?'Canceled/void':'Not final')+'</small>';
       return '<tr><td>'+safe(day(p.date))+'</td><td><strong>'+safe(p.team)+'</strong>'+
-        '<small>AUTO · FROZEN</small></td><td>'+safe(p.opponent)+'</td>'+
+        '<small>AUTO · FROZEN'+(probability(p)?' · '+safe(probability(p)):'')+'</small></td><td>'+safe(p.opponent)+'</td>'+
         '<td>'+predictedText+'</td><td>'+actualText+'</td>'+
         '<td><span class="status '+status(p)+'">'+safe(status(p).toUpperCase())+'</span></td></tr>';
     }).join('');
@@ -124,7 +139,7 @@
           ' awaiting results. Past seasons: Season Archives.';
       summary.textContent=activeSeason.label+' SEASON AUTO MODEL · '+wins+' wins · '+losses+' losses · '+percentage+
         ' win rate · '+pending+' awaiting results'+(voids?' · '+voids+' void':'')+
-        '. Separate from official Root + owner selections.';
+        '. Separate from official Root + owner selections. '+diagnostics(activePicks);
       count.textContent=ordered.length+' FROZEN FORECAST'+(ordered.length===1?'':'S')+' ALL SEASONS · LATEST 40';
       feature.innerHTML=latestCard(s,activePicks[0]);
       history.innerHTML=historyRows(s,ordered);

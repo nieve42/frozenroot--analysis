@@ -8,6 +8,7 @@ A forecast's winner and projected score never change after publication.
 """
 import json
 import math
+import forecast_v2 as v2
 import sys
 import time
 from collections import defaultdict
@@ -155,7 +156,7 @@ def rates_for(games, now, playoff):
     return result
 
 
-def make_pick(g, rates, now):
+def make_pick(g, rates, now, rows=None, trained=None):
     game_id = str(g.get("gamePk") or "")
     away, home = str(g.get("away") or ""), str(g.get("home") or "")
     game_time = utc_dt(g.get("startUTC"))
@@ -172,13 +173,22 @@ def make_pick(g, rates, now):
     home_for, home_against, nh = rates.get(home, (neutral, neutral, 0))
     away_runs = max(0.6, (away_for+home_against)/2-0.13)
     home_runs = max(0.6, (home_for+away_against)/2+0.13)
-    take_home = home_runs >= away_runs
+    p_home = None
+    report = {}
+    if rows is not None and trained is not None:
+        p_home, home_runs, away_runs, _, report = v2.estimate(rows, home, away, now, 'mlb', trained)
+    take_home = p_home >= .5 if p_home is not None else home_runs >= away_runs
     ra, rh = max(0, int(away_runs+0.5)), max(0, int(home_runs+0.5))
     if ra == rh:
         if take_home:
             rh += 1
         else:
             ra += 1
+    if (rh > ra) != take_home:
+        if take_home:
+            rh = ra+1
+        else:
+            ra = rh+1
     winner, opponent = (home, away) if take_home else (away, home)
     score = {"teamRuns": rh if take_home else ra,
              "opponentRuns": ra if take_home else rh}
@@ -199,9 +209,10 @@ def make_pick(g, rates, now):
         "automated": True, "locked": True,
         "createdAt": now.isoformat(timespec="seconds").replace("+00:00","Z"),
         "status": "pending", "projectedScore": score,
-        "modelVersion": "mlb-score-form-v1",
+        "modelVersion": v2.VERSION if p_home is not None else "mlb-score-form-v1",
+        **({"winProbability":round(max(p_home,1-p_home),4), "probabilityStatus":"experimental estimate", "validation":report} if p_home is not None else {}),
         "risk": "LOW DATA" if low_data else "MODEL ESTIMATE",
-        "analysis": f"{scope.title()} verified team scoring and runs allowed with regression to league average, "
+        "analysis": f"Verified scoring, Elo and rest candidate with chronological validation, "
                     f"recent game samples: {away} {na}, {home} {nh}. Modest home-field adjustment. "
                     "Statistical forecast only; does not verify starting pitchers, confirmed lineups, "
                     "bullpen availability, weather or injuries. No sportsbook odds are used."
@@ -267,6 +278,13 @@ def main():
                 p["settlementReason"] = "Game postponed or canceled"
                 p["resultVerifiedOn"] = today.isoformat()
                 settled += 1
+    rows = []
+    for game in final_games.values():
+        when, result = utc_dt(game.get("gameDate")), completed(game)
+        home, away = team_name(game,"home"), team_name(game,"away")
+        if when and when < now and result and home and away and game.get("gameType") in GAME_TYPES:
+            rows.append(dict(date=when,home=home,away=away,home_score=result["home"],away_score=result["away"]))
+    trained = v2.train(rows,"mlb") if needs_model else None
     rates_cache = {}
     added = 0
     for g in sorted(upcoming, key=lambda x: str(x.get("startUTC") or "")):
@@ -276,13 +294,14 @@ def main():
         playoff = str(g.get("gameType")) in PLAYOFF_TYPES
         if playoff not in rates_cache:
             rates_cache[playoff] = rates_for(final_games, now, playoff)
-        pick = make_pick(g, rates_cache[playoff], now)
+        pick = make_pick(g, rates_cache[playoff], now, rows, trained)
         if pick:
             entries.append(pick)
             known.add(game_id)
             added += 1
     if added or settled:
         dataset["picks"] = entries
+        dataset["modelDiagnostics"] = v2.diagnostics(entries)
         dataset["lastUpdated"] = now.isoformat(timespec="seconds").replace("+00:00","Z")
         AUTO_FILE.write_text(json.dumps(dataset, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
     print(f"MLB auto picks: {added} new, {settled} settled; {len(entries)} total. "

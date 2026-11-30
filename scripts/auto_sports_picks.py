@@ -9,6 +9,7 @@ Never changes selected winners, pregame projections, or the MLB ledger.
 import argparse
 import json
 import math
+import forecast_v2 as v2
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -163,7 +164,7 @@ def expected_rates(config, outcomes, now):
     return rates
 
 
-def forecast(game, config, rates, when, now, sport):
+def forecast(game, config, rates, when, now, sport, rows=None, trained=None):
     away,home = str(game.get("away","")),str(game.get("home",""))
     if not away or not home or away == "TBD" or home == "TBD" or away == home:
         return None
@@ -176,7 +177,11 @@ def forecast(game, config, rates, when, now, sport):
     expected_away = max(0.3,(off_a+def_h)/2-edge/2)
     expected_home = max(0.3,(off_h+def_a)/2+edge/2)
     # Raw estimated scoring difference chooses winner, not sportsbook odds.
-    home_wins = expected_home >= expected_away
+    p_home = None
+    report = {}
+    if rows is not None and trained is not None:
+        p_home, expected_home, expected_away, _, report = v2.estimate(rows, home, away, now, sport, trained)
+    home_wins = p_home >= .5 if p_home is not None else expected_home >= expected_away
     # Non-tied integer projected score, while preserving winner orientation.
     away_score = max(0,int(math.floor(expected_away+0.5)))
     home_score = max(0,int(math.floor(expected_home+0.5)))
@@ -218,10 +223,11 @@ def forecast(game, config, rates, when, now, sport):
         "createdAt":now.isoformat(timespec="seconds").replace("+00:00","Z"),
         "status":"pending",
         "projectedScore":score,
-        "modelVersion":"score-form-v1",
+        "modelVersion":v2.VERSION if p_home is not None else "score-form-v1",
+        **({"winProbability":round(max(p_home,1-p_home),4), "probabilityStatus":"experimental estimate", "validation":report} if p_home is not None else {}),
         "risk":"LOW DATA" if low_data else "MODEL ESTIMATE",
         "analysis":f"{note} Recent game samples: {away} {n_a}, {home} {n_h}. "
-                   "This is a simple automatic estimate, not a live ChatGPT analysis "
+                   "Score/Elo/rest candidate is evaluated chronologically against a scoring baseline. Probability is experimental, not verified calibration. "
                    "and does not account for confirmed injuries, lineups or betting odds."
     }
 
@@ -356,6 +362,8 @@ def main():
     settled = settle(entries, outcomes, now, config, schedule_games)
     official_settled = settle(official.get("picks") or [], outcomes, now, config, schedule_games)
     rates = expected_rates(config, outcomes, now)
+    rows = [r for event in outcomes.values() if (r := final_event(event, now)) and r["season_type"] in (2,3)]
+    trained = v2.train(rows, sport) if needs_forecast else None
     known_ids={str(p.get("gameId")) for p in entries}
     manual_ids={str(p.get("gameId")) for p in official.get("picks",[]) if p.get("locked")}
     added=0
@@ -370,7 +378,7 @@ def main():
         game_at=datetime_utc(g.get("dateUTC"))
         if not game_at:
             continue
-        record=forecast(g,config,rates,game_at,now,sport)
+        record=forecast(g,config,rates,game_at,now,sport,rows,trained)
         if record:
             entries.append(record)
             known_ids.add(game_id)
@@ -379,6 +387,7 @@ def main():
     # Saved predictions never get their teams or projected scores recomputed.
     if added or settled:
         dataset["picks"] = entries
+        dataset["modelDiagnostics"] = v2.diagnostics(entries)
         dataset["lastUpdated"] = now.isoformat(timespec="seconds").replace("+00:00", "Z")
         outfile.write_text(json.dumps(dataset, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     if official_settled:
