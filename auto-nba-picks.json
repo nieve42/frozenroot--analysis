@@ -2,7 +2,7 @@
   "sport": "NBA",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-11-30T01:57:46Z",
+  "lastUpdated": "2026-11-30T11:44:33Z",
   "picks": [
     {
       "id": "nba-auto-401909088",
@@ -8839,14 +8839,21 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-29T10:31:43Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 113,
         "opponentPoints": 111
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: LA Clippers 10, Golden State Warriors 11. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: LA Clippers 10, Golden State Warriors 11. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 105,
+        "opponentPoints": 103
+      },
+      "resultVerifiedOn": "2026-11-30",
+      "resultVerifiedAt": "2026-11-30T11:44:33Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910060",
@@ -8863,14 +8870,21 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-29T10:31:43Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 114,
         "opponentPoints": 111
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Minnesota Timberwolves 11, Sacramento Kings 10. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Minnesota Timberwolves 11, Sacramento Kings 10. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 116,
+        "opponentPoints": 98
+      },
+      "resultVerifiedOn": "2026-11-30",
+      "resultVerifiedAt": "2026-11-30T11:44:33Z",
+      "resultSource": "ESPN public scoreboard"
     }
   ],
   "modelDiagnostics": {
