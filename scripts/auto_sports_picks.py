@@ -112,7 +112,9 @@ def final_event(event, now):
     except (ValueError,TypeError):
         season_type = 2
     return dict(id=str(event.get("id","")),date=when,home=home_name,away=away_name,
-                home_score=home_score,away_score=away_score,season_type=season_type)
+                home_score=home_score,away_score=away_score,season_type=season_type,
+                home_abbr=(home.get("team") or {}).get("abbreviation"),
+                away_abbr=(away.get("team") or {}).get("abbreviation"))
 
 
 def fetch_results(config, days):
