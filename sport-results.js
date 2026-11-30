@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   function value(n) {
-    if (n === null || n === undefined || n === '') return null;
+    if (typeof n !== 'number' && !(typeof n === 'string' && /^\d+$/.test(n))) return null;
     const v = Number(n);
     return Number.isInteger(v) && v >= 0 ? v : null;
   }
@@ -21,7 +21,8 @@
     const game = schedule?.games?.find(g => String(g.id ?? g.gamePk) === String(p?.gameId));
     if (!game) return {status:'pending',actualScore:null};
     const state = String(game.status||'').toLowerCase();
-    if (/cancel|postpon/.test(state)) return {status:'void',actualScore:null};
+    if (/cancel/.test(state)) return {status:'void',actualScore:null};
+    if (/postpon|suspend|delay/.test(state)) return {status:'pending',actualScore:null};
     if (!/final|complete|closed/.test(state)) return {status:'pending',actualScore:null};
     const away = value(game.awayScore), home = value(game.homeScore);
     if (away === null || home === null) return {status:'pending',actualScore:null};

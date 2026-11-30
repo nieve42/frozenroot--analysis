@@ -1,0 +1,79 @@
+name: Publish Frozen Root website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - '*.json'
+      - '.github/workflows/deploy-pages.yml'
+      - 'scripts/smoke_site.cjs'
+  workflow_run:
+    workflows:
+      - Frozen Root — Daily slate at 12:01 AM PT
+      - Frozen Root NFL schedule
+      - Frozen Root NBA schedule
+      - Frozen Root NHL schedule
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frozen-root-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Stage the public website
+        run: |
+          mkdir -p _site
+          cp -- *.html *.css *.js *.json _site/
+      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Check the published dashboard
+        env:
+          FROZEN_ROOT_SMOKE_URL: ${{ needs.deploy.outputs.url }}
+        run: |
+          test -n "$FROZEN_ROOT_SMOKE_URL"
+          for attempt in 1 2 3; do
+            if node scripts/smoke_site.cjs; then exit 0; fi
+            sleep "$((attempt * 5))"
+          done
+          exit 1

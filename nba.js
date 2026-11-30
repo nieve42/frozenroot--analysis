@@ -23,21 +23,13 @@
   const prettyDay = day => new Intl.DateTimeFormat('en-US', {
     weekday:'short',month:'short',day:'numeric',timeZone:'UTC'
   }).format(new Date(day+'T12:00:00Z'));
-  const gameTime = utc => {
-    const date = new Date(utc);
-    return validDate(date) ? new Intl.DateTimeFormat('en-US', {
-      timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit',timeZoneName:'short'
-    }).format(date) : 'TIME TBD';
-  };
+  const gameTime = utc => window.FrozenRootData.timestamp(utc) || 'Time to be announced';
   const isFinal = state => /final|complete|closed/i.test(state);
-  const isOff = state => /cancel|postpon|suspend/i.test(state);
+  const isOff = state => /cancel|abandon/i.test(state);
+  const isDelayed = state => /postpon|suspend|delay/i.test(state);
   const isLive = state => /in progress|half|quarter|end of|halftime|live/i.test(state);
   const statusClass = value => ['win','loss','pending','void','push'].includes(value) ? value : 'pending';
-  async function readJson(file) {
-    const response = await fetch('./'+file+'?t='+Date.now(),{cache:'no-store'});
-    if (!response.ok) throw new Error(file+' request failed');
-    return response.json();
-  }
+  const readJson = window.FrozenRootData.read;
   const scoreValue = value => {
     if (value === null || value === undefined || value === '') return null;
     const number = Number(value);
@@ -107,7 +99,7 @@
       .map(p => ({...p,...window.FrozenRootSportResult.get(p,schedule,'Points')}))
       .sort((a,b) => String(b.date).localeCompare(String(a.date)));
     const season=window.FrozenRootSeason.current('nba');
-    const currentLocked=locked.filter(p=>window.FrozenRootSeason.matches('nba',p.date));
+    const currentLocked=locked.filter(p=>window.FrozenRootSeason.matches('nba',p));
     const wins=currentLocked.filter(p=>p.status==='win').length;
     const losses=currentLocked.filter(p=>p.status==='loss').length;
     const pending=currentLocked.filter(p=>p.status==='pending').length;
@@ -172,7 +164,8 @@
       const automatic = !official && automaticLedger?.picks?.find(p => p.automated===true && String(p.gameId)===String(g.id));
       const pick = official || automatic;
       let label='❄ PICK PENDING', cls='await-pick';
-      if (isOff(state)) { label='CANCELED / POSTPONED — NO PENDING PICK';cls='off'; }
+      if (isOff(state)) { label='GAME CANCELED';cls='off'; }
+      else if (isDelayed(state)) { label='GAME DELAYED · AWAITING RESCHEDULE';cls='off'; }
       else if (official) { label='❄ OFFICIAL NBA PICK: '+official.team+' ('+window.FrozenRootSportResult.get(official,slate,'Points').status.toUpperCase()+')';cls='official'; }
       else if (automatic) { label='🤖 AUTOMATIC NBA PICK: '+automatic.team+' ('+window.FrozenRootSportResult.get(automatic,slate,'Points').status.toUpperCase()+')';cls='automated'; }
       else if (isFinal(state)) {label='FINAL — NO OFFICIAL PICK';cls='final';}
@@ -194,7 +187,7 @@
         '<h3>'+safe(g.away)+' <span class="game-versus">@</span> '+safe(g.home)+'</h3>'+
         '<p class="schedule-game-state">'+safe(state)+'</p>'+live+
         '<div class="schedule-status '+cls+'">'+safe(label)+'</div>'+(pick?'<div class="slate-reliability">'+window.FrozenRootReliability.badge(pick,'nba',!!automatic)+'</div>':'')+forecastHtml+final+
-        '</article>';
+        (window.FrozenRootData.gameId(g) ? '<a class="overview-game-link" href="'+safe(window.FrozenRootData.gameHref('nba',g))+'">Game details →</a>' : '')+'</article>';
     }).join('');
   }
   let busy = false;
@@ -217,7 +210,7 @@
         '<a href="https://www.espn.com/nba/schedule" target="_blank" rel="noopener noreferrer">See ESPN NBA schedule ↗</a></div>';
     } finally { busy=false; }
   }
-  refresh();
+  if (location.hash==='#basketball') refresh();
   window.addEventListener('hashchange',()=>{if(location.hash==='#basketball') refresh();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden && location.hash==='#basketball') refresh();});
   setInterval(()=>{if(location.hash==='#basketball')refresh();},60000);

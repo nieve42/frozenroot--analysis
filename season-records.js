@@ -33,8 +33,13 @@
       resetDate:(sport==='mlb'?id:id+1)+'-'+cuts[sport],
       resetName:names[sport]};
   }
-  function matches(sport,day,now=new Date()){
-    const id=seasonForDate(sport,day);
+  function seasonForPick(sport,pick){
+    const supplied=pick?.seasonId;
+    const id=typeof supplied==='number'||/^\d{4}$/.test(supplied??'')?Number(supplied):NaN;
+    return Number.isInteger(id)&&id>=1900&&id<=2200?id:seasonForDate(sport,pick?.date);
+  }
+  function matches(sport,dayOrPick,now=new Date()){
+    const id=typeof dayOrPick==='object'?seasonForPick(sport,dayOrPick):seasonForDate(sport,dayOrPick);
     return id!==null&&id===current(sport,now).id;
   }
   function totals(picks){
@@ -47,5 +52,5 @@
     return {wins,losses,pending,voids,pushes,
       accuracy:wins+losses?(100*wins/(wins+losses)).toFixed(1)+'%':'—'};
   }
-  window.FrozenRootSeason={localDate,seasonForDate,current,label,matches,totals};
+  window.FrozenRootSeason={localDate,seasonForDate,seasonForPick,current,label,matches,totals};
 })();

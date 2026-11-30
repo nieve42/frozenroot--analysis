@@ -12,8 +12,13 @@ on:
   push:
     paths:
       - '.github/workflows/daily-mlb-schedule.yml'
+      - '.github/workflows/publish-league.yml'
       - 'scripts/update_schedule.py'
       - 'scripts/auto_mlb_picks.py'
+      - 'scripts/forecast_*.py'
+      - 'scripts/publication_status.py'
+      - 'scripts/build_site_snapshot.py'
+      - 'scripts/publish_league_files.sh'
 
 permissions:
   contents: write
@@ -23,37 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-schedule:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out website
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Get today's MLB schedule
-        run: python scripts/update_schedule.py
-      - name: Generate frozen automatic MLB pregame winners and projected run totals
-        run: python scripts/auto_mlb_picks.py
-      - name: Publish latest schedule and MLB automatic win/loss results
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add schedule.json auto-mlb-picks.json
-          if git diff --cached --quiet; then
-            echo "No schedule change"
-            exit 0
-          fi
-          git commit -m "Refresh MLB schedule and frozen automatic game predictions"
-          for attempt in 1 2 3 4 5; do
-            git pull --rebase origin main
-            if git push origin main; then
-              echo "Published MLB schedule and forecasts"
-              exit 0
-            fi
-            sleep $((attempt * 4))
-          done
-          echo "Failed to publish MLB slate after retries" >&2
-          exit 1
+  publish:
+    uses: ./.github/workflows/publish-league.yml
+    with:
+      sport: mlb

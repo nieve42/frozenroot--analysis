@@ -35,19 +35,13 @@
   };
   const labelDay = day => format(dayDate(day), {month:'short',day:'numeric',weekday:'short',timeZone:'UTC'});
   const shortDay = day => format(dayDate(day), {month:'short',day:'numeric',timeZone:'UTC'});
-  const gameTime = utc => {
-    const date = new Date(utc);
-    return isValidDate(date) ? format(date,{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}) : 'TIME TBD';
-  };
-  const isOff = status => /cancel|postpon|suspend/i.test(status);
+  const gameTime = utc => window.FrozenRootData.timestamp(utc) || 'Time to be announced';
+  const isOff = status => /cancel|abandon/i.test(status);
+  const isDelayed = status => /postpon|suspend|delay/i.test(status);
   const isFinal = status => /final|complete|closed/i.test(status);
   const isLive = status => /progress|half|quarter|end of|halftime/i.test(status);
   const statusClass = status => ['win','loss','pending','void','push'].includes(status) ? status : 'pending';
-  const readJson = async file => {
-    const response = await fetch('./'+file+'?t='+Date.now(),{cache:'no-store'});
-    if (!response.ok) throw new Error('Unable to fetch '+file+' ('+response.status+')');
-    return response.json();
-  };
+  const readJson = window.FrozenRootData.read;
   // Forecast is pregame only and never changes a locked moneyline pick or actual final score.
   function projectedPoints(p) {
     const s=p && p.projectedScore;
@@ -127,7 +121,7 @@
       .map(p => ({...p,...window.FrozenRootSportResult.get(p,schedule,'Points')}))
       .sort((a,b) => String(b.date).localeCompare(String(a.date)));
     const season=window.FrozenRootSeason.current('nfl');
-    const currentLocked=locked.filter(p=>window.FrozenRootSeason.matches('nfl',p.date));
+    const currentLocked=locked.filter(p=>window.FrozenRootSeason.matches('nfl',p));
     const wins=currentLocked.filter(p=>p.status==='win').length;
     const losses=currentLocked.filter(p=>p.status==='loss').length;
     const pending=currentLocked.filter(p=>p.status==='pending').length;
@@ -203,7 +197,8 @@
         const automatic = !official && Array.isArray(autos) && autos.find(p => p.automated===true && String(p.gameId)===String(g.id));
         const state = String(g.status||'Scheduled');
         let badge='❄ PICK PENDING', kind='await-pick';
-        if (isOff(state)) {badge='CANCELED / POSTPONED — NO PENDING PICK';kind='off';}
+        if (isOff(state)) {badge='GAME CANCELED';kind='off';}
+        else if (isDelayed(state)) {badge='GAME DELAYED · AWAITING RESCHEDULE';kind='off';}
         else if (official) {badge='❄ OFFICIAL NFL PICK: '+official.team+' ('+window.FrozenRootSportResult.get(official,data,'Points').status.toUpperCase()+')';kind='official';}
         else if (automatic) {
           const result=window.FrozenRootSportResult.get(automatic,data,'Points').status.toUpperCase();
@@ -234,7 +229,8 @@
           '<div class="schedule-game-head"><span>NFL · '+safe(g.id)+'</span><span>'+safe(gameTime(g.dateUTC))+'</span></div>'+
           '<h3>'+safe(g.away)+' <span class="game-versus">@</span> '+safe(g.home)+'</h3>'+
           '<p class="schedule-game-state">'+safe(state)+(state==='Scheduled'?' · NOT PLAYED YET':'')+'</p>'+liveScore+
-          '<div class="schedule-status '+kind+'">'+safe(badge)+'</div>'+(forecastPick?'<div class="slate-reliability">'+window.FrozenRootReliability.badge(forecastPick,'nfl',!!automatic)+'</div>':'')+forecast+finalCard+'</article>';
+          '<div class="schedule-status '+kind+'">'+safe(badge)+'</div>'+(forecastPick?'<div class="slate-reliability">'+window.FrozenRootReliability.badge(forecastPick,'nfl',!!automatic)+'</div>':'')+forecast+finalCard+
+          (window.FrozenRootData.gameId(g) ? '<a class="overview-game-link" href="'+safe(window.FrozenRootData.gameHref('nfl',g))+'">Game details →</a>' : '')+'</article>';
       }
     }
     grid.innerHTML = html;
@@ -256,7 +252,7 @@
       busy = false;
     }
   }
-  refresh();
+  if (location.hash==='#football') refresh();
   window.addEventListener('hashchange', () => {if (location.hash==='#football') refresh();});
   document.addEventListener('visibilitychange', () => {if (!document.hidden && location.hash==='#football') refresh();});
   setInterval(() => {if (location.hash==='#football') refresh();}, 60*1000);

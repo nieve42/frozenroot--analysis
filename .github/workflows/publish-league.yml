@@ -1,0 +1,91 @@
+name: Publish league data
+
+on:
+  workflow_call:
+    inputs:
+      sport:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SPORT: ${{ inputs.sport }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh schedule
+        id: schedule
+        continue-on-error: true
+        run: |
+          case "$SPORT" in
+            mlb) python scripts/update_schedule.py ;;
+            nfl|nba|nhl) python "scripts/update_${SPORT}_schedule.py" ;;
+            *) exit 1 ;;
+          esac
+      - name: Verify results and correct settled scores
+        id: results
+        continue-on-error: true
+        run: |
+          if [[ "$SPORT" == mlb ]]; then
+            python scripts/auto_mlb_picks.py --phase settle
+          else
+            python scripts/auto_sports_picks.py --sport "$SPORT" --phase settle
+          fi
+      - name: Publish schedules and results
+        if: github.ref == 'refs/heads/main'
+        env:
+          SCHEDULE_STATUS: ${{ steps.schedule.outcome }}
+          RESULTS_STATUS: ${{ steps.results.outcome }}
+        run: |
+          python scripts/publication_status.py --sport "$SPORT" --phase schedule --status "$SCHEDULE_STATUS"
+          python scripts/publication_status.py --sport "$SPORT" --phase results --status "$RESULTS_STATUS"
+          python scripts/build_site_snapshot.py --sport "$SPORT"
+          bash scripts/publish_league_files.sh "$SPORT" 'schedule and results'
+      - name: Restore finalized box-score cache
+        if: steps.schedule.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/frozenroot-boxscores
+          key: frozenroot-boxscores-v1-${{ inputs.sport }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: frozenroot-boxscores-v1-${{ inputs.sport }}-
+      - name: Generate frozen pregame predictions
+        id: predictions
+        if: steps.schedule.outcome == 'success'
+        continue-on-error: true
+        env:
+          FROZENROOT_BOXSCORE_CACHE: ${{ runner.temp }}/frozenroot-boxscores
+        run: |
+          if [[ "$SPORT" == mlb ]]; then
+            python scripts/auto_mlb_picks.py --phase forecast
+          else
+            python scripts/auto_sports_picks.py --sport "$SPORT" --phase forecast
+          fi
+      - name: Publish prediction stage status
+        if: github.ref == 'refs/heads/main'
+        env:
+          PREDICTIONS_STATUS: ${{ steps.predictions.outcome }}
+        run: |
+          python scripts/publication_status.py --sport "$SPORT" --phase predictions --status "$PREDICTIONS_STATUS"
+          python scripts/build_site_snapshot.py --sport "$SPORT"
+          bash scripts/publish_league_files.sh "$SPORT" 'predictions'
+      - name: Save finalized box-score cache
+        if: steps.predictions.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/frozenroot-boxscores
+          key: frozenroot-boxscores-v1-${{ inputs.sport }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Flag unsuccessful refreshes
+        if: ${{ always() && (steps.schedule.outcome == 'failure' || steps.results.outcome == 'failure' || steps.predictions.outcome == 'failure') }}
+        run: |
+          echo 'One or more publication stages failed. See the recorded phase outcomes and logs.' >&2
+          exit 1

@@ -1,28 +1,28 @@
-# FROZEN ROOT PREDICTION SYSTEM — Free GitHub Pages edition
+# Frozen Root Prediction System
 
-This version of Frozen Root Prediction System is a static website built for **GitHub Pages Free**: dark blue-and-black design, desktop/mobile layout, official locked picks, a historical performance tracker, and methodology. No hosting subscription or Node.js server is required.
+Frozen Root is a static GitHub Pages dashboard for MLB, NFL, NBA and NHL. It publishes locked pregame winner and score forecasts, compares them with verified results, and tracks automatic and official picks independently.
 
-## Publish for free
+## Publish and check the site
 
-1. Sign in to https://github.com (a free account is sufficient).
-2. Create a **new public repository**, for example `root-frozen`.
-3. Extract `root-frozen-github-pages.zip` on your computer.
-4. In the repository on GitHub, choose **Add file → Upload files**, and upload these files to the repository root: `index.html`, `app.js`, `style.css`, `site.json`, and `README.md`. Commit the upload to the `main` branch. **Do not upload the ZIP as one file.**
-5. In your repository choose **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch** and choose `main` / `(root)`, then save.
-6. GitHub will show your actual Pages link after deployment. Open it on desktop or mobile.
+The site runs on GitHub Pages. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** to use the site's deployment workflow. It republishes after the four league feeds run and checks the deployed site. Scheduled jobs use the package-free Python scripts and public MLB and ESPN feeds.
+
+Run the local site with `python -m http.server 8000` from the repository root. Validate the Python suite with `python -m unittest discover -s scripts -p 'test_*.py'`. The browser smoke test uses `npm install --no-save --no-package-lock playwright@1.58.2`, `npx playwright install chromium`, and `node scripts/smoke_site.cjs`.
 
 ## Update predictions
 
-All published data lives in `site.json` at the root of this repository. Edit that file on GitHub and commit it to update the public website. Once you've connected the **GitHub** app to ChatGPT and granted repository permissions, ask Root to update the official pick or settle a verified result; where connector write access is available, Root can help publish the corresponding file changes through GitHub. This site itself has **no public edit form** or admin password because GitHub Pages is static hosting.
+Automatic picks are published to `auto-<league>-picks.json`. Official picks live in `site.json` for MLB and `<league>-picks.json` for the other three leagues. Use the source schedule's game ID for each official pick, especially for MLB doubleheaders. The site has a public read-only dashboard. An owner with repository access can publish official picks by editing the relevant ledger on GitHub.
 
-`site.json` retains user-confirmed October 18, 2026 Tampa Bay Rays ML vs Cleveland Guardians as LOCKED and PENDING. October 16 Cleveland Guardians selection is also still PENDING here until result verification. Earlier settled picks are represented by the user-supplied historical aggregate through October 15 (3 wins / 5 losses / 0 pushes), not fabricated as individual records.
+Each league workflow writes a compact `snapshot-<league>.json` for the homepage and keeps independent success timestamps for schedules, predictions and results. Rebuild a snapshot locally with `python scripts/build_site_snapshot.py --sport nfl` after editing the NFL feeds. The original MLB historical baseline is included in the 2026 official record.
 
-### Important limitations
+## Replay model performance
 
-- The free site automatically **displays** published picks and **calculates** the win rate; it does not automatically predict games or verify live MLB results.
-- Updating predictions requires editing the tracked JSON (manually, or with the connected GitHub assistant workflow). Real scheduled AI predictions and live data feeds would require additional integrations and could incur fees.
-- This project is for hypothetical $1 entertainment units, not real-money betting or sportsbook transactions.
-- The static files work when hosted by GitHub Pages or another web server. The JSON request may be blocked by browsers if you double-click `index.html` directly on your computer.
+Replays grade models on the same games at two forecast windows. The reports show winner accuracy, probability calibration, and score error. Prospective experimental picks are recorded alongside the public forecast for head-to-head comparisons. Each report describes its source, sample and data availability assumptions.
+
+1. For NFL, download the [nflverse games CSV](https://github.com/nflverse/nfldata/blob/master/data/games.csv) and run `python scripts/backtest_forecasts.py --sport nfl --format nflverse --input games.csv --from-season 2022 --history-from-season 2020 --output model-performance-nfl.json`.
+2. For MLB, NBA or NHL, run `python scripts/collect_forecast_history.py --sport mlb --from-season 2022 --through-season 2025 --output mlb-history.json`. Pass the resulting history to `python scripts/backtest_forecasts.py --sport mlb --input mlb-history.json --from-season 2023 --history-from-season 2022 --output model-performance-mlb.json`. Substitute the league as needed. The published NBA replay uses the official archived seasons from 2022 through 2024, with 2022 as training history.
+3. For richer private or licensed historical data, supply a JSON or JSON Lines file with timezone-aware game and final timestamps. Features and player-availability snapshots need their own source timestamps. Run `python scripts/backtest_forecasts.py --help` for replay settings.
+
+Public final-score collections use an explicit 24-hour availability approximation and provide no historical pregame starter or injury snapshots. Player-availability candidates require actual timestamped inputs.
 
 
 ## Automatic daily MLB game schedule — no subscription

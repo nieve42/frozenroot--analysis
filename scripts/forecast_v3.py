@@ -8,8 +8,11 @@ import json
 import csv
 import gzip
 import io
+import os
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
+from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 from collections import defaultdict
@@ -136,20 +139,66 @@ def mlb_metrics(data):
         out[team]=m
     return out
 
-def nfl_epa(rows):
+def read_metrics_cache(cache, row, sport, feed):
+    if not cache or not str(row.get("id", "")).isdigit():
+        return None
+    file = cache / f'{sport}-{row["id"]}-{feed}.json'
+    try:
+        metrics = json.loads(file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if (isinstance(metrics, dict) and set(metrics) <= {row["home"], row["away"]} and any(metrics.values()) and
+        all(isinstance(values,dict) and all(type(v) in (int,float) and math.isfinite(v) for v in values.values())
+            for values in metrics.values())):
+        return metrics
+    return None
+
+def write_metrics_cache(cache, row, sport, feed, metrics):
+    if not cache or not str(row.get("id", "")).isdigit() or not any(metrics.values()):
+        return
+    file = cache / f'{sport}-{row["id"]}-{feed}.json'
+    pending = None
+    try:
+        cache.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=cache, delete=False) as f:
+            pending = Path(f.name)
+            json.dump(metrics, f)
+        pending.replace(file)
+    except OSError:
+        pass
+    finally:
+        if pending:
+            try:
+                pending.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+def apply_metrics(row, metrics):
+    advanced = {team: values.copy() for team, values in row.get("advanced", {}).items()}
+    for team, values in metrics.items():
+        if values:
+            advanced.setdefault(team, {}).update(values)
+    return dict(row, advanced=advanced) if advanced else row
+
+def nfl_epa(rows, cache=None):
     """Join nflverse play-by-play by team abbreviation and game date.
     Use only eligible completed historical games; missing source is a fallback.
     """
     wanted={}
     aliases={"WSH":"WAS","JAX":"JAX","LAR":"LA","LV":"LV","OAK":"LV","SD":"LAC"}
+    already_known = {}
     for r in rows:
+        cached = read_metrics_cache(cache, r, "nfl", "epa")
+        if cached:
+            already_known[r["id"]] = cached
+            continue
         if r.get("home_abbr") and r.get("away_abbr"):
             h=aliases.get(r["home_abbr"],r["home_abbr"])
             a=aliases.get(r["away_abbr"],r["away_abbr"])
             for d in (r["date"].date(),r["date"].date()-timedelta(days=1)):
                 wanted[(d.isoformat(),h,a)]=r
     sums=defaultdict(lambda:[0.,0,0.,0])
-    years={r["date"].year-(r["date"].month<3) for r in rows}
+    years={r["date"].year-(r["date"].month<3) for r in wanted.values()}
     for year in years:
         try:
             url=f"https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{year}.csv.gz"
@@ -170,21 +219,37 @@ def nfl_epa(rows):
                     if p.get("play_type")=="pass":s[2]+=e;s[3]+=1
         except Exception:
             continue
+    result = []
     for r in rows:
+        if r.get("id") in already_known:
+            result.append(apply_metrics(r, already_known[r["id"]]))
+            continue
+        if "id" not in r:
+            result.append(r)
+            continue
         h,a=r["home"],r["away"]
+        metrics = {}
         for team,opp in ((h,a),(a,h)):
             s=sums[(r["id"],team)];d=sums[(r["id"],opp)]
             if not s[1] or not d[1]:continue
-            m=r.setdefault("advanced",{}).setdefault(team,{})
+            m=metrics.setdefault(team,{})
             m.update(offEPA=s[0]/s[1],defEPA=d[0]/d[1])
             if s[3]:m["passEPA"]=s[2]/s[3]
-    return rows
+        if metrics:
+            write_metrics_cache(cache, r, "nfl", "epa", metrics)
+        result.append(apply_metrics(r, metrics))
+    return result
 
-def enrich(rows,sport):
+def enrich(rows,sport,cache_dir=None):
+    cache_dir = cache_dir or os.getenv("FROZENROOT_BOXSCORE_CACHE")
+    cache = Path(cache_dir) if cache_dir else None
     rows=sorted(rows,key=lambda r:r["date"])
     selected=rows[-LIMITS[sport]:]
     def one(r):
         if not r.get("id"):return r
+        cached = read_metrics_cache(cache, r, sport, "box")
+        if cached:
+            return apply_metrics(r, cached)
         if sport=="mlb":
             data=fetch("https://statsapi.mlb.com/api/v1/game/"+str(r["id"])+"/boxscore")
             m=mlb_metrics(data)
@@ -193,11 +258,13 @@ def enrich(rows,sport):
             teams=[(t.get("team",{}).get("displayName"),stats_map(t)) for t in data.get("boxscore",{}).get("teams",[])]
             if set(n for n,s in teams)!={r["home"],r["away"]}:return r
             m=espn_metrics(sport,teams,{r["home"]:r["home_score"],r["away"]:r["away_score"]})
-        return dict(r,advanced=m) if m else r
+        write_metrics_cache(cache, r, sport, "box", m)
+        return apply_metrics(r, m)
     with ThreadPoolExecutor(max_workers=8) as pool:
         enriched=list(pool.map(one,selected))
-    result=rows[:-len(selected)]+enriched if selected else rows
-    return nfl_epa(result) if sport=="nfl" and result else result
+    if sport=="nfl" and enriched:
+        enriched = nfl_epa(enriched, cache)
+    return rows[:-len(selected)]+enriched if selected else rows
 
 def advanced_features(rows,home,away,at,sport):
     x,eh,ea,n=v2.features(rows,home,away,at,sport)
@@ -239,42 +306,48 @@ def advanced_features(rows,home,away,at,sport):
 
 def train(rows,sport):
     rows=sorted(rows,key=lambda r:r["date"])
-    default,base_report=v2.train(rows,sport)
-    # Separate forward holdout for comparing V3 to a V2 trained only on earlier data.
     cutoff=rows[int(len(rows)*.7)]["date"] if rows else None
-    earlier=[r for r in rows if cutoff and r["date"]<cutoff]
-    base,_=v2.train(earlier,sport)
     examples=[]
     for i,r in enumerate(rows):
         if r["home_score"]==r["away_score"]:continue
-        prior=[g for g in rows[:i] if g["date"]<=r["date"]-timedelta(days=1)]
+        prior=v2.known_history(rows[:i],r["date"])
         x,_,_,n,c=advanced_features(prior,r["home"],r["away"],r["date"],sport)
-        if n>=3:examples.append((x,int(r["home_score"]>r["away_score"]),r["date"],c))
-    tr=[(x,y) for x,y,t,c in examples if t<cutoff] if cutoff else []
-    val=[(x,y,c) for x,y,t,c in examples if t>=cutoff] if cutoff else []
-    report={"trainingGames":len(tr),"validationGames":len(val),"promoted":False,"v2":base_report,
-            "boxscoreGames":sum(bool(r.get("advanced")) for r in rows)}
-    if len(tr)<60 or len(val)<25:return default,None,report
+        if n>=3:examples.append((x,int(r["home_score"]>r["away_score"]),r["date"],n))
+    boxscore_games=sum(any(r.get("advanced", {}).values()) for r in rows)
+    return fit_examples(examples, cutoff, boxscore_games)
+
+def fit_examples(examples, cutoff, boxscore_games=0):
+    default,base_report=v2.fit_examples([(x[:3],y,n) for x,y,_,n in examples])
+    tr=[(x,y,n) for x,y,t,n in examples if t<cutoff] if cutoff else []
+    val=[(x,y,n) for x,y,t,n in examples if t>=cutoff] if cutoff else []
+    base,_=v2.fit_examples([(x[:3],y,n) for x,y,n in tr])
+    report={"sampleGames":len(examples),"trainingGames":len(tr),"validationGames":len(val),
+            "promoted":False,"v2":base_report,"boxscoreGames":boxscore_games}
+    if len(tr)<60 or len(val)<25:
+        report["fallbackReason"]="insufficient-history"
+        return default,None,report
     w=list(base)+[0.]*(len(tr[0][0])-len(base))
     for _ in range(120):
         grad=[0.]*len(w)
-        for x,y in tr:
+        for x,y,_ in tr:
             err=v2.predict(x,w)-y
             for j in range(len(w)):grad[j]+=err*x[j]
         w=[a-.12*(b/len(tr)+.025*a) for a,b in zip(w,grad)]
     def metric(weights):
-        p=[(v2.predict(x,weights),y) for x,y,c in val]
-        return {"accuracy":sum((z>=.5)==bool(y) for z,y in p)/len(p),"logLoss":sum(v2.loss(z,y) for z,y in p)/len(p)}
+        p=[(v2.probability(x,weights,n),y) for x,y,n in val]
+        return {"accuracy":sum((z>=.5)==bool(y) for z,y in p)/len(p),
+                "logLoss":sum(v2.loss(z,y) for z,y in p)/len(p),
+                "brier":sum((z-y)**2 for z,y in p)/len(p)}
     b,c=metric(base),metric(w)
     promoted=c["accuracy"]>=b["accuracy"] and c["logLoss"]<b["logLoss"]
-    report.update(baseline=b,candidate=c,promoted=promoted)
+    report.update(baseline=b,candidate=c,promoted=promoted,
+                  fallbackReason=None if promoted else "chronological-validation")
     return default,tuple(w) if promoted else None,report
 
 def estimate(rows,home,away,at,sport,trained):
     base,candidate,report=trained
     x,eh,ea,n,coverage=advanced_features(sorted(rows,key=lambda r:r["date"]),home,away,at,sport)
-    p=v2.predict(x,candidate or base)
-    p=.5+(p-.5)*min(1.,n/8)
+    p=v2.probability(x,candidate or base,n)
     return p,eh,ea,n,dict(report,availableFeatures=coverage,activeModel="advanced-v3" if candidate else "ensemble-v2")
 
 def pregame_context(sport,game_id,home,away):
