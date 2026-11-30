@@ -94,6 +94,17 @@ async function main() {
     await page.locator('nav a[href="#seasons"]').click();
     await page.locator('#page-seasons').waitFor({ state: 'visible' });
     await page.locator('#modelPerformance .model-performance-sport').first().waitFor();
+    await page.locator('#modelPerformanceFilters select[name="league"]').selectOption('nfl');
+    await page.locator('#modelPerformanceFilters select[name="season"]').selectOption('2026');
+    await page.locator('#modelPerformanceFilters select[name="model"]').selectOption('v1');
+    await page.waitForFunction(() => {
+      const sections = document.querySelectorAll('#modelPerformance .model-performance-sport');
+      return sections.length === 1 && /original scoring model/i.test(sections[0].textContent);
+    });
+    await page.locator('#modelPerformanceFilters select[name="season"]').selectOption('2024');
+    await page.locator('#modelPerformance caption').filter({
+      hasText: /24 hours before game time · \d+ common games/i,
+    }).waitFor();
     await page.locator('nav a[href="#method"]').click();
     await page.locator('#page-method').waitFor({ state: 'visible' });
     assert.match(await page.locator('#page-method').innerText(), /prediction|forecast/i);

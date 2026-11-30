@@ -77,7 +77,11 @@ def espn_metrics(sport,teams,scores):
         m={}
         if sport=="nfl":
             m["passEfficiency"]=get(s,"yardsPerPass","yardsPerPassAttempt","netYardsPerPassAttempt")
-            m["yardsPerPlay"]=get(s,"yardsPerPlay","yardsPerGame")
+            yards_per_play=get(s,"yardsPerPlay","netYardsPerPlay")
+            if yards_per_play is None:
+                yards_per_play=div(get(s,"totalYards","netTotalYards"),
+                                   get(s,"totalOffensivePlays","offensivePlays","plays"))
+            m["yardsPerPlay"]=yards_per_play
             sacks,_=pair(s,"sacksYardsLost")
             if sacks is None:sacks=get(s,"sacks")
             _,attempts=pair(s,"completionAttempts","completionsAttempts")
@@ -247,7 +251,8 @@ def enrich(rows,sport,cache_dir=None):
     selected=rows[-LIMITS[sport]:]
     def one(r):
         if not r.get("id"):return r
-        cached = read_metrics_cache(cache, r, sport, "box")
+        cache_feed = "box-v2" if sport == "nfl" else "box"
+        cached = read_metrics_cache(cache, r, sport, cache_feed)
         if cached:
             return apply_metrics(r, cached)
         if sport=="mlb":
@@ -258,7 +263,7 @@ def enrich(rows,sport,cache_dir=None):
             teams=[(t.get("team",{}).get("displayName"),stats_map(t)) for t in data.get("boxscore",{}).get("teams",[])]
             if set(n for n,s in teams)!={r["home"],r["away"]}:return r
             m=espn_metrics(sport,teams,{r["home"]:r["home_score"],r["away"]:r["away_score"]})
-        write_metrics_cache(cache, r, sport, "box", m)
+        write_metrics_cache(cache, r, sport, cache_feed, m)
         return apply_metrics(r, m)
     with ThreadPoolExecutor(max_workers=8) as pool:
         enriched=list(pool.map(one,selected))

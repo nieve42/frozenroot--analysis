@@ -16,7 +16,7 @@ Each league workflow writes a compact `snapshot-<league>.json` for the homepage 
 
 ## Replay model performance
 
-Replays grade models on the same games at two forecast windows. The reports show winner accuracy, probability calibration, and score error. Prospective experimental picks are recorded alongside the public forecast for head-to-head comparisons. Each report describes its source, sample and data availability assumptions.
+Replays grade models on the same games at two forecast windows, with totals and season-by-season results. The reports show winner accuracy, probability calibration, and score error. Stat-group experiments compare scoring and form alone with scoring and form plus one group of stats, using the same training and evaluation games. Prospective experimental picks are recorded alongside the public forecast for head-to-head comparisons. Each report describes its source, sample and data availability assumptions.
 
 1. For NFL, download the [nflverse games CSV](https://github.com/nflverse/nfldata/blob/master/data/games.csv) and run `python scripts/backtest_forecasts.py --sport nfl --format nflverse --input games.csv --from-season 2022 --history-from-season 2020 --output model-performance-nfl.json`.
 2. For MLB, NBA or NHL, run `python scripts/collect_forecast_history.py --sport mlb --from-season 2022 --through-season 2025 --output mlb-history.json`. Pass the resulting history to `python scripts/backtest_forecasts.py --sport mlb --input mlb-history.json --from-season 2023 --history-from-season 2022 --output model-performance-mlb.json`. Substitute the league as needed. The published NBA replay uses the official archived seasons from 2022 through 2024, with 2022 as training history.
