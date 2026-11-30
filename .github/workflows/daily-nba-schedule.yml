@@ -37,6 +37,7 @@ jobs:
       - name: Generate new frozen automatic NBA winners and projected scores
         run: python scripts/auto_sports_picks.py --sport nba
       - name: Publish NBA slate and completed-game win/loss results
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
