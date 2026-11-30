@@ -13,6 +13,12 @@ class AdvancedTests(unittest.TestCase):
     def test_missing_metrics(self):
         self.assertEqual(v3.espn_metrics("nfl",[("A",{}),("B",{})],{"A":20,"B":10}),{"A":{},"B":{}})
         self.assertEqual(v3.mlb_metrics({}),{})
+    def test_nfl_yards_per_play_uses_offensive_plays(self):
+        teams = [("A", {"totalyards": "330", "totaloffensiveplays": "60"}),
+                 ("B", {"yardspergame": "300"})]
+        metrics = v3.espn_metrics("nfl", teams, {"A": 20, "B": 10})
+        self.assertEqual(metrics["A"]["yardsPerPlay"], 5.5)
+        self.assertNotIn("yardsPerPlay", metrics["B"])
     def test_training_and_fallback(self):
         now=datetime(2026,11,29,tzinfo=timezone.utc)
         rows=[dict(id=str(i),date=now-timedelta(days=150-i),home="A" if i%2 else "B",away="B" if i%2 else "A",

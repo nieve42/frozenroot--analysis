@@ -62,6 +62,8 @@ class BacktestTests(unittest.TestCase):
                 games.append({"id":f"{season}-{day}","date":at,"final_at":at+timedelta(hours=3),
                               "home":"A" if day%2 else "B","away":"B" if day%2 else "A",
                               "home_score":scores[0],"away_score":scores[1],"season":season,
+                              "advanced_at":at+timedelta(hours=5),
+                              "advanced":{"A":{"turnovers":day%3},"B":{"turnovers":day%5}},
                               "contexts":[{"recordedAt":(at-timedelta(hours=2)).isoformat(),"availability":{
                                   "home":{"starterRating":2+day%5/5,"unavailableImpact":0},
                                   "away":{"starterRating":2+day%7/7,"unavailableImpact":0}}}]})
@@ -76,7 +78,14 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(early["models"]["v1"]["probabilityGames"],0)
         self.assertIsNotNone(early["models"]["v4-score"]["marginMae"])
         self.assertGreaterEqual(early["models"]["v3"]["brier"],0)
+        self.assertEqual(early["commonGames"],early["bySeason"]["2025"]["commonGames"])
         for window in (early,late):
+            passing = window["featureExperiments"]["passing-and-protection"]
+            self.assertEqual(passing["status"],"insufficient-coverage")
+            turnovers = window["featureExperiments"]["turnovers"]
+            self.assertEqual(turnovers["status"],"graded")
+            for model in ("baseline","candidate"):
+                self.assertEqual(turnovers["models"][model]["winnerGames"],turnovers["commonGames"])
             for fold in window["folds"]:
                 self.assertLessEqual(v4.parse_time(fold["lastFinalAt"]),v4.parse_time(fold["fitAt"]))
 

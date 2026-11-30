@@ -9,10 +9,18 @@
   const pages = byId('pickArchivePages');
   const count = byId('pickArchiveCount');
   const actions = byId('archiveActions');
+  const performanceFilters = byId('modelPerformanceFilters');
+  const performancePanel = byId('modelPerformance');
   const pageSize = 25;
   const statusNames = { win: 'Correct pick', loss: 'Incorrect pick', pending: 'Pending', push: 'Tie', void: 'Void' };
   const replayNames = { home: 'Home team baseline', elo: 'Elo baseline', v1: 'Original scoring model', v2: 'Version 2.0', v3: 'Version 3.0',
     'v4-form': 'V4 team form candidate', 'v4-availability': 'V4 lineup candidate', 'v4-score': 'V4 score candidate' };
+  const versionGroups = new Map([
+    ['score-form-v1', 'v1'], ['mlb-score-form-v1', 'v1'],
+    ['ensemble-v2', 'v2'], ['score-baseline-v2', 'v2'], ['advanced-v3', 'v3'],
+    ['experimental-form-v4', 'v4-form'], ['experimental-availability-v4', 'v4-availability'], ['experimental-score-v4', 'v4-score']
+  ]);
+  const replayName = key => Object.hasOwn(replayNames, key) ? replayNames[key] : modelName(key);
   let history = [];
   let page = 1;
   let filtered = [];
@@ -21,6 +29,7 @@
   let busy = false;
   let detailRequest = 0;
   let loadingPerformance = false;
+  let performanceData;
 
   async function leagueData(sport) {
     const config = leagues[sport];
@@ -371,43 +380,121 @@
     const percent = val => Number.isFinite(val) ? (100 * val).toFixed(0) + '%' : '—';
     return '<details><summary>Probability calibration for ' + escape(title) + '</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Probability calibration">' +
       '<table><thead><tr><th scope="col">Model</th><th scope="col">Range</th><th scope="col">Games</th><th scope="col">Average forecast</th><th scope="col">Actual win rate</th></tr></thead><tbody>' +
-      entries.map(([key, band]) => '<tr><th scope="row">' + escape(replayNames[key] || key) + '</th><td>' +
+      entries.map(([key, band]) => '<tr><th scope="row">' + escape(replayName(key)) + '</th><td>' +
         percent(band.from) + '–' + percent(band.to) + '</td><td>' + escape(band.games) + '</td><td>' +
         percent(band.meanProbability) + '</td><td>' + percent(band.winRate) + '</td></tr>').join('') + '</tbody></table></div></details>';
+  }
+
+  function perSeasonWindows(replay, season) {
+    return Object.entries(replay?.windows || {}).flatMap(([timing, window]) => {
+      if (!season) return [window];
+      const details = window.bySeason?.[season] ?? replay.bySeason?.[season]?.windows?.[timing];
+      return details ? [{ ...details, hoursBeforeStart: window.hoursBeforeStart }] : [];
+    });
+  }
+
+  function fillFilter(select, allLabel, options) {
+    const selected = select.value;
+    select.replaceChildren(new Option(allLabel, ''), ...options.map(([value, label]) => new Option(label, value)));
+    select.value = options.some(([value]) => value === selected) ? selected : '';
+  }
+
+  function modelsMatching(models, selected) {
+    return Object.fromEntries(Object.entries(models || {}).filter(([key]) =>
+      !selected || (versionGroups.get(key) || key) === selected));
+  }
+
+  function featureTables(league, cutoff, experiments) {
+    const graded = Object.values(experiments || {}).filter(group => group.status === 'graded');
+    if (!graded.length) return '';
+    const name = key => key === 'baseline' ? 'Score and form' : 'Score and form with these stats';
+    return '<details><summary>Tests of individual stat groups · ' + escape(cutoff) + '</summary>' +
+      graded.map(group => performanceTable(league,
+        group.label + ' · ' + group.commonGames + ' common games', group.models, name)).join('') +
+      '</details>';
+  }
+
+  function renderPerformance() {
+    if (!performanceData) return;
+    const league = performanceFilters.elements.namedItem('league').value;
+    const seasonSelect = performanceFilters.elements.namedItem('season');
+    const modelSelect = performanceFilters.elements.namedItem('model');
+    const selectedLeagues = performanceData.filter(({ sport }) => !league || sport === league);
+    const seasonsApi = window.FrozenRootSeason;
+    const seasons = new Set();
+    for (const { sport, picks, replay } of selectedLeagues) {
+      picks.filter(pick => pick.automated).forEach(pick => seasons.add(seasonsApi.seasonForPick(sport, pick)));
+      if (Array.isArray(replay?.seasons)) replay.seasons.forEach(season => seasons.add(Number(season)));
+      Object.keys(replay?.bySeason || {}).forEach(season => seasons.add(Number(season)));
+      for (const window of Object.values(replay?.windows || {})) {
+        Object.keys(window.bySeason || {}).forEach(season => seasons.add(Number(season)));
+      }
+    }
+    fillFilter(seasonSelect, 'All seasons', [...seasons].filter(Number.isInteger).sort((a, b) => b - a)
+      .map(season => [String(season), league ? seasonsApi.label(league, season) : String(season)]));
+
+    const season = seasonSelect.value;
+    const groups = selectedLeagues.map(entry => {
+      const { sport, picks, replay } = entry;
+      const seasonPicks = season ? picks.filter(pick => seasonsApi.seasonForPick(sport, pick) === Number(season)) : picks;
+      return { ...entry, live: livePerformance(seasonPicks, sport), shadow: shadowPerformance(seasonPicks, sport),
+        windows: perSeasonWindows(replay, season) };
+    });
+    const keys = new Set();
+    for (const { live, shadow, windows } of groups) {
+      for (const models of [live, shadow, ...windows.flatMap(window => [window.models, window.availabilityExperiment?.models])]) {
+        Object.keys(models || {}).forEach(key => keys.add(versionGroups.get(key) || key));
+      }
+    }
+    const options = [...keys].map(key => [key, replayName(key)]).sort((a, b) => a[1].localeCompare(b[1]));
+    fillFilter(modelSelect, 'All models', options);
+    const model = modelSelect.value;
+
+    performancePanel.innerHTML = groups.map(({ sport, valid, replay, live, shadow, windows }) => {
+      const { label } = leagues[sport];
+      const published = modelsMatching(live, model);
+      const experimental = modelsMatching(shadow, model);
+      const settled = Object.keys(published).length ? performanceTable(label, 'Settled published picks', published, modelName) :
+        '<p>' + (valid ? 'No settled published picks match these filters.' : 'Published model data is temporarily unavailable.') + '</p>';
+      const historical = windows.map(window => {
+        const cutoff = window.hoursBeforeStart + (window.hoursBeforeStart === 1 ? ' hour' : ' hours') + ' before game time';
+        const models = modelsMatching(window.models, model);
+        const available = window.availabilityExperiment;
+        const withAvailability = modelsMatching(available?.models, model);
+        return (Object.keys(models).length ?
+          performanceTable(label, cutoff + ' · ' + window.commonGames + ' common games', models, replayName) +
+            calibrationTable(models, cutoff) : '') +
+          (available?.commonGames && Object.keys(withAvailability).length ?
+            performanceTable(label, cutoff + ' · ' + available.commonGames + ' games with pregame availability', withAvailability, replayName) : '') +
+          (model ? '' : featureTables(label, cutoff, window.featureExperiments));
+      }).join('');
+      const statGroups = windows.flatMap(window => Object.values(window.featureExperiments || {}));
+      const statsCoverage = !model && statGroups.length && !statGroups.some(group => group.status === 'graded') ?
+        '<p>These historical feeds lack enough timestamped box scores to grade individual stat groups.</p>' : '';
+      return '<article class="panel model-performance-sport"><h3>' + label + '</h3>' + settled +
+        (Object.keys(experimental).length ? '<p>Experimental forecasts recorded before actual games. Sample sizes vary by candidate.</p>' +
+          performanceTable(label, 'Settled model experiments', experimental, replayName) : '') +
+        '<h4>Historical model comparisons</h4>' + (historical ? '<p>' +
+          escape([replay.source, timestamp(replay.generatedAt), typeof replay.availabilityPolicy === 'string' ? replay.availabilityPolicy : '']
+            .filter(Boolean).join(' · ')) + '</p>' + historical + statsCoverage :
+          '<p>' + (replay ? 'No published historical results match these filters.' :
+            'A comparable historical test report has not been published for this league.') + '</p>') + '</article>';
+    }).join('');
   }
 
   async function loadPerformance() {
     if (loadingPerformance) return;
     loadingPerformance = true;
-    const panel = byId('modelPerformance');
-    panel.textContent = 'Loading model results…';
+    if (!performanceData) performancePanel.textContent = 'Loading model results…';
     try {
-      const sections = await Promise.all(Object.entries(leagues).map(async ([sport, config]) => {
+      performanceData = await Promise.all(Object.keys(leagues).map(async sport => {
         const [detail, report] = await Promise.allSettled([leagueData(sport), read('model-performance-' + sport + '.json')]);
         const saved = detail.value;
         const picks = (saved?.picks || []).map(pick => withOutcome(pick, sport, saved.schedule));
-        const live = livePerformance(picks, sport);
-        const shadow = shadowPerformance(picks, sport);
-        const recorded = Object.keys(live).length ? performanceTable(config.label, 'Settled published picks', live, modelName) :
-          '<p>' + (saved?.valid ? 'No settled automatic picks yet.' : 'Published model data is temporarily unavailable.') + '</p>';
         const replay = report.value?.schemaVersion === 1 ? report.value : null;
-        const historic = Object.values(replay?.windows || {}).filter(window => Object.keys(window.models || {}).length)
-          .map(window => {
-            const label = window.hoursBeforeStart + (window.hoursBeforeStart === 1 ? ' hour' : ' hours') + ' before game time';
-            const available = window.availabilityExperiment;
-            const identify = key => replayNames[key] || key;
-            return performanceTable(config.label, label + ' · ' + window.commonGames + ' common games', window.models, identify) +
-              calibrationTable(window.models, label) + (available?.commonGames && Object.keys(available.models || {}).length ?
-                performanceTable(config.label, label + ' · ' + available.commonGames + ' games with pregame availability', available.models, identify) : '');
-          }).join('');
-        return '<article class="panel model-performance-sport"><h3>' + config.label + '</h3>' + recorded +
-          (Object.keys(shadow).length ? '<p>Experimental forecasts recorded before actual games. Sample sizes vary by candidate.</p>' +
-            performanceTable(config.label, 'Settled model experiments', shadow, key => replayNames[key] || key) : '') +
-          '<h4>Historical model comparisons</h4>' + (historic ?
-            '<p>' + escape([replay.source, timestamp(replay.generatedAt), typeof replay.availabilityPolicy === 'string' ? replay.availabilityPolicy : ''].filter(Boolean).join(' · ')) + '</p>' + historic :
-            '<p>A comparable historical test report has not been published for this league.</p>') + '</article>';
+        return { sport, picks, replay, valid: saved?.valid };
       }));
-      panel.innerHTML = sections.join('');
+      renderPerformance();
     } finally {
       loadingPerformance = false;
     }
@@ -426,6 +513,8 @@
     count.scrollIntoView({ block: 'nearest' });
   });
   actions.querySelector('button').addEventListener('click', downloadCsv);
+  performanceFilters.addEventListener('change', renderPerformance);
+  performanceFilters.addEventListener('submit', event => event.preventDefault());
 
   function route() {
     const [name, sport, id] = location.hash.slice(1).split('/');

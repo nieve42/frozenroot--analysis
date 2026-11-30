@@ -416,6 +416,11 @@
         </div>
         <div class="sectionhead"><h2>Model performance</h2><span>SETTLED AUTOMATIC PICKS</span></div>
         <p class="muted">Winner accuracy uses correct picks divided by graded picks. Brier score measures probability error. Lower is better. Margin and total errors are shown in each sport's scoring units.</p>
+        <form id="modelPerformanceFilters" class="panel prediction-filters" aria-label="Filter model performance">
+          <label>League <select name="league"><option value="">All leagues</option><option value="mlb">MLB</option><option value="nfl">NFL</option><option value="nba">NBA</option><option value="nhl">NHL</option></select></label>
+          <label>Season <select name="season"><option value="">All seasons</option></select></label>
+          <label>Model <select name="model"><option value="">All models</option></select></label>
+        </form>
         <div id="modelPerformance" class="model-performance" aria-live="polite"></div>
         <p class="season-archive-disclaimer">WIN and LOSS count only graded winner picks, not pending, void or tied games. The MLB, NFL, NBA and NHL automatic model records remain separate from manually locked Root predictions, preventing double counting. Individual game history stays accessible on its original sport page.</p>
       </section>
@@ -435,6 +440,6 @@
 <script src="./auto-picks.js?v=prediction-details-v1"></script>
 <script src="./season-archive.js?v=prediction-details-v1"></script>
 <script src="./overview.js?v=prediction-details-v1"></script>
-<script src="./prediction-browser.js?v=prediction-details-v1"></script>
+<script src="./prediction-browser.js?v=model-filters-v1"></script>
 </body>
 </html>
