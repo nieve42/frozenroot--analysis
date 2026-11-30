@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-11-30T01:57:46Z",
+  "generatedAt": "2026-11-30T02:44:59Z",
   "date": "2026-11-29",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -81,18 +81,18 @@
       "dateUTC": "2026-11-30T01:30Z",
       "away": "LA Clippers",
       "home": "Golden State Warriors",
-      "status": "In Progress",
-      "awayScore": "22",
-      "homeScore": "14"
+      "status": "Halftime",
+      "awayScore": "59",
+      "homeScore": "50"
     },
     {
       "id": "401910060",
       "dateUTC": "2026-11-30T02:00Z",
       "away": "Minnesota Timberwolves",
       "home": "Sacramento Kings",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null
+      "status": "In Progress",
+      "awayScore": "33",
+      "homeScore": "29"
     }
   ]
 }
