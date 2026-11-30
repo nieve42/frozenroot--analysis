@@ -215,8 +215,8 @@ def make_pick(g, rates, now, rows=None, trained=None):
         "risk": "LOW DATA" if low_data else "MODEL ESTIMATE",
         "analysis": f"Verified scoring, Elo, workload and available batting/pitching box-score metrics with chronological validation, "
                     f"recent game samples: {away} {na}, {home} {nh}. Modest home-field adjustment. "
-                    "Statistical forecast only; does not verify starting pitchers, confirmed lineups, "
-                    "bullpen availability, weather or injuries. No sportsbook odds are used."
+                     "Statistical forecast only; probable pitchers and weather may be captured as context, not weighted inputs. "
+                    "No confirmed lineup or injury adjustments. No sportsbook odds are used."
     }
 
 
@@ -297,8 +297,12 @@ def main():
         playoff = str(g.get("gameType")) in PLAYOFF_TYPES
         if playoff not in rates_cache:
             rates_cache[playoff] = rates_for(final_games, now, playoff)
-        pick = make_pick(g, rates_cache[playoff], now, rows, trained)
+        if utc_dt(g.get("startUTC")) <= datetime.now(timezone.utc):
+            continue
+        context=v3.pregame_context("mlb",game_id,g.get("home"),g.get("away"))
+        pick = make_pick(g, rates_cache[playoff], datetime.now(timezone.utc), rows, trained)
         if pick:
+            pick["pregameContext"]=context
             entries.append(pick)
             known.add(game_id)
             added += 1
