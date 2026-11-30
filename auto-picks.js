@@ -42,6 +42,21 @@
     }).filter(Boolean);
     return 'V2 experimental probabilities · '+graded.length+' graded · Brier '+brier.toFixed(3)+' · '+groups.join(' · ');
   }
+  function modelDetails(p){
+    const v=p?.validation;
+    if(!v?.activeModel)return '';
+    const features=Array.isArray(v.availableFeatures)?v.availableFeatures:[];
+    const labels={passEfficiency:'Passing yards per attempt',yardsPerPlay:'Yards per play',sackRate:'Pass-protection proxy',turnovers:'Turnovers',offEPA:'Offensive EPA',defEPA:'Defensive EPA',passEPA:'Passing EPA',offRating:'Offensive rating',defRating:'Defensive rating',pace:'Estimated pace',effectiveFG:'Effective field-goal %',savePct:'Team save-rate proxy',powerPlayPct:'Power play',penaltyKillPct:'Penalty kill',shotShare:'Shot share',ops:'OPS',strikeoutWalk:'Strikeouts minus walks',fip:'FIP component',reliefPitches:'Relief pitches'};
+    const active=v.activeModel==='advanced-v3'?'V3 advanced candidate':'V2 fallback';
+    let out='<p class="nfl-info"><strong>'+safe(active)+'</strong> · '+safe(v.validationGames||0)+' validation games. '+(features.length?'Available historical features: '+safe(features.map(x=>labels[x]||x).join(', ')):'No advanced box-score features with sufficient coverage.')+'</p>';
+    const ctx=p.pregameContext;
+    if(ctx?.probablePitchers && Object.keys(ctx.probablePitchers).length){
+      out+='<p class="nfl-info">Probable pitchers (context only): '+safe(Object.entries(ctx.probablePitchers).map(([side,name])=>side+': '+name).join(' · '))+'</p>';
+    }
+    if(ctx?.weather && Object.keys(ctx.weather).length)out+='<p class="nfl-info">Weather (context only): '+safe(Object.values(ctx.weather).join(' · '))+'</p>';
+    if(Array.isArray(ctx?.reportedInjuries)&&ctx.reportedInjuries.length)out+='<p class="nfl-info">Reported injuries (context only): '+safe(ctx.reportedInjuries.map(i=>i.player+' — '+i.status).join('; '))+'</p>';
+    return out;
+  }
   function latestCard(s,p){
     if(!p)return '<div class="loading">No automatic '+s.label+' picks have been published yet. The next scheduled update will make pregame forecasts for eligible games.</div>';
     const predicted=score(p,s.field);
@@ -65,7 +80,7 @@
       '<div class="pickchips"><span class="chip locked">❄ FROZEN PREGAME</span>'+
       '<span class="chip '+status(p)+'">'+safe(status(p).toUpperCase())+'</span>'+
       '<span class="chip">STATISTICAL MODEL · NOT CHATGPT</span>'+window.FrozenRootReliability.badge(p,s.sport,true)+'</div>'+
-      (probability(p)?'<p class="nfl-info"><strong>'+safe(probability(p))+'</strong> · experimental, not guaranteed or independently calibrated</p>':'')+projected+final+
+      (probability(p)?'<p class="nfl-info"><strong>'+safe(probability(p))+'</strong> · experimental, not guaranteed or independently calibrated</p>':'')+modelDetails(p)+projected+final+
       '<p class="nfl-info">'+safe(p.analysis||'Automatically calculated from verified previous game scores.')+'</p></div>'+
       '<div class="feature-note"><strong>MODEL NOTE</strong><span>'+safe(p.risk||'Estimated scores are uncertain and not betting advice.')+'</span></div>';
   }
