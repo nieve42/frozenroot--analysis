@@ -13,18 +13,14 @@
   const byId=id=>document.getElementById(id);
   const safe=value=>String(value??'').replace(/[&<>"']/g,c=>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  async function read(path){
-    const response=await fetch('./'+path+'?t='+Date.now(),{cache:'no-store'});
-    if(!response.ok)throw Error('Could not load '+path);
-    return response.json();
-  }
+  const read=window.FrozenRootData.read;
   const scoreField=id=>id==='nhl'?'Goals':id==='mlb'?'Runs':'Points';
   function gradedPicks(sport,picks,schedule){
     const list=Array.isArray(picks)?picks:[];
     return list.map(p=>({...p,...settle.get(p,schedule,scoreField(sport))}));
   }
   function bySeason(sport,picks,id){
-    return picks.filter(p=>sys.seasonForDate(sport,p.date)===id);
+    return picks.filter(p=>sys.seasonForPick(sport,p)===id);
   }
   function mlbTotals(data,id){
     const picks=data.picks||[],baseline=data.baseline||{};
@@ -54,12 +50,9 @@
            recordRow('Official Root picks',sys.totals(bySeason(sport,official,id)));
   }
   function historicYears(sport,data){
-    const dates=[
-      ...(data.official?.picks||[]).map(p=>p.date),
-      ...(data.automatic?.picks||[]).map(p=>p.date)
-    ];
-    if(sport==='mlb'&&data.official.baseline?.asOf)dates.push(data.official.baseline.asOf);
-    return [...new Set(dates.map(d=>sys.seasonForDate(sport,d)).filter(x=>Number.isInteger(x)))].sort((a,b)=>b-a);
+    const picks=[...(data.official?.picks||[]),...(data.automatic?.picks||[])];
+    if(sport==='mlb'&&data.official.baseline?.asOf)picks.push({date:data.official.baseline.asOf});
+    return [...new Set(picks.map(p=>sys.seasonForPick(sport,p)).filter(Number.isInteger))].sort((a,b)=>b-a);
   }
   function paint(spec,data,schedule){
     const sport=spec.id,current=sys.current(sport);
@@ -114,7 +107,7 @@
     }finally{busy=false;}
   }
   const onRoute=()=>{if(location.hash==='#seasons')refresh();};
-  refresh();
+  onRoute();
   window.addEventListener('hashchange',onRoute);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)onRoute();});
   setInterval(onRoute,60000);

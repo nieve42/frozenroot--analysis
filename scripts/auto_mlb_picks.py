@@ -6,10 +6,12 @@ are deliberately separate from the official owner-locked site.json ledger.
 No backfilling: a forecast is first published only before scheduled first pitch.
 A forecast's winner and projected score never change after publication.
 """
+import argparse
 import json
 import math
 import forecast_v2 as v2
 import forecast_v3 as v3
+import forecast_v4 as v4
 import sys
 import time
 from collections import defaultdict
@@ -18,6 +20,9 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+
+from forecast_records import cancelled, forecast_details, grade_game, scheduled
+from forecast_records import season_for_game, selection_method, stamp, update_result, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 PACIFIC = ZoneInfo("America/Los_Angeles")
@@ -31,7 +36,7 @@ PLAYOFF_TYPES = {"F", "D", "L", "W"}
 def utc_dt(value):
     try:
         dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-        return dt.astimezone(timezone.utc)
+        return dt.astimezone(timezone.utc) if dt.tzinfo is not None else None
     except (ValueError, TypeError, AttributeError):
         return None
 
@@ -67,6 +72,8 @@ def team_name(game, side):
 
 def completed(game):
     state = status(game)
+    if any(value in state for value in ("cancel", "postpon", "suspend", "delay", "progress")):
+        return None
     if not ("final" in state or state in ("completed", "game over")):
         return None
     teams = game.get("teams") or {}
@@ -86,8 +93,7 @@ def load_json(path):
 
 
 def source_games(today, existing, need_model):
-    """Fetch recent verified scores and older pending games for settlement."""
-    now = datetime.now(timezone.utc)
+    """Fetch recent source records and any older pending games for settlement."""
     if need_model:
         # Use this season's final scores and a small amount of last year's late
         # season scoring as a prior. League-wide regression prevents overfitting.
@@ -96,25 +102,27 @@ def source_games(today, existing, need_model):
         prior_start = date(prior_year, 9, 1)
         prior_end = date(prior_year, 10, 31)
     else:
-        start = today - timedelta(days=2)
+        start = today - timedelta(days=3)
         prior_start = prior_end = None
-    min_pending = []
+    old_pending_days = set()
     for p in existing:
         if p.get("status") == "pending":
             try:
-                min_pending.append(date.fromisoformat(p["date"]) - timedelta(days=1))
+                pick_day = date.fromisoformat(p["date"])
+                if pick_day < start:
+                    old_pending_days.add(pick_day)
             except (ValueError, TypeError, KeyError):
                 pass
-    if min_pending:
-        start = min(start, min(min_pending))
-    games = get_schedule(start, today)
+    recent = get_schedule(start, today)
     previous = get_schedule(prior_start, prior_end) if need_model else []
-    final = {}
-    for g in games + previous:
+    for pick_day in sorted(old_pending_days):
+        previous.extend(get_schedule(pick_day, min(pick_day + timedelta(days=1), today)))
+    records = {}
+    for g in previous + recent:
         game_id = str(g.get("gamePk") or "")
-        if game_id and completed(g):
-            final[game_id] = g
-    return final
+        if game_id:
+            records[game_id] = g
+    return records
 
 
 def rates_for(games, now, playoff):
@@ -161,13 +169,13 @@ def make_pick(g, rates, now, rows=None, trained=None):
     game_id = str(g.get("gamePk") or "")
     away, home = str(g.get("away") or ""), str(g.get("home") or "")
     game_time = utc_dt(g.get("startUTC"))
-    if not game_id or not game_time or game_time <= now or not away or not home or away == home:
+    if (not game_id or not game_time or game_time <= now or not away or not home or away == home
+            or any(team.lower().endswith("tbd") for team in (away, home))):
         return None
     kind = str(g.get("gameType") or "")
     if kind not in GAME_TYPES:
         return None
-    if any(word in str(g.get("status") or "").lower()
-           for word in ("final", "in progress", "live", "delay", "suspend", "postpon", "cancel")):
+    if not scheduled(g.get("status")):
         return None
     neutral = 4.45
     away_for, away_against, na = rates.get(away, (neutral, neutral, 0))
@@ -178,6 +186,7 @@ def make_pick(g, rates, now, rows=None, trained=None):
     report = {}
     if rows is not None and trained is not None:
         p_home, home_runs, away_runs, _, report = (v3.estimate if len(trained)==3 else v2.estimate)(rows, home, away, now, 'mlb', trained)
+        report.setdefault("activeModel", v2.VERSION)
     take_home = p_home >= .5 if p_home is not None else home_runs >= away_runs
     ra, rh = max(0, int(away_runs+0.5)), max(0, int(home_runs+0.5))
     if ra == rh:
@@ -193,7 +202,7 @@ def make_pick(g, rates, now, rows=None, trained=None):
     winner, opponent = (home, away) if take_home else (away, home)
     score = {"teamRuns": rh if take_home else ra,
              "opponentRuns": ra if take_home else rh}
-    local_day = game_time.astimezone(PACIFIC).date().isoformat()
+    local_day = game_time.astimezone(PACIFIC).date()
     low_data = min(na, nh) < 5
     postseason = kind in PLAYOFF_TYPES
     scope = "postseason-only" if postseason else "regular-season"
@@ -201,119 +210,129 @@ def make_pick(g, rates, now, rows=None, trained=None):
         "id": "mlb-auto-" + game_id,
         "sport": "MLB",
         "gameId": game_id,
-        "date": local_day,
+        "date": local_day.isoformat(),
+        "seasonId": season_for_game("mlb", local_day, g.get("seasonId")),
         "dateUTC": game_time.isoformat().replace("+00:00","Z"),
         "team": winner, "opponent": opponent,
         "away": away, "home": home,
         "pickType": "moneyline",
         "createdBy": "Frozen Root automatic statistical model (not ChatGPT)",
         "automated": True, "locked": True,
-        "createdAt": now.isoformat(timespec="seconds").replace("+00:00","Z"),
+        "createdAt": stamp(now),
         "status": "pending", "projectedScore": score,
         "modelVersion": report.get("activeModel",v2.VERSION) if p_home is not None else "mlb-score-form-v1",
         **({"winProbability":round(max(p_home,1-p_home),4), "probabilityStatus":"experimental estimate", "validation":report} if p_home is not None else {}),
+        **forecast_details(report, nh, na, home_runs, away_runs, 5),
         "risk": "LOW DATA" if low_data else "MODEL ESTIMATE",
-        "analysis": f"Verified scoring, Elo, workload and available batting/pitching box-score metrics with chronological validation, "
-                    f"recent game samples: {away} {na}, {home} {nh}. Modest home-field adjustment. "
+        "analysis": f"{selection_method(report)} Recent game samples: {away} {na}, {home} {nh}. "
                      "Statistical forecast only; probable pitchers and weather may be captured as context, not weighted inputs. "
                     "No confirmed lineup or injury adjustments. No sportsbook odds are used."
     }
 
 
+def settle(entries, source_records, slate_games, now):
+    records = dict(source_records)
+    for game in slate_games:
+        game_id = str(game.get("gamePk") or "")
+        if game_id and game_id not in records:
+            records[game_id] = {
+                "gameDate": game.get("startUTC"),
+                "status": {"detailedState": game.get("status")},
+                "teams": {side: {"team": {"name": game.get(side)}, "score": game.get(side + "Score")}
+                          for side in ("home", "away")},
+            }
+    settled = 0
+    local_day = now.astimezone(PACIFIC).date()
+    for pick in entries:
+        game = records.get(str(pick.get("gameId")))
+        if not game:
+            continue
+        result = completed(game)
+        game_time = utc_dt(game.get("gameDate"))
+        if result and game_time and game_time < now:
+            settled += grade_game(pick, team_name(game, "home"), team_name(game, "away"),
+                                  result["home"], result["away"], "Runs", now, local_day,
+                                  "MLB Stats API final scores")
+        elif cancelled(status(game)):
+            settled += update_result(pick, "void", None, now, local_day,
+                                     "MLB Stats API schedule", "Game canceled")
+    return settled
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--phase", choices=("all", "settle", "forecast"), default="all")
+    args = parser.parse_args()
     now = datetime.now(timezone.utc)
     today = now.astimezone(PACIFIC).date()
     slate = load_json(DAY_FILE)
-    if slate.get("date") != today.isoformat():
-        raise RuntimeError("MLB daily schedule is stale; refusing to predict.")
     dataset = load_json(AUTO_FILE)
     entries = dataset.get("picks")
     if not isinstance(entries, list):
         raise RuntimeError("Malformed MLB auto-picks history")
     games = slate.get("games") or []
+    if args.phase != "forecast":
+        outcomes = source_games(today, entries, need_model=False)
+        settled = settle(entries, outcomes, games, now)
+        if settled:
+            dataset["modelDiagnostics"] = v2.diagnostics(entries)
+            dataset["lastUpdated"] = stamp(now)
+            write_json(AUTO_FILE, dataset)
+        print(f"MLB: automatic settled or corrected={settled}.")
+        if args.phase == "settle":
+            return
+
+    if slate.get("date") != today.isoformat():
+        raise RuntimeError("MLB daily schedule is stale; refusing to predict.")
     known = {str(p.get("gameId")) for p in entries}
-    upcoming = [g for g in games if str(g.get("gamePk")) not in known
-                and utc_dt(g.get("startUTC")) and utc_dt(g["startUTC"]) > now
-                and str(g.get("gameType")) in GAME_TYPES
-                and not any(x in str(g.get("status","")).lower()
-                            for x in ("final", "progress", "delay", "suspend", "postpon", "cancel"))]
-    needs_model = bool(upcoming)
-    final_games = source_games(today, entries, needs_model)
-    # Include today's completed games from the newly published MLB schedule,
-    # but only when status explicitly says Final and scores are valid.
-    for g in games:
-        if "final" in str(g.get("status") or "").lower() and g.get("gamePk"):
-            if type(g.get("awayScore")) is int and type(g.get("homeScore")) is int:
-                final_games[str(g["gamePk"])] = {
-                    "gamePk": g["gamePk"], "gameDate": g.get("startUTC"),
-                    "gameType": g.get("gameType"), "status": {"detailedState":"Final"},
-                    "teams": {"away":{"team":{"name":g.get("away")},"score":g["awayScore"]},
-                              "home":{"team":{"name":g.get("home")},"score":g["homeScore"]}}
-                }
-    settled = 0
-    for p in entries:
-        if p.get("status") != "pending":
-            continue
-        g = final_games.get(str(p.get("gameId")))
-        if g:
-            s = completed(g)
-            if not s:
-                continue
-            away, home = team_name(g, "away"), team_name(g, "home")
-            if p.get("team") == away and p.get("opponent") == home:
-                team_runs, opponent_runs = s["away"], s["home"]
-            elif p.get("team") == home and p.get("opponent") == away:
-                team_runs, opponent_runs = s["home"], s["away"]
-            else:
-                print(f"Skipped mismatch for game {p.get('gameId')}")
-                continue
-            p["status"] = "win" if team_runs > opponent_runs else "loss" if team_runs < opponent_runs else "push"
-            p["actualScore"] = {"teamRuns":team_runs, "opponentRuns":opponent_runs}
-            p["resultVerifiedOn"] = today.isoformat()
-            p["resultSource"] = "MLB Stats API final scores"
-            settled += 1
-        else:
-            g = next((x for x in games if str(x.get("gamePk")) == str(p.get("gameId"))), None)
-            if g and any(x in str(g.get("status","")).lower() for x in ("postpon", "cancel")):
-                p["status"] = "void"
-                p["settlementReason"] = "Game postponed or canceled"
-                p["resultVerifiedOn"] = today.isoformat()
-                settled += 1
+    upcoming = [g for g in games if g.get("gamePk") and str(g["gamePk"]) not in known
+                and (utc_dt(g.get("startUTC")) or now) > now
+                and str(g.get("gameType")) in GAME_TYPES and scheduled(g.get("status"))]
+    if not upcoming:
+        print("MLB: no unpublished pregame picks.")
+        return
+
+    final_games = source_games(today, [], need_model=True)
     rows = []
     for game in final_games.values():
         when, result = utc_dt(game.get("gameDate")), completed(game)
-        home, away = team_name(game,"home"), team_name(game,"away")
+        home, away = team_name(game, "home"), team_name(game, "away")
         if when and when < now and result and home and away and game.get("gameType") in GAME_TYPES:
-            rows.append(dict(id=game.get("gamePk"),date=when,home=home,away=away,home_score=result["home"],away_score=result["away"]))
-    if needs_model:
-        rows = v3.enrich(rows,"mlb")
-    trained = v3.train(rows,"mlb") if needs_model else None
+            rows.append(dict(id=game.get("gamePk"), date=when, home=home, away=away,
+                             postseason=game.get("gameType") in PLAYOFF_TYPES,
+                             home_score=result["home"], away_score=result["away"]))
+    rows = v3.enrich(rows, "mlb")
+    trained = v3.train(rows, "mlb")
+    shadow_models = v4.prepare(rows, "mlb", trained_v3=trained)
     rates_cache = {}
     added = 0
-    for g in sorted(upcoming, key=lambda x: str(x.get("startUTC") or "")):
-        game_id = str(g.get("gamePk"))
-        if game_id in known:
+    for game in sorted(upcoming, key=lambda row: str(row.get("startUTC") or "")):
+        game_id = str(game["gamePk"])
+        game_time = utc_dt(game.get("startUTC"))
+        if game_id in known or game_time <= datetime.now(timezone.utc):
             continue
-        playoff = str(g.get("gameType")) in PLAYOFF_TYPES
+        playoff = str(game.get("gameType")) in PLAYOFF_TYPES
         if playoff not in rates_cache:
             rates_cache[playoff] = rates_for(final_games, now, playoff)
-        if utc_dt(g.get("startUTC")) <= datetime.now(timezone.utc):
-            continue
-        context=v3.pregame_context("mlb",game_id,g.get("home"),g.get("away"))
-        pick = make_pick(g, rates_cache[playoff], datetime.now(timezone.utc), rows, trained)
+        context = v3.pregame_context("mlb", game_id, game.get("home"), game.get("away"))
+        as_of = datetime.now(timezone.utc)
+        context = {**context, "recordedAt": stamp(as_of)}
+        pick = make_pick(game, rates_cache[playoff], as_of, rows, trained)
         if pick:
-            pick["pregameContext"]=context
+            pick["pregameContext"] = context
+            pick["shadowPredictions"] = v4.shadow(rows, game["home"], game["away"], as_of,
+                                                   "mlb", shadow_models, context=context,
+                                                   start=game_time, postseason=playoff)
+            if game_time <= datetime.now(timezone.utc):
+                continue
             entries.append(pick)
             known.add(game_id)
             added += 1
-    if added or settled:
-        dataset["picks"] = entries
+    if added:
         dataset["modelDiagnostics"] = v2.diagnostics(entries)
-        dataset["lastUpdated"] = now.isoformat(timespec="seconds").replace("+00:00","Z")
-        AUTO_FILE.write_text(json.dumps(dataset, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
-    print(f"MLB auto picks: {added} new, {settled} settled; {len(entries)} total. "
-          f"Official site.json was not modified.")
-
+        dataset["lastUpdated"] = stamp(datetime.now(timezone.utc))
+        write_json(AUTO_FILE, dataset)
+    print(f"MLB automatic picks: {added} new; {len(entries)} total.")
 
 if __name__ == "__main__":
     try:

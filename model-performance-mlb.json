@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "sport": "mlb",
+  "generatedAt": "2026-11-30T03:17:12.303537+00:00",
+  "source": "MLB Stats API schedule and verified finals",
+  "availabilityPolicy": "Verified historical final scores. Final availability uses a conservative 24-hour delay after scheduled start. This source contains no archived pregame player availability or timestamped box-score features.",
+  "trainingRefitDays": 70,
+  "seasons": [
+    2023,
+    2024,
+    2025
+  ],
+  "windows": {
+    "early": {
+      "hoursBeforeStart": 24,
+      "commonGames": 7395,
+      "firstGameAt": "2023-03-30T17:05:00+00:00",
+      "lastGameAt": "2025-11-02T00:00:00+00:00",
+      "folds": [
+        {
+          "fitAt": "2023-03-29T17:05:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2022-11-07T00:03:00+00:00"
+        },
+        {
+          "fitAt": "2023-06-07T17:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2023-06-07T01:10:00+00:00"
+        },
+        {
+          "fitAt": "2023-08-16T18:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2023-08-16T01:45:00+00:00"
+        },
+        {
+          "fitAt": "2023-10-27T00:05:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2023-10-26T00:07:00+00:00"
+        },
+        {
+          "fitAt": "2024-03-19T10:05:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2023-11-03T00:03:00+00:00"
+        },
+        {
+          "fitAt": "2024-05-28T16:40:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2024-05-27T23:10:00+00:00"
+        },
+        {
+          "fitAt": "2024-08-06T17:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2024-08-05T23:10:00+00:00"
+        },
+        {
+          "fitAt": "2024-10-16T00:08:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2024-10-15T23:38:00+00:00"
+        },
+        {
+          "fitAt": "2025-03-17T10:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2024-11-01T00:08:00+00:00"
+        },
+        {
+          "fitAt": "2025-05-26T22:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2025-05-26T20:10:00+00:00"
+        },
+        {
+          "fitAt": "2025-08-04T22:40:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2025-08-04T20:10:00+00:00"
+        },
+        {
+          "fitAt": "2025-10-14T00:08:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2025-10-14T00:03:00+00:00"
+        }
+      ],
+      "models": {
+        "elo": {
+          "winnerGames": 7395,
+          "correctWinners": 4046,
+          "accuracy": 0.5471264367816092,
+          "accuracyInterval95": [
+            0.5357595002484062,
+            0.5584444356758337
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6919560147103154,
+          "brier": 0.24920260992831325,
+          "calibration": [
+            {
+              "from": 0.2,
+              "to": 0.3,
+              "games": 3,
+              "meanProbability": 0.26673565130792004,
+              "winRate": 0.6666666666666666
+            },
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 214,
+              "meanProbability": 0.36706614632253404,
+              "winRate": 0.42990654205607476
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 1472,
+              "meanProbability": 0.4611211782315959,
+              "winRate": 0.46127717391304346
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3083,
+              "meanProbability": 0.5523803639940672,
+              "winRate": 0.5244891339604282
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 2216,
+              "meanProbability": 0.6407047593458325,
+              "winRate": 0.5663357400722022
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 400,
+              "meanProbability": 0.7277741635326497,
+              "winRate": 0.6325
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "games": 7,
+              "meanProbability": 0.8060281085512632,
+              "winRate": 0.7142857142857143
+            }
+          ],
+          "scoreGames": 0,
+          "marginMae": null,
+          "totalMae": null,
+          "homeMae": null,
+          "awayMae": null,
+          "activeModels": {
+            "elo": 7395
+          }
+        },
+        "home": {
+          "winnerGames": 7395,
+          "correctWinners": 3903,
+          "accuracy": 0.527789046653144,
+          "accuracyInterval95": [
+            0.5163990585113368,
+            0.5391501777366724
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6935837368916,
+          "brier": 0.2502091558497694,
+          "calibration": [
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 927,
+              "meanProbability": 0.48730771692352687,
+              "winRate": 0.5167206040992449
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 6332,
+              "meanProbability": 0.5330381083597702,
+              "winRate": 0.5296904611497157
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 136,
+              "meanProbability": 0.6076239181511128,
+              "winRate": 0.5147058823529411
+            }
+          ],
+          "scoreGames": 0,
+          "marginMae": null,
+          "totalMae": null,
+          "homeMae": null,
+          "awayMae": null,
+          "activeModels": {
+            "home-team": 7395
+          }
+        },
+        "v1": {
+          "winnerGames": 7395,
+          "correctWinners": 4070,
+          "accuracy": 0.5503718728870859,
+          "accuracyInterval95": [
+            0.539010492196217,
+            0.561680945771586
+          ],
+          "probabilityGames": 0,
+          "logLoss": null,
+          "brier": null,
+          "calibration": [],
+          "scoreGames": 7395,
+          "marginMae": 3.486486747316899,
+          "totalMae": 3.564717655933248,
+          "homeMae": 2.4413824337197143,
+          "awayMae": 2.5325461112730516,
+          "activeModels": {
+            "score-form-v1": 7395
+          }
+        },
+        "v2": {
+          "winnerGames": 7395,
+          "correctWinners": 4089,
+          "accuracy": 0.5529411764705883,
+          "accuracyInterval95": [
+            0.5415845396012874,
+            0.5642428374843366
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6856483398216249,
+          "brier": 0.24625437829448213,
+          "calibration": [
+            {
+              "from": 0.2,
+              "to": 0.3,
+              "games": 6,
+              "meanProbability": 0.2718479222705467,
+              "winRate": 0.16666666666666666
+            },
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 182,
+              "meanProbability": 0.36836543528840127,
+              "winRate": 0.38461538461538464
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 2360,
+              "meanProbability": 0.46396887593185276,
+              "winRate": 0.4703389830508475
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 4005,
+              "meanProbability": 0.5430609340405834,
+              "winRate": 0.5513108614232209
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 797,
+              "meanProbability": 0.6352619258382405,
+              "winRate": 0.6135508155583438
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 45,
+              "meanProbability": 0.7174126554803553,
+              "winRate": 0.5555555555555556
+            }
+          ],
+          "scoreGames": 7395,
+          "marginMae": 3.4829692663270135,
+          "totalMae": 3.5719169291579926,
+          "homeMae": 2.4460701206824824,
+          "awayMae": 2.5331959219243587,
+          "activeModels": {
+            "ensemble-v2": 3506,
+            "score-baseline-v2": 3889
+          }
+        },
+        "v3": {
+          "winnerGames": 7395,
+          "correctWinners": 4084,
+          "accuracy": 0.552265043948614,
+          "accuracyInterval95": [
+            0.5409071290764628,
+            0.5635686850834188
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.685513697959646,
+          "brier": 0.2461932107841226,
+          "calibration": [
+            {
+              "from": 0.2,
+              "to": 0.3,
+              "games": 6,
+              "meanProbability": 0.2718479222705467,
+              "winRate": 0.16666666666666666
+            },
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 206,
+              "meanProbability": 0.36922381253528835,
+              "winRate": 0.3786407766990291
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 2317,
+              "meanProbability": 0.46208445794141806,
+              "winRate": 0.47259387138541215
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3923,
+              "meanProbability": 0.5446924090508457,
+              "winRate": 0.5490695895997961
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 896,
+              "meanProbability": 0.634128531858087,
+              "winRate": 0.6116071428571429
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 47,
+              "meanProbability": 0.7184864318921682,
+              "winRate": 0.574468085106383
+            }
+          ],
+          "scoreGames": 7395,
+          "marginMae": 3.4829692663270135,
+          "totalMae": 3.5719169291579926,
+          "homeMae": 2.4460701206824824,
+          "awayMae": 2.5331959219243587,
+          "activeModels": {
+            "advanced-v3": 3506,
+            "ensemble-v2": 3889
+          }
+        },
+        "v4-form": {
+          "winnerGames": 7395,
+          "correctWinners": 3947,
+          "accuracy": 0.5337390128465179,
+          "accuracyInterval95": [
+            0.5223542888619646,
+            0.5450887011325773
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6947117307487009,
+          "brier": 0.25065899650229273,
+          "calibration": [
+            {
+              "from": 0.2,
+              "to": 0.3,
+              "games": 29,
+              "meanProbability": 0.2697697908697934,
+              "winRate": 0.3103448275862069
+            },
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 360,
+              "meanProbability": 0.3654106735037815,
+              "winRate": 0.5166666666666667
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 1957,
+              "meanProbability": 0.4604163788485037,
+              "winRate": 0.4885028104241185
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3553,
+              "meanProbability": 0.5491463648734612,
+              "winRate": 0.5291303124120461
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 1391,
+              "meanProbability": 0.6351481463383813,
+              "winRate": 0.5787203450754853
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 104,
+              "meanProbability": 0.7226433949181277,
+              "winRate": 0.6346153846153846
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "games": 1,
+              "meanProbability": 0.8253050710275632,
+              "winRate": 1.0
+            }
+          ],
+          "scoreGames": 7395,
+          "marginMae": 3.4829692663270135,
+          "totalMae": 3.5719169291579926,
+          "homeMae": 2.4460701206824824,
+          "awayMae": 2.5331959219243587,
+          "activeModels": {
+            "experimental-form-v4": 7395
+          }
+        },
+        "v4-score": {
+          "winnerGames": 7395,
+          "correctWinners": 4084,
+          "accuracy": 0.552265043948614,
+          "accuracyInterval95": [
+            0.5409071290764628,
+            0.5635686850834188
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.685513697959646,
+          "brier": 0.2461932107841226,
+          "calibration": [
+            {
+              "from": 0.2,
+              "to": 0.3,
+              "games": 6,
+              "meanProbability": 0.2718479222705467,
+              "winRate": 0.16666666666666666
+            },
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 206,
+              "meanProbability": 0.36922381253528835,
+              "winRate": 0.3786407766990291
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 2317,
+              "meanProbability": 0.46208445794141806,
+              "winRate": 0.47259387138541215
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3923,
+              "meanProbability": 0.5446924090508457,
+              "winRate": 0.5490695895997961
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 896,
+              "meanProbability": 0.634128531858087,
+              "winRate": 0.6116071428571429
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 47,
+              "meanProbability": 0.7184864318921682,
+              "winRate": 0.574468085106383
+            }
+          ],
+          "scoreGames": 7395,
+          "marginMae": 3.510057450329561,
+          "totalMae": 3.570565319885222,
+          "homeMae": 2.427815664467657,
+          "awayMae": 2.549482250452384,
+          "activeModels": {
+            "experimental-score-v4": 7395
+          }
+        }
+      },
+      "availabilityExperiment": {
+        "commonGames": 0,
+        "models": {}
+      }
+    },
+    "late": {
+      "hoursBeforeStart": 1,
+      "commonGames": 7395,
+      "firstGameAt": "2023-03-30T17:05:00+00:00",
+      "lastGameAt": "2025-11-02T00:00:00+00:00",
+      "folds": [
+        {
+          "fitAt": "2023-03-30T16:05:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2022-11-07T00:03:00+00:00"
+        },
+        {
+          "fitAt": "2023-06-08T16:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2023-06-08T01:40:00+00:00"
+        },
+        {
+          "fitAt": "2023-08-17T17:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2023-08-17T17:10:00+00:00"
+        },
+        {
+          "fitAt": "2023-10-27T23:05:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2023-10-26T00:07:00+00:00"
+        },
+        {
+          "fitAt": "2024-03-20T09:05:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2023-11-03T00:03:00+00:00"
+        },
+        {
+          "fitAt": "2024-05-29T15:40:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2024-05-29T01:40:00+00:00"
+        },
+        {
+          "fitAt": "2024-08-07T16:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2024-08-07T02:10:00+00:00"
+        },
+        {
+          "fitAt": "2024-10-16T23:08:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2024-10-15T23:38:00+00:00"
+        },
+        {
+          "fitAt": "2025-03-18T09:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2024-11-01T00:08:00+00:00"
+        },
+        {
+          "fitAt": "2025-05-27T21:10:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2025-05-27T20:10:00+00:00"
+        },
+        {
+          "fitAt": "2025-08-05T21:40:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2025-08-04T23:10:00+00:00"
+        },
+        {
+          "fitAt": "2025-10-14T23:08:00+00:00",
+          "trainingGames": 350,
+          "availabilityTrainingGames": 0,
+          "lastFinalAt": "2025-10-14T21:03:00+00:00"
+        }
+      ],
+      "models": {
+        "elo": {
+          "winnerGames": 7395,
+          "correctWinners": 4058,
+          "accuracy": 0.5487491548343475,
+          "accuracyInterval95": [
+            0.5373849353871133,
+            0.560062751558908
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6918281739962588,
+          "brier": 0.24914281443781844,
+          "calibration": [
+            {
+              "from": 0.2,
+              "to": 0.3,
+              "games": 3,
+              "meanProbability": 0.2797810026393183,
+              "winRate": 0.6666666666666666
+            },
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 214,
+              "meanProbability": 0.36702493765663535,
+              "winRate": 0.3878504672897196
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 1456,
+              "meanProbability": 0.4600634208335099,
+              "winRate": 0.46291208791208793
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3138,
+              "meanProbability": 0.5518869166998379,
+              "winRate": 0.5223072020395156
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 2180,
+              "meanProbability": 0.6406588217207644,
+              "winRate": 0.5688073394495413
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 397,
+              "meanProbability": 0.7281707421054892,
+              "winRate": 0.6574307304785895
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "games": 7,
+              "meanProbability": 0.8047663187246593,
+              "winRate": 0.5714285714285714
+            }
+          ],
+          "scoreGames": 0,
+          "marginMae": null,
+          "totalMae": null,
+          "homeMae": null,
+          "awayMae": null,
+          "activeModels": {
+            "elo": 7395
+          }
+        },
+        "home": {
+          "winnerGames": 7395,
+          "correctWinners": 3903,
+          "accuracy": 0.527789046653144,
+          "accuracyInterval95": [
+            0.5163990585113368,
+            0.5391501777366724
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6933162946197536,
+          "brier": 0.25007675994133655,
+          "calibration": [
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 922,
+              "meanProbability": 0.48668549455103965,
+              "winRate": 0.5216919739696312
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 6338,
+              "meanProbability": 0.5329567493735774,
+              "winRate": 0.5291890186178605
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 135,
+              "meanProbability": 0.6076007249148987,
+              "winRate": 0.5037037037037037
+            }
+          ],
+          "scoreGames": 0,
+          "marginMae": null,
+          "totalMae": null,
+          "homeMae": null,
+          "awayMae": null,
+          "activeModels": {
+            "home-team": 7395
+          }
+        },
+        "v1": {
+          "winnerGames": 7395,
+          "correctWinners": 4065,
+          "accuracy": 0.5496957403651116,
+          "accuracyInterval95": [
+            0.5383331620652443,
+            0.5610067129768164
+          ],
+          "probabilityGames": 0,
+          "logLoss": null,
+          "brier": null,
+          "calibration": [],
+          "scoreGames": 7395,
+          "marginMae": 3.487921600922529,
+          "totalMae": 3.5624469746724197,
+          "homeMae": 2.440697191775223,
+          "awayMae": 2.53142844839463,
+          "activeModels": {
+            "score-form-v1": 7395
+          }
+        },
+        "v2": {
+          "winnerGames": 7395,
+          "correctWinners": 4077,
+          "accuracy": 0.5513184584178499,
+          "accuracyInterval95": [
+            0.5399587899032466,
+            0.5626248361605956
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6863086180793966,
+          "brier": 0.24658604883314877,
+          "calibration": [
+            {
+              "from": 0.2,
+              "to": 0.3,
+              "games": 4,
+              "meanProbability": 0.2973791236525908,
+              "winRate": 0.25
+            },
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 200,
+              "meanProbability": 0.3760592453695783,
+              "winRate": 0.445
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 2368,
+              "meanProbability": 0.46155568984324774,
+              "winRate": 0.4683277027027027
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3883,
+              "meanProbability": 0.5448974591341724,
+              "winRate": 0.5488024723152202
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 905,
+              "meanProbability": 0.6347853730792339,
+              "winRate": 0.6121546961325967
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 33,
+              "meanProbability": 0.7158070840395904,
+              "winRate": 0.5454545454545454
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "games": 2,
+              "meanProbability": 0.8128205381145025,
+              "winRate": 0.5
+            }
+          ],
+          "scoreGames": 7395,
+          "marginMae": 3.4859640102427947,
+          "totalMae": 3.5689993488674663,
+          "homeMae": 2.44551205409697,
+          "awayMae": 2.5320346550982404,
+          "activeModels": {
+            "ensemble-v2": 3268,
+            "score-baseline-v2": 4127
+          }
+        },
+        "v3": {
+          "winnerGames": 7395,
+          "correctWinners": 4066,
+          "accuracy": 0.5498309668695064,
+          "accuracyInterval95": [
+            0.5384686264003468,
+            0.5611415612268623
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6858791052777743,
+          "brier": 0.24638185152909842,
+          "calibration": [
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 174,
+              "meanProbability": 0.37409478360321163,
+              "winRate": 0.43103448275862066
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 2367,
+              "meanProbability": 0.4623246291424707,
+              "winRate": 0.47063793831854667
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3958,
+              "meanProbability": 0.5446220175717755,
+              "winRate": 0.5469934310257706
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 870,
+              "meanProbability": 0.6322027927010301,
+              "winRate": 0.6114942528735632
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 26,
+              "meanProbability": 0.7152672882761764,
+              "winRate": 0.6538461538461539
+            }
+          ],
+          "scoreGames": 7395,
+          "marginMae": 3.4859640102427947,
+          "totalMae": 3.5689993488674663,
+          "homeMae": 2.44551205409697,
+          "awayMae": 2.5320346550982404,
+          "activeModels": {
+            "advanced-v3": 3440,
+            "ensemble-v2": 3955
+          }
+        },
+        "v4-form": {
+          "winnerGames": 7395,
+          "correctWinners": 3976,
+          "accuracy": 0.5376605814739689,
+          "accuracyInterval95": [
+            0.5262802145252583,
+            0.549001840438589
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6966599516335487,
+          "brier": 0.25149497456076186,
+          "calibration": [
+            {
+              "from": 0.1,
+              "to": 0.2,
+              "games": 1,
+              "meanProbability": 0.18341751893665548,
+              "winRate": 1.0
+            },
+            {
+              "from": 0.2,
+              "to": 0.3,
+              "games": 41,
+              "meanProbability": 0.2683121294407672,
+              "winRate": 0.5853658536585366
+            },
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 366,
+              "meanProbability": 0.36650945479670005,
+              "winRate": 0.4644808743169399
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 1939,
+              "meanProbability": 0.46042071468500945,
+              "winRate": 0.4858174316658071
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3562,
+              "meanProbability": 0.548131632255557,
+              "winRate": 0.5429533969679955
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 1316,
+              "meanProbability": 0.6326980860779674,
+              "winRate": 0.5562310030395137
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 156,
+              "meanProbability": 0.7304138932735564,
+              "winRate": 0.5769230769230769
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "games": 14,
+              "meanProbability": 0.822627566886448,
+              "winRate": 0.7142857142857143
+            }
+          ],
+          "scoreGames": 7395,
+          "marginMae": 3.4859640102427947,
+          "totalMae": 3.5689993488674663,
+          "homeMae": 2.44551205409697,
+          "awayMae": 2.5320346550982404,
+          "activeModels": {
+            "experimental-form-v4": 7395
+          }
+        },
+        "v4-score": {
+          "winnerGames": 7395,
+          "correctWinners": 4066,
+          "accuracy": 0.5498309668695064,
+          "accuracyInterval95": [
+            0.5384686264003468,
+            0.5611415612268623
+          ],
+          "probabilityGames": 7395,
+          "logLoss": 0.6858791052777743,
+          "brier": 0.24638185152909842,
+          "calibration": [
+            {
+              "from": 0.3,
+              "to": 0.4,
+              "games": 174,
+              "meanProbability": 0.37409478360321163,
+              "winRate": 0.43103448275862066
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "games": 2367,
+              "meanProbability": 0.4623246291424707,
+              "winRate": 0.47063793831854667
+            },
+            {
+              "from": 0.5,
+              "to": 0.6,
+              "games": 3958,
+              "meanProbability": 0.5446220175717755,
+              "winRate": 0.5469934310257706
+            },
+            {
+              "from": 0.6,
+              "to": 0.7,
+              "games": 870,
+              "meanProbability": 0.6322027927010301,
+              "winRate": 0.6114942528735632
+            },
+            {
+              "from": 0.7,
+              "to": 0.8,
+              "games": 26,
+              "meanProbability": 0.7152672882761764,
+              "winRate": 0.6538461538461539
+            }
+          ],
+          "scoreGames": 7395,
+          "marginMae": 3.5160148239984843,
+          "totalMae": 3.568046759385511,
+          "homeMae": 2.42772397569411,
+          "awayMae": 2.5507836988368617,
+          "activeModels": {
+            "experimental-score-v4": 7395
+          }
+        }
+      },
+      "availabilityExperiment": {
+        "commonGames": 0,
+        "models": {}
+      }
+    }
+  }
+}

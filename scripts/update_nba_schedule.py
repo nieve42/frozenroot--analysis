@@ -9,6 +9,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from forecast_records import season_for_game, write_json
+
 PACIFIC = ZoneInfo("America/Los_Angeles")
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "nba-schedule.json"
@@ -54,6 +56,10 @@ def game_from_event(event):
     return {
         "id": str(event.get("id", "")),
         "dateUTC": event.get("date") or competition.get("date"),
+        "awayTeamId": (away.get("team") or {}).get("id"),
+        "homeTeamId": (home.get("team") or {}).get("id"),
+        "neutralSite": competition.get("neutralSite") is True,
+        "postseason": str((event.get("season") or {}).get("type")) == "3",
         "away": team_name(away),
         "home": team_name(home),
         "status": kind.get("description") or kind.get("name") or "Scheduled",
@@ -74,6 +80,7 @@ def main():
             try:
                 when = datetime.fromisoformat(game["dateUTC"].replace("Z", "+00:00"))
                 if when.astimezone(PACIFIC).date() == today:
+                    game["seasonId"] = season_for_game("nba", today, None)
                     found[game["id"]] = game
             except ValueError:
                 continue
@@ -85,7 +92,7 @@ def main():
         "dailyReset": "12:01 AM America/Los_Angeles",
         "games": games
     }
-    DEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json(DEST, data)
     print(f"Updated NBA slate for {today}: {len(games)} games, zero official picks changed.")
 
 

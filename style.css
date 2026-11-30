@@ -442,3 +442,59 @@
   .owner-report-entry{padding:16px}
   .owner-report-entry a{width:100%;min-height:42px}
 }
+
+[hidden]{display:none!important}
+.skip-content{position:fixed;top:10px;left:10px;z-index:60;transform:translateY(-160%);padding:12px 16px;background:#e5f8ff;color:#092137;border-radius:5px;font-weight:700}
+.skip-content:focus{transform:none}
+:is(a,button,select,input,summary,[tabindex="0"]):focus-visible{outline:2px solid #9ce6ff;outline-offset:3px}
+.overview-controls,.archive-pages,.game-detail-nav,#archiveActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.overview-controls{margin:0 0 12px;align-items:end}
+.overview-controls label,.prediction-filters label{display:grid;gap:5px;font-size:.85rem;color:#d1e5f2}
+.overview-controls :is(input,select),.prediction-filters :is(input,select),.prediction-filters button,.archive-pages button,#archiveActions button,.game-summary button{
+  min-height:44px;color:#e4f5ff;background:#102436;border:1px solid #3e6889;border-radius:6px;padding:7px 11px;font:inherit
+}
+.overview-controls :is(input,select),.prediction-filters :is(input,select){color-scheme:dark;width:100%}
+.overview-controls :is(input,select){width:auto}
+.prediction-filters button:not(:disabled),.archive-pages button:not(:disabled),#archiveActions button:not(:disabled),.game-summary button{cursor:pointer}
+.prediction-filters button:hover,.archive-pages button:not(:disabled):hover,#archiveActions button:not(:disabled):hover,.game-summary button:hover{background:#1d4763}
+:is(.archive-pages,#archiveActions) button:disabled{opacity:.5}
+.overview-feed-meta{font-size:.76rem;line-height:1.5;color:#a4c0d5;margin:0 0 8px;overflow-wrap:anywhere}
+#overviewDataNote{min-height:1.4em}
+#overviewDataNote + .sectionhead{margin-top:25px}
+.prediction-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;gap:12px;margin:18px 0 22px}
+.prediction-results td small{display:block;margin-top:.25rem;color:#a7c0d1}
+.prediction-results table{min-width:680px}
+.prediction-results td{white-space:normal;min-width:110px}
+.prediction-results a,.game-detail-nav a,.game-facts a,.overview-help a,.prediction-results a:hover{color:#a8e8ff;text-underline-offset:3px}
+.archive-pages{justify-content:center;margin:14px 0 24px}
+.legacy-history{margin:20px 0}
+.legacy-history summary,.game-forecast summary,.model-performance-sport summary{cursor:pointer;color:#a8e8ff;font-weight:700}
+.legacy-history[open] summary{margin-bottom:12px}
+.game-detail-nav{margin-bottom:15px;justify-content:space-between}
+#game-heading{font-size:clamp(1.9rem,5.5vw,3.65rem);overflow-wrap:anywhere}
+.game-summary{margin:18px 0}
+#gameLinkStatus{font-size:.86rem;margin-left:10px}
+.game-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 18px;margin:0 0 15px}
+.game-facts dt{color:#a9c4d8;font-size:.8rem;margin-bottom:5px}
+.game-facts dd{margin:0;overflow-wrap:anywhere}
+.game-forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.game-forecast h2,.model-performance-sport h3{margin-top:0}
+.game-selection{font-size:1.15rem;font-weight:800;color:#b7eeff}
+.game-forecast :is(p,li),.model-performance-sport :is(p,li){color:#c1d8e8;line-height:1.5}
+.game-forecast details,.model-performance-sport details{border-top:1px solid var(--line);padding:10px 0;margin:6px 0 0}
+.game-forecast li{margin:.35rem 0}
+.model-performance{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin:16px 0 22px}
+.model-performance-sport{min-width:0}
+.model-performance-sport table{min-width:640px}
+.model-performance-sport caption{font-weight:750;text-align:left;margin:10px 0;color:#dcefff}
+.model-performance-sport h4{margin:20px 0 5px;color:#a8e8ff}
+@media(max-width:580px){
+  .prediction-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prediction-filters label:first-child{grid-column:1/-1}
+  #archiveActions{justify-content:flex-end;gap:6px}
+  .overview-controls label{flex:1 1 138px}
+  .overview-controls :is(input,select){width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}

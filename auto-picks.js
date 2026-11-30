@@ -2,6 +2,7 @@
    These are NOT the individually reviewed Root + user official pick ledger. */
 (() => {
   'use strict';
+  const data = window.FrozenRootData;
   const specs = [
     {sport:'mlb', label:'MLB', page:'dashboard', unit:'RUNS', field:'Runs', icon:'⚾'},
     {sport:'nfl', label:'NFL', page:'football', unit:'POINTS', field:'Points', icon:'🏈'},
@@ -33,22 +34,34 @@
   }
   function diagnostics(picks){
     const graded=picks.filter(p=>probability(p)&&['win','loss'].includes(p.status));
-    if(!graded.length)return 'V2 probability validation: no graded predictions yet.';
-    const brier=graded.reduce((s,p)=>s+(p.winProbability-(p.status==='win'?1:0))**2,0)/graded.length;
-    const groups=[[.5,.6],[.6,.7],[.7,.8],[.8,1.01]].map(([lo,hi])=>{
-      const rows=graded.filter(p=>p.winProbability>=lo&&p.winProbability<hi);
-      if(!rows.length)return '';
-      return Math.round(lo*100)+'–'+Math.min(100,Math.round(hi*100))+'%: '+(100*rows.filter(p=>p.status==='win').length/rows.length).toFixed(1)+'% correct (n='+rows.length+')';
-    }).filter(Boolean);
-    return 'V2 experimental probabilities · '+graded.length+' graded · Brier '+brier.toFixed(3)+' · '+groups.join(' · ');
+    if(!graded.length)return 'No published win probabilities have been graded this season.';
+    const byModel=new Map();
+    for(const pick of graded){
+      const version=pick.modelVersion || pick.validation?.activeModel || 'unrecorded';
+      const record=byModel.get(version) || {count:0, squaredError:0};
+      record.count++;
+      record.squaredError+=(pick.winProbability-Number(pick.status==='win'))**2;
+      byModel.set(version,record);
+    }
+    return [...byModel].map(([version,record])=>data.modelName(version)+' · '+record.count+
+      ' graded probabilities · Brier '+(record.squaredError/record.count).toFixed(3)).join(' | ')+'.';
   }
   function modelDetails(p){
     const v=p?.validation;
-    if(!v?.activeModel)return '';
-    const features=Array.isArray(v.availableFeatures)?v.availableFeatures:[];
+    const coverage=p.dataCoverage;
+    const reportedFeatures=coverage?.usedAdvancedFeatures || v?.availableFeatures;
+    const features=Array.isArray(reportedFeatures)?reportedFeatures:[];
     const labels={passEfficiency:'Passing yards per attempt',yardsPerPlay:'Yards per play',sackRate:'Pass-protection proxy',turnovers:'Turnovers',offEPA:'Offensive EPA',defEPA:'Defensive EPA',passEPA:'Passing EPA',offRating:'Offensive rating',defRating:'Defensive rating',pace:'Estimated pace',effectiveFG:'Effective field-goal %',savePct:'Team save-rate proxy',powerPlayPct:'Power play',penaltyKillPct:'Penalty kill',shotShare:'Shot share',ops:'OPS',strikeoutWalk:'Strikeouts minus walks',fip:'FIP component',reliefPitches:'Relief pitches'};
-    const active=v.activeModel==='advanced-v3'?'V3 advanced candidate':'V2 fallback';
-    let out='<p class="nfl-info"><strong>'+safe(active)+'</strong> · '+safe(v.validationGames||0)+' validation games. '+(features.length?'Available historical features: '+safe(features.map(x=>labels[x]||x).join(', ')):'No advanced box-score features with sufficient coverage.')+'</p>';
+    const active=data.modelName(p.modelVersion || v?.activeModel);
+    const validation=Number.isInteger(v?.validationGames)?' · '+v.validationGames+' validation games':'';
+    let out='<p class="nfl-info"><strong>'+safe(active)+'</strong>'+validation+'. '+
+      (features.length?'Sport-specific inputs: '+safe(features.map(x=>labels[x]||x).join(', '))+'.':'')+'</p>';
+    if(Number.isInteger(coverage?.homeGames)&&Number.isInteger(coverage?.awayGames)){
+      out+='<p class="nfl-info">Prior games available: '+coverage.awayGames+' away-team and '+coverage.homeGames+
+        ' home-team games'+(coverage.limited?' · Limited history':'')+'.</p>';
+    }
+    const fallback=data.fallbackName(p.fallbackReason || v?.fallbackReason);
+    if(fallback)out+='<p class="nfl-info">'+safe(fallback)+'</p>';
     const ctx=p.pregameContext;
     if(ctx?.probablePitchers && Object.keys(ctx.probablePitchers).length){
       out+='<p class="nfl-info">Probable pitchers (context only): '+safe(Object.entries(ctx.probablePitchers).map(([side,name])=>side+': '+name).join(' · '))+'</p>';
@@ -72,8 +85,10 @@
       '<section class="actual-final"><div class="actual-final-heading"><span>✓ ACTUAL FINAL SCORE</span><small>VERIFIED RESULT</small></div>'+
       '<div class="actual-final-score"><span>'+safe(p.team)+'</span><strong>'+actual.team+' – '+actual.opponent+'</strong><span>'+safe(p.opponent)+'</span></div>'+
       '<div class="actual-final-winner">🏆 WINNER: '+safe(actual.team>actual.opponent?p.team:actual.team<actual.opponent?p.opponent:'TIE')+'</div></section>' : '';
+    const href=data.gameHref(s.sport,null,p);
+    const locked=data.timestamp(p.createdAt || p.lockedAt);
     return '<div class="picktop"><span class="labelcyan">🤖 AUTO MODEL FORECAST · '+s.label+'</span>'+
-      '<span class="pickdate">'+safe(day(p.date))+'</span></div>'+
+      '<span class="pickdate">'+safe(locked?'Locked '+locked:day(p.date))+'</span></div>'+
       '<div class="pickbody"><span class="labelcyan">AUTOMATIC WINNER PICK</span>'+
       '<div class="picktitle">'+safe(p.team).toUpperCase()+'</div>'+
       '<div class="opp">VERSUS '+safe(p.opponent)+'</div>'+
@@ -81,7 +96,8 @@
       '<span class="chip '+status(p)+'">'+safe(status(p).toUpperCase())+'</span>'+
       '<span class="chip">STATISTICAL MODEL · NOT CHATGPT</span>'+window.FrozenRootReliability.badge(p,s.sport,true)+'</div>'+
       (probability(p)?'<p class="nfl-info"><strong>'+safe(probability(p))+'</strong> · experimental, not guaranteed or independently calibrated</p>':'')+modelDetails(p)+projected+final+
-      '<p class="nfl-info">'+safe(p.analysis||'Automatically calculated from verified previous game scores.')+'</p></div>'+
+      '<p class="nfl-info">'+safe(p.analysis||'Automatically calculated from verified previous game scores.')+'</p>'+
+      (href?'<a class="overview-game-link" href="'+safe(href)+'">Game details →</a>':'')+'</div>'+
       '<div class="feature-note"><strong>MODEL NOTE</strong><span>'+safe(p.risk||'Estimated scores are uncertain and not betting advice.')+'</span></div>';
   }
   function historyRows(s,arr) {
@@ -96,8 +112,9 @@
         '<strong class="actual-history-score">'+actual.team+' – '+actual.opponent+'</strong>'+
         '<small class="actual-history-winner">WINNER: '+safe(actual.team>actual.opponent?p.team:actual.team<actual.opponent?p.opponent:'TIE')+'</small>':
         '<small class="actual-unavailable">'+(status(p)==='void'?'Canceled/void':'Not final')+'</small>';
-      return '<tr><td>'+safe(day(p.date))+'</td><td><strong>'+safe(p.team)+'</strong>'+
-        '<small>AUTO · FROZEN'+(probability(p)?' · '+safe(probability(p)):'')+'</small></td><td>'+safe(p.opponent)+'</td>'+
+      const href=data.gameHref(s.sport,null,p);
+      return '<tr><td>'+safe(day(p.date))+'</td><td><strong>'+(href?'<a href="'+safe(href)+'">'+safe(p.team)+'</a>':safe(p.team))+'</strong>'+
+        '<small>'+safe(data.modelName(p.modelVersion || p.validation?.activeModel))+(probability(p)?' · '+safe(probability(p)):'')+'</small></td><td>'+safe(p.opponent)+'</td>'+
         '<td>'+predictedText+'</td><td>'+actualText+'</td>'+
         '<td><span class="status '+status(p)+'">'+safe(status(p).toUpperCase())+'</span></td></tr>';
     }).join('');
@@ -114,26 +131,20 @@
     busy[s.sport]=true;
     try {
       const results = await Promise.allSettled([
-        fetch('./auto-'+s.sport+'-picks.json?t='+Date.now(),{cache:'no-store'}).then(r=>{
-          if(!r.ok)throw Error('Automatic forecast unavailable');
-          return r.json();
-        }),
-        fetch('./'+(s.sport==='mlb'?'schedule.json':s.sport+'-schedule.json')+'?t='+Date.now(),{cache:'no-store'}).then(r=>{
-          if(!r.ok)throw Error('Schedule unavailable');
-          return r.json();
-        })
+        data.read('auto-'+s.sport+'-picks.json'),
+        data.read(data.leagues[s.sport].schedule)
       ]);
       if(results[0].status!=='fulfilled')throw Error('Automatic forecasts not available');
-      const data=results[0].value;
+      const ledger=results[0].value;
       const schedule=results[1].status==='fulfilled'?results[1].value:null;
-      if(!Array.isArray(data.picks))throw Error('Unexpected prediction data');
+      if(!Array.isArray(ledger.picks))throw Error('Unexpected prediction data');
       // Show a confirmed final result immediately if the new schedule has it,
       // even before the hourly workflow persists the pick's WIN or LOSS.
-      const ordered=data.picks.map(p => ({
+      const ordered=ledger.picks.map(p => ({
         ...p,...window.FrozenRootSportResult.get(p,schedule,s.field)
       })).sort((a,b)=>String(b.createdAt||b.date).localeCompare(String(a.createdAt||a.date)));
       const activeSeason=window.FrozenRootSeason.current(s.sport);
-      const activePicks=ordered.filter(p=>window.FrozenRootSeason.matches(s.sport,p.date));
+      const activePicks=ordered.filter(p=>window.FrozenRootSeason.matches(s.sport,p));
       const wins=activePicks.filter(p=>p.status==='win').length;
       const losses=activePicks.filter(p=>p.status==='loss').length;
       const pending=activePicks.filter(p=>p.status==='pending').length;
@@ -171,7 +182,7 @@
     }finally{busy[s.sport]=false;}
   }
   const updateCurrent=()=>specs.filter(s=>location.hash==='#'+s.page).forEach(refresh);
-  for(const s of specs)refresh(s);
+  updateCurrent();
   window.addEventListener('hashchange',updateCurrent);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCurrent();});
   setInterval(updateCurrent,60000);

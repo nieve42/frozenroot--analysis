@@ -10,6 +10,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from forecast_records import write_json
+
 PACIFIC = ZoneInfo("America/Los_Angeles")
 OUTPUT = Path(__file__).resolve().parents[1] / "schedule.json"
 ENDPOINT = "https://statsapi.mlb.com/api/v1/schedule"
@@ -40,11 +42,15 @@ def game_record(game: dict) -> dict:
     status = game.get("status") or {}
     state = status.get("detailedState", "Scheduled")
     completed = str(state).lower() in ("final", "completed", "game over")
+    season = str(game.get("season") or "")
     return {
         "gamePk": game.get("gamePk"),
         "away": away.get("name", "Away TBD"),
         "home": home.get("name", "Home TBD"),
         "startUTC": game.get("gameDate"),
+        "seasonId": int(season) if season.isascii() and season.isdecimal() and len(season) == 4 else None,
+        "awayTeamId": away.get("id"),
+        "homeTeamId": home.get("id"),
         "status": state,
         "awayScore": (teams.get("away") or {}).get("score") if completed else None,
         "homeScore": (teams.get("home") or {}).get("score") if completed else None,
@@ -72,7 +78,7 @@ def main() -> int:
         "games": games,
     }
     # This file has no predictions or selections, only scheduled games.
-    OUTPUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_json(OUTPUT, out)
     print(f"Refreshed {len(games)} MLB games for {day}; official picks left untouched.")
     return 0
 

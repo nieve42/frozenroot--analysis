@@ -1,8 +1,7 @@
 """Frozen Root v2: leakage-resistant score/Elo ensemble, no external dependencies.
 
-Historical training uses only games starting at least 24h before each prediction
-(a conservative proxy for final-result availability). Live input must already
-be filtered to verified finals. No player/injury data is assumed.
+Historical training uses observed final timestamps when provided. For older
+rows, a 24-hour lag is used as a conservative proxy for final availability.
 """
 import math
 from collections import defaultdict
@@ -58,6 +57,27 @@ def loss(p,y):
 def predict(x, weights):
     return sigmoid(sum(a*b for a,b in zip(x,weights)))
 
+def known_history(rows, at, *, verified_finals=False):
+    """Return only results and advanced features available at the cutoff."""
+    earlier = []
+    for row in rows:
+        if row["date"] >= at:
+            continue
+        final_at = row.get("final_at")
+        if final_at is None:
+            final_at = row["date"] if verified_finals else row["date"]+timedelta(days=1)
+        if final_at > at:
+            continue
+        advanced_at = row.get("advanced_at")
+        if advanced_at and advanced_at > at:
+            row = {key: value for key, value in row.items() if key != "advanced"}
+        earlier.append(row)
+    return earlier
+
+def probability(x, weights, sample):
+    """Shrink both validation and served probabilities with limited history."""
+    return .5+(predict(x,weights)-.5)*min(1.,sample/8)
+
 def train(rows, sport):
     """Fit candidate weights on earlier games, test on later held-out games.
     Promote only if both accuracy and log loss match or beat score baseline.
@@ -67,41 +87,45 @@ def train(rows, sport):
     for i,r in enumerate(ordered):
         if r["home_score"]==r["away_score"]:
             continue
-        prior=[g for g in ordered[:i] if g["date"]<=r["date"]-timedelta(days=1)]
+        prior=known_history(ordered[:i],r["date"])
         x,_,_,n=features(prior,r["home"],r["away"],r["date"],sport)
         if n>=3:
-            examples.append((x,int(r["home_score"]>r["away_score"])))
+            examples.append((x,int(r["home_score"]>r["away_score"]),n))
+    return fit_examples(examples)
+
+def fit_examples(examples):
+    """Fit from precomputed chronological features shared by the replayer."""
     default=(1.6,0.,0.)
-    report={"trainingGames":0,"validationGames":0,"promoted":False}
+    report={"sampleGames":len(examples),"trainingGames":0,"validationGames":0,"promoted":False}
     if len(examples)<80:
+        report["fallbackReason"]="insufficient-history"
         return default, report
     split=int(len(examples)*.7)
     training, validation=examples[:split], examples[split:]
     w=list(default)
     for _ in range(150):
         grad=[0.,0.,0.]
-        for x,y in training:
+        for x,y,_ in training:
             err=predict(x,w)-y
             for j in range(3):
                 grad[j]+=err*x[j]
         w=[v-.3*(g/len(training)+.015*v) for v,g in zip(w,grad)]
     def metrics(weights):
-        ps=[(predict(x,weights),y) for x,y in validation]
+        ps=[(probability(x,weights,n),y) for x,y,n in validation]
         return {"accuracy":sum((p>=.5)==bool(y) for p,y in ps)/len(ps),
                 "logLoss":sum(loss(p,y) for p,y in ps)/len(ps),
                 "brier":sum((p-y)**2 for p,y in ps)/len(ps)}
     baseline,candidate=metrics(default),metrics(w)
     promote=candidate["accuracy"]>=baseline["accuracy"] and candidate["logLoss"]<baseline["logLoss"]
     report.update(trainingGames=len(training),validationGames=len(validation),
-                  baseline=baseline,candidate=candidate,promoted=promote)
+                  baseline=baseline,candidate=candidate,promoted=promote,
+                  fallbackReason=None if promote else "chronological-validation")
     return tuple(w) if promote else default,report
 
 def estimate(rows,home,away,at,sport,trained):
     weights,report=trained
     x,eh,ea,n=features(sorted(rows,key=lambda r:r["date"]),home,away,at,sport)
-    p=predict(x,weights)
-    # Shrink sparse samples, never present an unvalidated probability as calibrated.
-    p=.5+(p-.5)*min(1.,n/8)
+    p=probability(x,weights,n)
     return p,eh,ea,n,report
 
 def diagnostics(entries):

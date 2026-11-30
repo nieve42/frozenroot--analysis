@@ -9,6 +9,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from forecast_records import season_for_game, write_json
+
 PACIFIC = ZoneInfo("America/Los_Angeles")
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "nhl-schedule.json"
@@ -54,6 +56,10 @@ def game_from_event(event):
     return {
         "id": str(event.get("id", "")),
         "dateUTC": event.get("date") or competition.get("date"),
+        "awayTeamId": (away.get("team") or {}).get("id"),
+        "homeTeamId": (home.get("team") or {}).get("id"),
+        "neutralSite": competition.get("neutralSite") is True,
+        "postseason": str((event.get("season") or {}).get("type")) == "3",
         "away": team_name(away),
         "home": team_name(home),
         "status": kind.get("description") or kind.get("name") or "Scheduled",
@@ -77,6 +83,7 @@ def main():
             try:
                 when = datetime.fromisoformat(game["dateUTC"].replace("Z", "+00:00"))
                 local_day = when.astimezone(PACIFIC).date()
+                game["seasonId"] = season_for_game("nhl", local_day, None)
                 if local_day == today:
                     found[game["id"]] = game
                 elif local_day == tomorrow:
@@ -94,7 +101,7 @@ def main():
         "nextDate": tomorrow.isoformat(),
         "upcomingGames": next_games
     }
-    DEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json(DEST, data)
     print(f"Updated NHL slate for {today}: {len(games)} games; "
           f"{len(next_games)} next-day games staged; zero official picks changed.")
 

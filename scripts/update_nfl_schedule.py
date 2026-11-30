@@ -9,6 +9,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from forecast_records import season_for_game, write_json
+
 PT = ZoneInfo("America/Los_Angeles")
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "nfl-schedule.json"
@@ -46,6 +48,10 @@ def make_game(event):
     return {
         "id": str(event.get("id","")),
         "dateUTC": event.get("date") or competition.get("date"),
+        "awayTeamId": (away.get("team") or {}).get("id"),
+        "homeTeamId": (home.get("team") or {}).get("id"),
+        "neutralSite": competition.get("neutralSite") is True,
+        "postseason": str((event.get("season") or {}).get("type")) == "3",
         "away": team_name(away), "home": team_name(home),
         "status": state.get("description") or state.get("name") or "Scheduled",
         "awayScore": away.get("score") if state.get("completed") else None,
@@ -71,6 +77,7 @@ def main():
             except ValueError:
                 continue
             if week_start <= local_day <= week_end:
+                game["seasonId"] = season_for_game("nfl", local_day, (event.get("season") or {}).get("year"))
                 unique[game["id"]] = game
     games = sorted(unique.values(),key=lambda g:(g["dateUTC"],g["id"]))
     output={
@@ -82,7 +89,7 @@ def main():
     }
     # Only replace the schedule after every day has been fetched successfully.
     # Official NFL picks live in a different file and are never removed.
-    DEST.write_text(json.dumps(output,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    write_json(DEST, output)
     print(f"Published NFL week ({week_start} through {week_end}) — {len(games)} games, no picks changed.")
 
 

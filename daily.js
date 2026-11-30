@@ -11,7 +11,8 @@
     const part = name => parts.find(p => p.type === name)?.value || '';
     return part('year') + '-' + part('month') + '-' + part('day');
   };
-  const cancelled = status => /cancel|postpon|suspend|no game/i.test(status || '');
+  const cancelled = status => /cancel|no game|abandon/i.test(status || '');
+  const postponed = status => /postpon|suspend|delay/i.test(status || '');
   const finished = status => /final|completed|game over/i.test(status || '');
   const gameFromAPI = g => ({
     gamePk: g.gamePk,
@@ -29,11 +30,8 @@
     // Prefer live MLB data; a final result need not wait for the next scheduled GitHub publication.
     let saved=null;
     try {
-      const response=await fetch('./schedule.json?ts='+Date.now(),{cache:'no-store'});
-      if(response.ok){
-        const payload=await response.json();
-        if(payload.date===day && Array.isArray(payload.games))saved=payload;
-      }
+      const payload=await window.FrozenRootData.read('schedule.json');
+      if(payload.date===day && Array.isArray(payload.games))saved=payload;
     } catch (_) {}
     try {
       const endpoint='https://statsapi.mlb.com/api/v1/schedule?sportId=1&date='+encodeURIComponent(day);
@@ -48,12 +46,7 @@
       throw error;
     }
   }
-  const gameTime = utc => {
-    if (!utc) return 'TIME TBD';
-    const d = new Date(utc);
-    if (isNaN(d.getTime())) return 'TIME TBD';
-    return new Intl.DateTimeFormat('en-US', {timeZone:'America/Los_Angeles', hour:'numeric', minute:'2-digit', timeZoneName:'short'}).format(d);
-  };
+  const gameTime = utc => window.FrozenRootData.timestamp(utc) || 'Time to be announced';
   function render(data, picks, autoPicks) {
     if (data.date !== localDate()) return;
     const today = localDate();
@@ -66,13 +59,14 @@
     }
     const ordered = [...data.games].sort((a,b) => (a.startUTC || '').localeCompare(b.startUTC || ''));
     box.innerHTML = ordered.map(g => {
-      const official = Array.isArray(picks) && picks.find(p => p.locked && p.date === today &&
-        [p.team, p.opponent].every(n => [g.away, g.home].some(t => t.toLowerCase() === String(n).toLowerCase())));
-      const auto = Array.isArray(autoPicks) && autoPicks.find(p => p.automated && String(p.gameId) === String(g.gamePk));
+      const official = window.FrozenRootData.officialMlbPick(picks, g, data);
+      const id = window.FrozenRootData.gameId(g);
+      const auto = id && Array.isArray(autoPicks) && autoPicks.find(p => p.automated && window.FrozenRootData.pickGameId(p) === id);
       const existing = official || auto;
       const off = cancelled(g.status);
       let badge = '❄ PICK PENDING', badgeClass = 'await-pick';
-      if (off) { badge = 'GAME CANCELED / POSTPONED — NO PENDING PICK'; badgeClass='off'; }
+      if (off) { badge = 'GAME CANCELED'; badgeClass='off'; }
+      else if (postponed(g.status)) { badge = 'GAME DELAYED · AWAITING RESCHEDULE'; badgeClass='off'; }
       else if (existing) { badge=(auto && !official?'🤖 AUTOMATIC PREGAME PICK: ':existing.postStartLock?'◷ POST-START PICK LOCKED: ':'❄ OFFICIAL PICK LOCKED: ') + existing.team; badgeClass='official'; }
       else if (finished(g.status)) { badge='FINAL — NO OFFICIAL PICK'; badgeClass='final'; }
       else if (!Array.isArray(picks)) { badge='PICK STATUS UNAVAILABLE'; badgeClass='off'; }
@@ -108,19 +102,20 @@
       return '<article class="schedule-game">' +
         '<div class="schedule-game-head"><span>GAME ' + safe(g.gamePk || 'TBD') + '</span><span>' + safe(gameTime(g.startUTC)) + '</span></div>' +
         '<h3>' + label + '</h3><p class="schedule-game-state">' + safe(g.status) + (series ? ' · ' + series : '') + '</p>' +
-        '<div class="schedule-status ' + badgeClass + '">' + safe(badge) + '</div>' + (existing && !existing.postStartLock ? '<div class="slate-reliability">'+window.FrozenRootReliability.badge(existing,'mlb',!!(auto && !official))+'</div>' : '') + forecast + actual + '</article>';
+        '<div class="schedule-status ' + badgeClass + '">' + safe(badge) + '</div>' + (existing && !existing.postStartLock ? '<div class="slate-reliability">'+window.FrozenRootReliability.badge(existing,'mlb',!!(auto && !official))+'</div>' : '') + forecast + actual +
+        (window.FrozenRootData.gameId(g) ? '<a class="overview-game-link" href="' + safe(window.FrozenRootData.gameHref('mlb', g)) + '">Game details →</a>' : '') + '</article>';
     }).join('');
   }
   let busy = false;
   async function refresh() {
-    if (busy) return;
+    if (busy || location.hash !== '#dashboard') return;
     busy = true;
     const day = localDate();
     try {
       const results = await Promise.allSettled([
         getSchedule(day),
-        fetch('./site.json?ts=' + Date.now(), {cache:'no-store'}).then(r => {if (!r.ok) throw Error('official picks not available');return r.json();}),
-        fetch('./auto-mlb-picks.json?ts=' + Date.now(), {cache:'no-store'}).then(r => {if (!r.ok) throw Error('automatic picks not available');return r.json();})
+        window.FrozenRootData.read('site.json'),
+        window.FrozenRootData.read('auto-mlb-picks.json')
       ]);
       if (results[0].status !== 'fulfilled') throw results[0].reason;
       const picks = results[1].status === 'fulfilled' && Array.isArray(results[1].value?.picks) ? results[1].value.picks : null;
@@ -133,6 +128,7 @@
     } finally { busy = false; }
   }
   refresh();
+  window.addEventListener('hashchange', refresh);
   setInterval(refresh, 15 * 60 * 1000);
   // Refresh an already-open page when the date changes at 12:01 AM Pacific.
   // Browser timers may be throttled in background tabs; visibilitychange covers that case.

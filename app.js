@@ -76,15 +76,15 @@ function stats(){
   const isCurrent=date=>window.FrozenRootSeason.matches('mlb',date);
   const baseline=state.baseline||{wins:0,losses:0,pushes:0,asOf:'0000-01-01'};
   const useBaseline=isCurrent(baseline.asOf);
-  const currentPicks=state.picks.filter(p=>p.recordEligible!==false&&isCurrent(p.date)&&(!useBaseline||p.date>baseline.asOf));
+  const currentPicks=state.picks.filter(p=>p.recordEligible!==false&&isCurrent(p)&&(!useBaseline||p.date>baseline.asOf));
   const wins=(useBaseline?(Number(baseline.wins)||0):0)+currentPicks.filter(p=>p.status==='win').length;
   const losses=(useBaseline?(Number(baseline.losses)||0):0)+currentPicks.filter(p=>p.status==='loss').length;
   const pushes=(useBaseline?(Number(baseline.pushes)||0):0)+currentPicks.filter(p=>p.status==='push').length;
-  const pending=state.picks.filter(p=>p.recordEligible!==false&&isCurrent(p.date)&&p.status==='pending').length;
+  const pending=state.picks.filter(p=>p.recordEligible!==false&&isCurrent(p)&&p.status==='pending').length;
   return {wins,losses,pushes,pending,season,rate:wins+losses?((wins/(wins+losses))*100).toFixed(1)+'%':'—'};
 }
 function featured(){
-  return state.picks.filter(p=>window.FrozenRootSeason.matches('mlb',p.date))
+  return state.picks.filter(p=>window.FrozenRootSeason.matches('mlb',p))
     .sort((a,b)=>b.date.localeCompare(a.date))[0];
 }
 function renderLatestMlbResult(){
@@ -114,7 +114,7 @@ function renderLatestMlbResult(){
   }
   const note='<p class="overview-help">The verified game result and pregame forecast are displayed separately from official locked-pick results. <a href="'+escapeHtml(g.source)+'" target="_blank" rel="noopener noreferrer">Result source ↗</a></p>';
   const markup=label+score+outcome+extra+note;
-  for(const [id,selector] of [['mlbLatestResult','#page-dashboard .sectionhead'],['overviewLatestMlbResult','#page-overview .overview-games-heading']]){
+  for(const [id,selector] of [['mlbLatestResult','#page-dashboard .sectionhead']]){
     const anchor=document.querySelector(selector);
     if(!anchor)continue;
     let el=document.getElementById(id);
@@ -140,19 +140,49 @@ function render(){
   $('historyFoot').textContent=`Current MLB ${s.season.label} record: ${s.wins} wins / ${s.losses} losses. The verified historical baseline ${state.baseline.wins}-${state.baseline.losses}-${state.baseline.pushes} through ${formatDate(state.baseline.asOf)} stays in the original MLB season record. Owner-confirmed pregame bets reported after the result are labeled in the history; pending results never increase wins or losses. Post-start locked selections are preserved in history but excluded from the pregame performance record.`;
   const pending=sorted.filter(p=>p.status==='pending');
 }
-function showPage(page){
-  const allowed=['overview','dashboard','history','method','control','football','basketball','hockey','seasons'];
-  if(!allowed.includes(page))page='overview';
-  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===`page-${page}`));
-  document.querySelectorAll('.navlink').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
-  $('pageName').textContent=({overview:'ALL-SPORTS DASHBOARD',dashboard:'MLB PREDICTIONS AND RECORD',history:'PICK HISTORY',method:'THE SYSTEM',control:'PATCH NOTES & UPDATES',football:'NFL / FOOTBALL',basketball:'NBA / BASKETBALL',hockey:'NHL / HOCKEY',seasons:'SEASON ARCHIVES'})[page];
-  if($('sportIndicator')) $('sportIndicator').textContent=page==='overview'?'FOUR-SPORT COMMAND CENTER':page==='football'?'FOOTBALL / NFL':page==='basketball'?'BASKETBALL / NBA':page==='hockey'?'HOCKEY / NHL':page==='seasons'?'HISTORICAL RECORD BOOK':'BASEBALL INTELLIGENCE';
-  if(page==='dashboard'||page==='overview')window.scrollTo({top:0,behavior:'instant'});
+const pageTitles={overview:'All-Sports Dashboard',dashboard:'MLB Predictions and Record',history:'Pick Archive',method:'The System',control:'Patch Notes & Updates',football:'NFL / Football',basketball:'NBA / Basketball',hockey:'NHL / Hockey',seasons:'Season Archives',game:'Game Details'};
+async function getState(){
+  try{
+    state=await window.FrozenRootData.read('site.json');
+    render();
+  }catch(_){
+    $('featuredPick').innerHTML='<div class="loading">Published MLB predictions are temporarily unavailable.</div>';
+  }
 }
-async function getState(){const r=await fetch('./site.json',{cache:'no-store'});if(!r.ok)throw Error('Cannot load the published predictions');state=await r.json();render();}
-window.addEventListener('hashchange',()=>showPage(location.hash.replace('#','')));
-showPage(location.hash.replace('#',''));
-getState().catch(err=>{$('featuredPick').innerHTML='<div class="loading">Could not load published predictions. Open this site through GitHub Pages, not directly as a local file.</div>';});
+function showPage(moveFocus){
+  const [path,league]=location.hash.slice(1).split('/');
+  const page=Object.hasOwn(pageTitles,path)?path:'overview';
+  const target=$('page-'+page);
+  document.querySelectorAll('.page').forEach(el=>{
+    el.classList.toggle('active',el===target);
+    el.hidden=el!==target;
+  });
+  const navPage=page==='game'?window.FrozenRootData.leagues[league]?.page:page;
+  document.querySelectorAll('.navlink').forEach(el=>{
+    const current=el.dataset.page===navPage;
+    el.classList.toggle('active',current);
+    if(current)el.setAttribute('aria-current',page==='game'?'location':'page');
+    else el.removeAttribute('aria-current');
+  });
+  $('pageName').textContent=pageTitles[page].toUpperCase();
+  document.title=pageTitles[page]+' | Frozen Root';
+  if($('sportIndicator'))$('sportIndicator').textContent=page==='overview'?'MLB / NFL / NBA / NHL':pageTitles[page].toUpperCase();
+  if(moveFocus){
+    const heading=target.querySelector('h1');
+    if(heading){
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+    }
+    window.scrollTo({top:0});
+  }
+  if((page==='dashboard'||page==='history')&&!state)getState();
+}
+document.querySelector('.skip-content')?.addEventListener('click',event=>{
+  event.preventDefault();
+  $('main-content').focus();
+});
+window.addEventListener('hashchange',()=>showPage(true));
+showPage(false);
 
 let activeMlbSeason=window.FrozenRootSeason.current('mlb').id;
 function checkMlbSeasonRollover(){
