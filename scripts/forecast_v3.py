@@ -5,6 +5,9 @@ chronological validation before it can influence an official auto forecast.
 """
 import math
 import json
+import csv
+import gzip
+import io
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from urllib.request import Request, urlopen
@@ -16,8 +19,8 @@ ESPN={"nfl":"football/nfl","nba":"basketball/nba","nhl":"hockey/nhl"}
 LIMITS={"nfl":140,"nba":220,"nhl":220,"mlb":220}
 # Each metric is oriented so a higher number is better except where noted.
 METRICS={
- "nfl":{"passEfficiency":1,"yardsPerPlay":1,"sackRate":-1,"turnovers":-1},
- "nba":{"offRating":1,"defRating":-1,"pace":0,"effectiveFG":1,"turnovers":-1},
+ "nfl":{"passEfficiency":1,"yardsPerPlay":1,"sackRate":-1,"turnovers":-1,"offEPA":1,"defEPA":-1,"passEPA":1},
+ "nba":{"offRating":1,"defRating":-1,"pace":1,"effectiveFG":1,"turnovers":-1},
  "nhl":{"savePct":1,"powerPlayPct":1,"penaltyKillPct":1,"shotShare":1},
  "mlb":{"ops":1,"strikeoutWalk":1,"fip":-1,"reliefPitches":-1}
 }
@@ -133,6 +136,50 @@ def mlb_metrics(data):
         out[team]=m
     return out
 
+def nfl_epa(rows):
+    """Join nflverse play-by-play by team abbreviation and game date.
+    Use only eligible completed historical games; missing source is a fallback.
+    """
+    wanted={}
+    aliases={"WSH":"WAS","JAX":"JAX","LAR":"LA","LV":"LV","OAK":"LV","SD":"LAC"}
+    for r in rows:
+        if r.get("home_abbr") and r.get("away_abbr"):
+            h=aliases.get(r["home_abbr"],r["home_abbr"])
+            a=aliases.get(r["away_abbr"],r["away_abbr"])
+            for d in (r["date"].date(),r["date"].date()-timedelta(days=1)):
+                wanted[(d.isoformat(),h,a)]=r
+    sums=defaultdict(lambda:[0.,0,0.,0])
+    years={r["date"].year-(r["date"].month<3) for r in rows}
+    for year in years:
+        try:
+            url=f"https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{year}.csv.gz"
+            with urlopen(Request(url,headers={"User-Agent":"FrozenRootResearch/3.0"}),timeout=30) as resp:
+                raw=resp.read(45000001)
+            if len(raw)>45000000:continue
+            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as gz:
+                for p in csv.DictReader(io.TextIOWrapper(gz,encoding="utf-8")):
+                    r=wanted.get((p.get("game_date"),p.get("home_team"),p.get("away_team")))
+                    e=number(p.get("epa"))
+                    if not r or e is None or p.get("play_type") not in ("run","pass") or p.get("no_play")=="1":continue
+                    team=p.get("posteam")
+                    h=aliases.get(r["home_abbr"],r["home_abbr"]);a=aliases.get(r["away_abbr"],r["away_abbr"])
+                    if team not in (h,a):continue
+                    t=r["home"] if team==h else r["away"]
+                    s=sums[(r["id"],t)]
+                    s[0]+=e;s[1]+=1
+                    if p.get("play_type")=="pass":s[2]+=e;s[3]+=1
+        except Exception:
+            continue
+    for r in rows:
+        h,a=r["home"],r["away"]
+        for team,opp in ((h,a),(a,h)):
+            s=sums[(r["id"],team)];d=sums[(r["id"],opp)]
+            if not s[1] or not d[1]:continue
+            m=r.setdefault("advanced",{}).setdefault(team,{})
+            m.update(offEPA=s[0]/s[1],defEPA=d[0]/d[1])
+            if s[3]:m["passEPA"]=s[2]/s[3]
+    return rows
+
 def enrich(rows,sport):
     rows=sorted(rows,key=lambda r:r["date"])
     selected=rows[-LIMITS[sport]:]
@@ -149,7 +196,8 @@ def enrich(rows,sport):
         return dict(r,advanced=m) if m else r
     with ThreadPoolExecutor(max_workers=8) as pool:
         enriched=list(pool.map(one,selected))
-    return rows[:-len(selected)]+enriched if selected else rows
+    result=rows[:-len(selected)]+enriched if selected else rows
+    return nfl_epa(result) if sport=="nfl" and result else result
 
 def advanced_features(rows,home,away,at,sport):
     x,eh,ea,n=v2.features(rows,home,away,at,sport)
