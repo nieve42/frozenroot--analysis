@@ -1,0 +1,18 @@
+{
+  "sport": "mlb",
+  "schedule": {
+    "updatedAt": "2026-11-30T03:27:42Z",
+    "checkedAt": "2026-11-30T03:27:42Z",
+    "status": "success"
+  },
+  "results": {
+    "updatedAt": "2026-11-30T03:27:42Z",
+    "checkedAt": "2026-11-30T03:27:42Z",
+    "status": "success"
+  },
+  "predictions": {
+    "updatedAt": null,
+    "status": "unknown"
+  },
+  "lastRunAt": "2026-11-30T03:27:42Z"
+}
