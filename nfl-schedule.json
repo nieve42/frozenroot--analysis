@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-11-30T03:36:56Z",
+  "generatedAt": "2026-11-30T11:40:35Z",
   "startDate": "2026-11-24",
   "endDate": "2026-11-30",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -210,9 +210,9 @@
       "postseason": false,
       "away": "Las Vegas Raiders",
       "home": "Cleveland Browns",
-      "status": "In Progress",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "16",
+      "homeScore": "13",
       "seasonId": 2026
     },
     {
