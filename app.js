@@ -145,7 +145,7 @@ function showPage(page){
   if(!allowed.includes(page))page='overview';
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===`page-${page}`));
   document.querySelectorAll('.navlink').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
-  $('pageName').textContent=({overview:'ALL-SPORTS DASHBOARD',dashboard:'MLB PREDICTIONS AND RECORD',history:'PICK HISTORY',method:'THE SYSTEM',control:'PUBLISHING',football:'NFL / FOOTBALL',basketball:'NBA / BASKETBALL',hockey:'NHL / HOCKEY',seasons:'SEASON ARCHIVES'})[page];
+  $('pageName').textContent=({overview:'ALL-SPORTS DASHBOARD',dashboard:'MLB PREDICTIONS AND RECORD',history:'PICK HISTORY',method:'THE SYSTEM',control:'PATCH NOTES & UPDATES',football:'NFL / FOOTBALL',basketball:'NBA / BASKETBALL',hockey:'NHL / HOCKEY',seasons:'SEASON ARCHIVES'})[page];
   if($('sportIndicator')) $('sportIndicator').textContent=page==='overview'?'FOUR-SPORT COMMAND CENTER':page==='football'?'FOOTBALL / NFL':page==='basketball'?'BASKETBALL / NBA':page==='hockey'?'HOCKEY / NHL':page==='seasons'?'HISTORICAL RECORD BOOK':'BASEBALL INTELLIGENCE';
   if(page==='dashboard'||page==='overview')window.scrollTo({top:0,behavior:'instant'});
 }
