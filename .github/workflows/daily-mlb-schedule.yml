@@ -37,6 +37,7 @@ jobs:
       - name: Generate frozen automatic MLB pregame winners and projected run totals
         run: python scripts/auto_mlb_picks.py
       - name: Publish latest schedule and MLB automatic win/loss results
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
