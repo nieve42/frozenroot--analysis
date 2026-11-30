@@ -276,3 +276,33 @@ def estimate(rows,home,away,at,sport,trained):
     p=v2.predict(x,candidate or base)
     p=.5+(p-.5)*min(1.,n/8)
     return p,eh,ea,n,dict(report,availableFeatures=coverage,activeModel="advanced-v3" if candidate else "ensemble-v2")
+
+def pregame_context(sport,game_id,home,away):
+    """Source-reported context only, not fitted model features.
+    No historical as-of injury/lineup archive is available to validate adjustments.
+    """
+    if sport=="mlb":
+        data=fetch("https://statsapi.mlb.com/api/v1.1/game/"+str(game_id)+"/feed/live")
+        gd=data.get("gameData",{})
+        state=gd.get("status",{}).get("abstractGameState")
+        if state not in ("Preview",):return {"source":"MLB Stats API","status":"unavailable"}
+        pitchers={side:gd.get("probablePitchers",{}).get(side,{}).get("fullName")
+                  for side in ("home","away")}
+        weather=gd.get("weather",{})
+        return {"source":"MLB Stats API","probablePitchers":{k:v for k,v in pitchers.items() if v},
+                "weather":{k:weather[k] for k in ("temp","condition","wind") if weather.get(k) is not None}}
+    data=fetch("https://site.api.espn.com/apis/site/v2/sports/"+ESPN[sport]+"/summary?"+urlencode({"event":game_id}))
+    header=data.get("header",{})
+    comps=header.get("competitions",[])
+    if not comps or comps[0].get("status",{}).get("type",{}).get("state")!="pre":
+        return {"source":"ESPN game summary","status":"unavailable"}
+    injuries=[]
+    for group in data.get("injuries",[]):
+        team=group.get("team",{}).get("displayName")
+        if team not in (home,away):continue
+        for entry in group.get("injuries",[]):
+            name=entry.get("athlete",{}).get("displayName")
+            status=entry.get("status")
+            if name and isinstance(status,str):injuries.append({"team":team,"player":name,"status":status})
+    return {"source":"ESPN game summary","reportedInjuries":injuries,
+            "note":"Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup."}
