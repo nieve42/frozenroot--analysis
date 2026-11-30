@@ -231,7 +231,7 @@ def forecast(game, config, rates, when, now, sport, rows=None, trained=None):
         "risk":"LOW DATA" if low_data else "MODEL ESTIMATE",
         "analysis":f"{note} Recent game samples: {away} {n_a}, {home} {n_h}. "
                    "Scoring, Elo, opponent-adjusted form, workload and available sport-specific box-score metrics are evaluated chronologically. Probability is experimental. "
-                   "and does not account for confirmed injuries, lineups or betting odds."
+                   "Injuries and lineups are not weighted inputs; no betting odds are used."
     }
 
 
@@ -383,8 +383,12 @@ def main():
         game_at=datetime_utc(g.get("dateUTC"))
         if not game_at:
             continue
-        record=forecast(g,config,rates,game_at,now,sport,rows,trained)
+        if game_at <= utc_now():
+            continue
+        context=v3.pregame_context(sport,game_id,g.get("home"),g.get("away"))
+        record=forecast(g,config,rates,game_at,utc_now(),sport,rows,trained)
         if record:
+            record["pregameContext"]=context
             entries.append(record)
             known_ids.add(game_id)
             added+=1
