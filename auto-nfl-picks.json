@@ -2,7 +2,7 @@
   "sport": "NFL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-11-28T03:55:42Z",
+  "lastUpdated": "2026-11-30T01:38:39Z",
   "picks": [
     {
       "id": "nfl-auto-401873010",
@@ -2269,14 +2269,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 19
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Atlanta Falcons 6, Minnesota Vikings 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Atlanta Falcons 6, Minnesota Vikings 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 28,
+        "opponentPoints": 14
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873085",
@@ -2293,14 +2299,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 27,
         "opponentPoints": 19
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Baltimore Ravens 7, Houston Texans 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Baltimore Ravens 7, Houston Texans 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 26,
+        "opponentPoints": 23
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873087",
@@ -2317,14 +2329,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 25,
         "opponentPoints": 20
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New Orleans Saints 6, Cincinnati Bengals 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New Orleans Saints 6, Cincinnati Bengals 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 19,
+        "opponentPoints": 9
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873088",
@@ -2341,14 +2359,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 21
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New York Giants 6, Indianapolis Colts 7. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New York Giants 6, Indianapolis Colts 7. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 34,
+        "opponentPoints": 30
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873089",
@@ -2365,14 +2389,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 21
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New York Jets 7, Miami Dolphins 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New York Jets 7, Miami Dolphins 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 12,
+        "opponentPoints": 23
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873090",
@@ -2389,14 +2419,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 29,
         "opponentPoints": 21
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Tennessee Titans 6, Jacksonville Jaguars 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Tennessee Titans 6, Jacksonville Jaguars 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 37,
+        "opponentPoints": 20
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873093",
@@ -2413,14 +2449,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 24,
         "opponentPoints": 23
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New England Patriots 6, Los Angeles Chargers 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: New England Patriots 6, Los Angeles Chargers 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 10,
+        "opponentPoints": 35
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873091",
@@ -2437,14 +2479,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 25,
         "opponentPoints": 21
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Seattle Seahawks 6, San Francisco 49ers 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Seattle Seahawks 6, San Francisco 49ers 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 20,
+        "opponentPoints": 17
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873092",
@@ -2461,14 +2509,20 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-24T10:58:33Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 20
       },
       "modelVersion": "score-form-v1",
       "risk": "MODEL ESTIMATE",
-      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Washington Commanders 6, Arizona Cardinals 7. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
+      "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Washington Commanders 6, Arizona Cardinals 7. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds.",
+      "actualScore": {
+        "teamPoints": 27,
+        "opponentPoints": 17
+      },
+      "resultVerifiedOn": "2026-11-29",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873086",
@@ -2518,5 +2572,8 @@
       "risk": "MODEL ESTIMATE",
       "analysis": "Recent verified scoring form, opponent defense and a modest home adjustment. Recent game samples: Carolina Panthers 6, Tampa Bay Buccaneers 6. This is a simple automatic estimate, not a live ChatGPT analysis and does not account for confirmed injuries, lineups or betting odds."
     }
-  ]
+  ],
+  "modelDiagnostics": {
+    "graded": 0
+  }
 }
