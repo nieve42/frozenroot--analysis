@@ -5,6 +5,19 @@
   <meta name="theme-color" content="#070e1a">
   <title>FROZEN ROOT PREDICTION SYSTEM | MLB, NFL, NBA & NHL</title>
   <link rel="stylesheet" href="./style.css?v=owner-health-v1">
+  <style>
+    .patch-release{padding:clamp(20px,4vw,36px);border-color:#285476}
+    .patch-release h2{font-size:clamp(24px,4vw,36px);margin:8px 0 12px;color:var(--ice2)}
+    .patch-release p,.patch-group li{font-size:13px;line-height:1.75;color:#a9bfd3}
+    .patch-release .hero-tags{margin:18px 0 26px}
+    .patch-group{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+    .patch-group h3{font-size:14px;color:var(--ice2);letter-spacing:.6px}
+    .patch-group ul{margin:12px 0 0;padding-left:20px}
+    .patch-group li{margin:9px 0}
+    .patch-group li strong{color:var(--text)}
+    .patch-planned p{margin:12px 0 0}
+    .patch-owner summary{cursor:pointer;color:var(--ice2);font-weight:700;font-size:13px}
+  </style>
 </head>
 <body>
 <div class="ambient"></div>
@@ -39,10 +52,10 @@
       <a class="navlink" href="#seasons" data-page="seasons" title="Completed season records"><span>🏆</span><span class="nav-caption">Seasons</span> Season archives</a>
       <a class="navlink" href="#history" data-page="history"><span>▤</span><span class="nav-caption">History</span> Pick history</a>
       <a class="navlink" href="#method" data-page="method"><span>◇</span><span class="nav-caption">System</span> The system</a>
-      <a class="navlink" href="#control" data-page="control"><span>⚙</span><span class="nav-caption">Update</span> Update the website</a>
+      <a class="navlink" href="#control" data-page="control" aria-label="Patch notes and updates"><span>⚙</span><span class="nav-caption">Updates</span> Patch notes</a>
     </nav>
     <div class="mobile-nav-scroll-note">Swipe to see more sections →</div>
-    <div class="side-bottom"><div class="live-indicator"><span class="pulse"></span> OFFICIAL PICK ARCHIVE</div><p>Frozen picks. Independent analysis. No following the crowd.</p><span class="vtag">FROZEN ROOT / VERSION 1.1</span></div>
+    <div class="side-bottom"><div class="live-indicator"><span class="pulse"></span> OFFICIAL PICK ARCHIVE</div><p>Frozen picks. Independent analysis. No following the crowd.</p><span class="vtag">FROZEN ROOT / VERSION 2.0</span></div>
   </aside>
   <main class="main" id="dashboard">
     <header class="topbar"><div class="bread">FROZEN ROOT PREDICTION SYSTEM <span>/</span> <strong id="pageName">ALL-SPORTS DASHBOARD</strong></div><div class="topright"><span class="small-pill"><span class="tiny-blue-dot"></span> <span id="sportIndicator">FOUR-SPORT COMMAND CENTER</span></span><span class="round-avatar">R</span></div></header>
@@ -104,11 +117,51 @@
       </section>
       <section class="page" id="page-history"><div class="eyebrow"><span class="line"></span> OFFICIAL LEDGER</div><h1 class="subhero">PICK <em>ARCHIVE.</em></h1><p class="muted">A transparent log of locked selections and separately identified owner-confirmed pregame bets, including any reported after the game, with forecasts and verified outcomes kept distinct. Forecasts are always separate from actual final scores.</p><div class="panel hpanel"><div class="panel-title"><h3>Moneyline history</h3><span id="historyCount">0 PICKS</span></div><div class="table-wrap"><table><thead><tr><th>DATE</th><th>TRACKED PICK</th><th>MATCHUP</th><th>PROJECTED RUNS</th><th>ACTUAL SCORE / WINNER</th><th>RESULT</th><th>UNIT</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="historyfoot" id="historyFoot"></div></div></section>
       <section class="page" id="page-method"><div class="eyebrow"><span class="line"></span> UNDER THE ICE</div><h1 class="subhero">THE <em>SYSTEM.</em></h1><p class="muted">Independent baseball analysis. Not betting-app consensus. A disciplined process before every lock.</p><div class="method-grid"><div class="panel method-card"><b>01 / STARTERS</b><h3>Pitching foundation</h3><p>SIERA, xFIP, ERA, WHIP, strikeouts, walks, workload, matchup, and expected innings.</p></div><div class="panel method-card"><b>02 / OFFENSE</b><h3>Real lineups</h3><p>Confirmed batting orders, wRC+, platoon splits, injuries, current form, and hitter matchups.</p></div><div class="panel method-card"><b>03 / BULLPEN</b><h3>The final outs</h3><p>Relief strength, high-leverage options, individual workloads from the last 2–3 days, and postseason form.</p></div><div class="panel method-card"><b>04 / CONTEXT</b><h3>Everything else</h3><p>Park factors, wind direction, weather, defense, and risk assessment before locking the winner.</p></div></div><div class="protocol panel"><h3>Frozen means frozen.</h3><p>Once an official pick is announced, the team cannot be casually changed. Newly verified material news must be documented before any exceptional switch. This site currently preserves official selection identity once added.</p></div></section>
-      <section class="page" id="page-control">
-  <div class="eyebrow"><span class="line"></span> OWNER WORKFLOW</div>
-  <h1 class="subhero">ROOT <em>CONTROL.</em></h1>
-  <p class="muted">Publish changes through your GitHub account. No password, admin token, or secret key belongs in a public website.</p>
-  <div class="admin-grid">
+      <section class="page" id="page-control" aria-label="Frozen Root updates">
+        <div class="eyebrow"><span class="line"></span> RELEASE NOTES / CHANGELOG</div>
+        <h1 class="subhero">FROZEN ROOT <em>UPDATES.</em></h1>
+        <p class="muted">Track the evolution of Frozen Root, from prediction engine upgrades to website improvements. Latest releases appear first.</p>
+        <article class="panel frostpanel patch-release" aria-labelledby="release-2-title">
+          <div class="panel-title"><span>VERSION 2.0 · MAJOR UPDATE</span><time datetime="2026-11-29" class="pickdate">NOV 29, 2026</time></div>
+          <h2 id="release-2-title">Frozen Root 2.0 Updates</h2>
+          <p>New statistical prediction engine across MLB, NFL, NBA and NHL, with experimental win probabilities and stronger performance tracking.</p>
+          <div class="hero-tags"><span>LATEST RELEASE</span><span>4 SPORTS</span><span>DEPLOYED</span></div>
+          <div class="patch-group">
+            <h3>01 / Prediction engine</h3>
+            <ul>
+              <li><strong>Elo team strength:</strong> adds ratings based on verified historical results.</li>
+              <li><strong>Machine learning candidate:</strong> combines scoring form, Elo and time since the last game.</li>
+              <li><strong>Chronological model testing:</strong> compares candidate accuracy and log loss against a scoring baseline using later held-out games; keeps the baseline when the candidate fails the acceptance criteria or data is insufficient.</li>
+              <li><strong>Rest analysis:</strong> includes a basic rest-difference feature, not a full fatigue or travel model.</li>
+            </ul>
+          </div>
+          <div class="patch-group">
+            <h3>02 / Confidence and performance</h3>
+            <ul>
+              <li>New experimental win probability estimates for eligible future automatic predictions.</li>
+              <li>Probability estimates are displayed on the automatic forecast and pick-history sections.</li>
+              <li>Confidence-band win rates, Brier score and log-loss diagnostics track performance as results accumulate.</li>
+              <li>Historical forecasts, locked picks, existing season records and verified outcomes are preserved.</li>
+            </ul>
+          </div>
+          <div class="patch-group">
+            <h3>03 / Website and reliability</h3>
+            <ul>
+              <li>New versioned patch-notes page replaces the main owner-workflow view.</li>
+              <li>Offline regression tests added for all four prediction engines, score consistency and pregame-only forecasts.</li>
+              <li>Version 2.0 code deployed successfully; all four sports update workflows completed successfully after the merge.</li>
+            </ul>
+          </div>
+          <div class="patch-group patch-planned">
+            <h3>04 / Still in development</h3>
+            <p>Verified injuries, player availability, starting pitchers and goalies, advanced sport-specific statistics, score simulations, pregame refreshes, longer multi-season backtests and independently validated probability calibration.</p>
+            <p>Version 2.0 is an experimental statistical upgrade. Improved win rates have not yet been demonstrated; historical picks are not recalculated.</p>
+          </div>
+        </article>
+        <details class="panel protocol patch-owner">
+          <summary>Owner publishing instructions</summary>
+          <p>Existing GitHub publishing instructions are retained here for reference. Never put private tokens or credentials on the public site.</p>
+<div class="admin-grid">
     <div class="panel admin-access"><div class="panel-title"><h3>Publish a new official pick</h3><span>GITHUB MANAGED</span></div>
       <p>Ask Root in ChatGPT to prepare a new MLB pick with a <strong>predicted score for each team</strong> and a <strong>projected total runs</strong>. After confirming and locking it, have Root update the website's <strong>site.json</strong> through the connected GitHub account.</p><p class="small-note">Example forecast (illustrative only): Rays 4 – Guardians 2, projected total 6 runs. The projected score is saved with the official pregame pick and never replaces the actual final result.</p>
       <p class="small-note">Locked teams stay fixed. A change to the public record requires a deliberate source-data edit and a new GitHub commit.</p>
@@ -121,8 +174,8 @@
   <div class="panel protocol"><h3>NFL score forecasts</h3><p>When Root locks a football moneyline pick, we can also publish the estimated final points for each team and projected combined total in <strong>nfl-picks.json</strong>. These are independent pregame forecasts, never automatic final scores.</p></div>
   <div class="panel protocol"><h3>NBA score forecasts</h3><p>Root’s official NBA moneyline picks and predicted scores are published separately in <strong>nba-picks.json</strong>. Each pick can show projected points for both teams and a projected total. Today’s basketball schedule is generated separately and never locks picks automatically.</p></div>
   <div class="panel protocol"><h3>NHL goal forecasts</h3><p>NHL winner picks and projected team goals are saved separately in <strong>nhl-picks.json</strong>. Today's hockey schedule is refreshed independently; it never creates or locks official predictions automatically. Final scores do not overwrite pregame forecasts.</p></div>
-  <div class="panel protocol"><h3>What's automatic today?</h3><p>For <strong>MLB, NFL, NBA, and NHL</strong>, new schedules trigger independent, automatic pregame winner and team-score predictions. Their score-based model uses verified past game results and is <strong>not a live ChatGPT analysis</strong>. The published predictions are frozen, and the system checks final scores to settle automatic picks. MLB automatic picks and Root + owner official locks remain separate. Injuries, lineup changes and bookmaker odds are not inputs to this free model.</p></div>
-</section>
+        </details>
+      </section>
       <section class="page" id="page-football" aria-label="NFL football games">
         <div class="eyebrow"><span class="line"></span> NFL / FOOTBALL COMMAND CENTER</div>
         <section class="auto-record-panel" aria-label="NFL automatic prediction accuracy">
@@ -270,7 +323,7 @@
 </div>
 <script src="./season-records.js?v=mlb-2027-reset-v1"></script>
 <script src="./reliability.js?v=mlb-auto-v1"></script>
-<script src="./app.js?v=mlb-2027-reset-v1"></script>
+<script src="./app.js?v=patch-notes-v2"></script>
 <script src="./daily.js?v=mlb-auto-v1"></script>
 <script src="./sport-results.js?v=mlb-auto-v1"></script>
 <script src="./nfl.js?v=all-sports-v1"></script>
