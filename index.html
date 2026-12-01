@@ -19,6 +19,7 @@
     .patch-planned p{margin:12px 0 0}
     .patch-owner summary{cursor:pointer;color:var(--ice2);font-weight:700;font-size:13px}
   </style>
+  <link rel="stylesheet" href="./arena.css?v=scoreboard-layout">
 </head>
 <body>
 <a class="skip-content" href="#main-content">Skip to content</a>
@@ -43,45 +44,66 @@
 </div>
 <div class="shell">
   <aside class="sidebar">
-    <a href="#overview" class="identity" aria-label="Frozen Root Prediction System home"><span class="snowmark">✳</span><span>FROZEN<span class="brandblue">ROOT</span><small>PREDICTION SYSTEM</small></span></a>
-    <div class="side-label">COMMAND CENTER</div>
-    <nav class="nav" aria-label="Site navigation">
-      <a class="navlink active" href="#overview" data-page="overview" aria-label="All sports home"><span>▦</span><span class="nav-caption">Home</span> All-Sports Dashboard</a>
-      <a class="navlink" href="#dashboard" data-page="dashboard" aria-label="MLB predictions and record"><span>⚾</span><span class="nav-caption">MLB</span> MLB Predictions and Record</a>
-      <a class="navlink" href="#football" data-page="football" title="Football games"><span>🏈</span><span class="nav-caption">NFL</span> Football games</a>
-      <a class="navlink" href="#basketball" data-page="basketball" title="NBA basketball games"><span>🏀</span><span class="nav-caption">NBA</span> NBA basketball</a>
-      <a class="navlink" href="#hockey" data-page="hockey" title="NHL hockey games"><span>🏒</span><span class="nav-caption">NHL</span> NHL hockey</a>
-      <a class="navlink" href="#seasons" data-page="seasons" title="Completed season records"><span>🏆</span><span class="nav-caption">Seasons</span> Season archives</a>
-      <a class="navlink" href="#performance" data-page="performance"><span aria-hidden="true">▥</span> AI Performance</a>
-      <a class="navlink" href="#status" data-page="status"><span aria-hidden="true">◉</span> System Status</a>
-      <a class="navlink" href="#history" data-page="history"><span>▤</span><span class="nav-caption">History</span> Pick history</a>
-      <a class="navlink" href="#method" data-page="method"><span>◇</span><span class="nav-caption">System</span> The system</a>
-      <a class="navlink" href="#control" data-page="control" aria-label="Patch notes and updates"><span>⚙</span><span class="nav-caption">Updates</span> Patch notes</a>
+    <nav class="nav frost-rail" aria-label="Site navigation">
+      <a class="navlink" href="#overview" data-page="overview" title="Games"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></svg><span>Games</span></a>
+      <a class="navlink" href="#history" data-page="history" title="Picks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 0 1 2 2v14l-3-1.5-4 1.5-4-1.5L5 20V6a2 2 0 0 1 2-2Zm2 5h6m-6 4h6"/></svg><span>Picks</span></a>
+      <a class="navlink" href="#performance" data-page="performance" title="AI Performance" aria-label="AI Performance"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M6 15l4-4 3 2 5-6m-4 0h4v4"/></svg><span>AI</span></a>
+      <a class="navlink" href="#seasons" data-page="seasons" title="Seasons"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Zm0 2H4v3a3 3 0 0 0 4 3m8-6h4v3a3 3 0 0 1-4 3m-4 1v5m-4 3h8m-8 0v-3h8v3"/></svg><span>Seasons</span></a>
+      <a class="navlink" href="#status" data-page="status" title="System Status" aria-label="System Status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-6 4 12 3-6h6"/><circle cx="19" cy="5" r="2"/></svg><span>Status</span></a>
+      <a class="navlink" href="#method" data-page="method" title="The System" aria-label="The System"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="4"/></svg><span>System</span></a>
+      <a class="navlink" href="#control" data-page="control" title="Patch Notes" aria-label="Patch Notes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm6 0v5h5M9 12h5m-5 4h5"/></svg><span>Updates</span></a>
     </nav>
-    <div class="side-bottom"><span class="vtag">FROZEN ROOT / VERSION 3.1</span></div>
   </aside>
   <main class="main" id="main-content" tabindex="-1">
-    <header class="topbar"><div class="bread">FROZEN ROOT PREDICTION SYSTEM <span>/</span> <strong id="pageName">ALL-SPORTS DASHBOARD</strong></div><div class="topright"><span class="small-pill"><span class="tiny-blue-dot"></span> <span id="sportIndicator">FOUR-SPORT COMMAND CENTER</span></span><span class="round-avatar">R</span></div></header>
+    <header class="topbar frost-topbar">
+      <a href="#overview" class="frost-brand" aria-label="Frozen Root home"><span class="frost-brand-mark" aria-hidden="true">❄</span><strong>Frozen<span>Root</span></strong></a>
+      <nav class="frost-leagues" aria-label="League schedules"><a class="navlink" href="#overview" data-page="overview">All games</a><a class="navlink" href="#dashboard" data-page="dashboard">MLB</a><a class="navlink" href="#football" data-page="football">NFL</a><a class="navlink" href="#basketball" data-page="basketball">NBA</a><a class="navlink" href="#hockey" data-page="hockey">NHL</a></nav>
+      <a class="frost-status-link" href="#status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-6 4 12 3-6h6"/><circle cx="19" cy="5" r="2"/></svg><span>Feed status</span></a>
+      <span class="sr-only" id="pageName"></span>
+    </header>
     <div class="content">
       <section class="page active" id="page-overview" aria-label="All sports dashboard">
-        <div class="schedule-heading"><h1>Games and predictions</h1><a href="#status">Feed status</a></div>
-        <div class="overview-controls" aria-label="Schedule preferences">
-          <label>Games <select id="overviewGameView"><option value="today">Today</option><option value="next">Upcoming and in progress</option><option value="date">Choose a date</option><option value="finished">Recent final results</option></select></label>
-          <label id="overviewGameDateLabel" hidden>Schedule date <input id="overviewGameDate" type="date"></label>
-          <label>Game time <select id="overviewTimezone"><option value="pacific">Pacific time</option><option value="local">My local time</option></select></label>
-          <label>Favorite team <select id="overviewFavorite"><option value="">No favorite</option></select></label>
+<div class="slate-heading">
+          <div><h1>Games &amp; predictions</h1><p id="overviewDate">Pacific schedule</p></div>
+          <div class="slate-tools">
+            <label class="slate-select"><span class="sr-only">Schedule view</span><select id="overviewGameView"><option value="today">Today</option><option value="next">Upcoming</option><option value="date">Selected day</option><option value="finished">Recent finals</option></select></label>
+            <details class="slate-settings"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg> Filters</summary><div>
+              <label>League <select id="overviewLeague"><option value="">All leagues</option><option value="mlb">MLB</option><option value="nfl">NFL</option><option value="nba">NBA</option><option value="nhl">NHL</option></select></label>
+              <label>Game time <select id="overviewTimezone"><option value="pacific">Pacific time</option><option value="local">My local time</option></select></label>
+              <label>Favorite team <select id="overviewFavorite"><option value="">No favorite</option></select></label>
+            </div></details>
+          </div>
         </div>
-        <div id="overviewFeed" class="overview-feed" aria-live="polite"><div class="overview-empty">Loading game previews…</div></div>
-        <p id="overviewDataNote" class="overview-help" role="status">Checking published data…</p>
-        <div class="sectionhead"><h2>Season prediction records</h2><span id="overviewDate">PACIFIC DATE</span></div>
-        <p class="overview-help">Each automatic record counts correct and incorrect winner picks. Upcoming, tied and void games stay outside the win rate. Separate official records appear in <a href="#seasons">Season Archives</a>.</p>
-        <div class="overview-records" id="overviewRecords" aria-live="polite"><div class="overview-empty">Loading published season records…</div></div>
-        <section class="owner-report-entry" aria-label="Owner-only health reports">
+        <div class="slate-calendar" aria-label="Schedule calendar">
+          <button id="overviewPrevWeek" type="button" aria-label="Previous week">‹</button>
+          <div id="overviewCalendar" class="calendar-days" aria-label="Select a day"></div>
+          <button id="overviewNextWeek" type="button" aria-label="Next week">›</button>
+          <label class="slate-date" title="Choose a date"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></svg><span class="sr-only">Choose a date</span><input id="overviewGameDate" type="date"></label>
+        </div>
+        <div class="slate-layout">
+          <div class="slate-main">
+            <section id="overviewFeature" class="feature-slot" aria-label="Featured matchup"><p>Loading today’s games…</p></section>
+            <section class="record-board" aria-labelledby="record-board-title">
+              <div class="record-board-heading"><div><h2 id="record-board-title">Season records</h2><p>Automatic picks</p></div><a href="#seasons">Season archives <span aria-hidden="true">↗</span></a></div>
+              <div class="overview-records" id="overviewRecords" aria-live="polite"><p>Loading records…</p></div>
+            </section>
+          </div>
+          <section class="schedule-board" aria-labelledby="slate-list-title">
+            <div class="schedule-board-heading"><div><h2 id="slate-list-title">Today’s slate</h2><p id="overviewSlateCount"></p></div></div>
+            <div id="overviewFeed" class="slate-fixtures" aria-live="polite"><p>Loading games…</p></div>
+            <p id="overviewDataNote" class="schedule-feed-note" role="status"></p>
+          </section>
+        </div>
+                <section class="owner-report-entry" aria-label="Owner-only health reports">
           <div><strong>🔒 ROOT’S HEALTH REPORTS</strong><p>Private diagnostics, accessible only through an authorized GitHub account. Detailed health findings are never embedded in this public website.</p></div>
           <a href="https://github.com/nieve42/frozenroot-analysis/blob/main/reports/README.md" target="_blank" rel="noopener noreferrer">Open private reports ↗</a>
         </section>
       </section>
       <section class="page" id="page-dashboard">
+        <div class="league-heading"><h1>MLB games</h1><span id="scheduleDate">CHECKING SCHEDULE</span></div>
+        <div id="scheduleMeta" class="schedule-meta" aria-live="polite">Checking MLB schedule...</div>
+        <div id="todayGames" class="schedule-grid" aria-live="polite"><div class="panel">Loading today's games...</div></div>
+        <div class="schedule-bottom"><a href="https://www.mlb.com/schedule" target="_blank" rel="noopener noreferrer">MLB schedule source ↗</a><span>Automatic forecasts are separate from official Root picks.</span></div>
         <section class="auto-record-panel" aria-label="MLB automatic prediction accuracy">
           <div class="auto-record-top"><span>🤖 MLB AUTO-PREDICTION RECORD</span><span id="mlbAutoRecordSeason">2027 SEASON · WINNER ACCURACY</span></div>
           <div class="auto-record-numbers">
@@ -92,13 +114,6 @@
           </div>
           <p id="mlbAutoRecordNote" class="auto-record-note" aria-live="polite">2027 starts 0–0. Auto forecasts begin with eligible 2027 games.</p>
         </section>
-        <div class="eyebrow"><span class="line"></span> MLB / MONEYLINE ANALYSIS</div>
-        <div class="hero"><div><h1>FROZEN PICKS.<br><em>REAL RECORDS.</em></h1><p>Independent moneyline picks, projected team scores, and a transparent record. No changes after a lock.</p><div class="hero-tags"><span>❄ ROOT'S OFFICIAL PICKS</span><span>● MONEYLINE ONLY</span></div></div><div class="hero-glyph" aria-hidden="true">❄</div></div>
-        <div class="sectionhead"><h2>Today's MLB schedule</h2><span id="scheduleDate">CHECKING SCHEDULE</span></div>
-        <p class="schedule-intro">Every day at approximately <strong>12:01 AM Pacific</strong>, eligible upcoming MLB games receive automatic winner and predicted-run forecasts. Official Root + owner picks remain separate; the automated predictions are graded against final scores.</p>
-        <div id="scheduleMeta" class="schedule-meta" aria-live="polite">Checking MLB schedule...</div>
-        <div id="todayGames" class="schedule-grid" aria-live="polite"><div class="panel">Loading today's games...</div></div>
-        <div class="schedule-bottom"><a href="https://www.mlb.com/schedule" target="_blank" rel="noopener noreferrer">MLB schedule source ↗</a><span>Automatic forecasts are separate from official Root picks.</span></div>
         <div class="sectionhead"><h2>Automatic MLB predictions</h2><span>FROZEN PREGAME MODEL</span></div>
         <p class="schedule-intro">Eligible regular-season and playoff games automatically receive a winner pick, both teams' projected runs and total runs before first pitch. Forecasts use historical MLB scoring, not confirmed lineups or pitching matchups; they are <strong>separate from official Root + owner picks</strong>. Final scores are graded automatically.</p>
         <div id="mlbAutoSummary" class="schedule-meta" aria-live="polite">Checking automated MLB forecasts...</div>
@@ -133,9 +148,9 @@
         <details class="panel legacy-history"><summary>Original MLB tracked record</summary><div class="panel-title"><span id="historyCount">0 tracked picks</span></div><div class="table-wrap" tabindex="0" role="region" aria-label="Original MLB tracked picks table"><table><thead><tr><th scope="col">Date</th><th scope="col">Tracked pick</th><th scope="col">Matchup</th><th scope="col">Projected runs</th><th scope="col">Actual score</th><th scope="col">Result</th><th scope="col">Unit</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="historyfoot" id="historyFoot"></div></details>
       </section>
       <section class="page" id="page-game" aria-labelledby="game-heading">
-        <div class="game-detail-nav"><a href="#history">← Pick archive</a><a id="gameSportLink" href="#overview">All sports</a></div>
-        <h1 class="subhero" id="game-heading">GAME <em>DETAILS.</em></h1>
-        <div id="gameSummary" class="panel game-summary" aria-live="polite">Loading game…</div>
+        <div class="game-detail-nav"><a id="gameBackLink" href="#overview">← Games</a><a id="gameSportLink" href="#overview">All sports</a></div>
+        <h1 class="game-page-title" id="game-heading">Matchup</h1>
+        <div id="gameSummary" class="game-summary" aria-live="polite">Loading game…</div>
         <div id="gameForecasts" class="game-forecast-grid"></div>
       </section>
       <section class="page" id="page-method" aria-label="How Frozen Root predicts winners">
@@ -173,7 +188,7 @@
             <li>Open shareable matchup pages with named projected and final scores, lock times, model details and recorded result corrections.</li>
             <li>Use the AI Performance tab to compare recent accuracy, streaks, score error, probability calibration, pregame challengers and historical replays by league, season and model.</li>
             <li>Save experimental forecasts alongside new automatic picks for matched-game comparisons after results settle.</li>
-            <li>Show today’s games first, with team marks, estimated probabilities, projected and final scores, favorite-team tracking and fixed mobile navigation.</li>
+            <li>Browse the redesigned scoreboard, featured matchups and date calendar. Open a full prediction breakdown from any matchup card on desktop or mobile.</li>
             <li>View automatic forecast factors and player reports on each matchup. Use System Status to check public feed health.</li>
             <li>Check league-specific model selection and score-model validation. Historical feature and player-availability coverage is reported on the AI Performance page.</li>
             <li>Replay 16,407 historical matchups across MLB, NFL, NBA and NHL with archived box-score inputs. Pregame player availability remains experimental while timestamped report coverage grows.</li>
@@ -273,7 +288,10 @@
         </details>
       </section>
       <section class="page" id="page-football" aria-label="NFL football games">
-        <div class="eyebrow"><span class="line"></span> NFL / FOOTBALL COMMAND CENTER</div>
+        <div class="league-heading"><h1>NFL games</h1><span id="nflDateRange">LOADING WEEK</span></div>
+        <div id="nflMeta" class="schedule-meta" aria-live="polite">Loading verified football schedule...</div>
+        <div id="nflGames" class="schedule-grid nfl-grid" aria-live="polite"><div class="panel schedule-empty">Loading football games...</div></div>
+        <div class="schedule-bottom"><a href="https://www.espn.com/nfl/schedule" target="_blank" rel="noopener noreferrer">NFL schedule source ↗</a><span>NFL entries never affect MLB picks, wins, losses, or pending results.</span></div>
         <section class="auto-record-panel" aria-label="NFL automatic prediction accuracy">
           <div class="auto-record-top"><span>🤖 NFL AUTO-PREDICTION RECORD</span><span id="nflAutoRecordSeason">CURRENT SEASON · WINNER ACCURACY</span></div>
           <div class="auto-record-numbers">
@@ -284,19 +302,6 @@
           </div>
           <p id="nflAutoRecordNote" class="auto-record-note" aria-live="polite">Loading real NFL auto-pick results. Pending games don't count.</p>
         </section>
-        <div class="football-banner">
-          <div><span class="football-tag">🏈 FROZEN ROOT FOOTBALL</span><h1>FOOTBALL <em>GAMES.</em></h1>
-          <p>A fresh NFL slate every Tuesday at 12:01 AM Pacific. Football picks stay separate from baseball.</p></div>
-          <div class="football-mark" aria-hidden="true">🏈</div>
-        </div>
-        <div class="sectionhead"><h2>Latest official NFL result</h2><span>FINAL RESULTS STAY VISIBLE</span></div>
-        <div class="sectionhead"><h2>Latest official NFL pick</h2><span>FROZEN · LOCKED</span></div>
-        <div class="feature" id="nflOfficialPick"><div class="loading">Loading the official NFL pick...</div></div>
-        <div class="sectionhead"><h2>This week’s NFL schedule</h2><span id="nflDateRange">LOADING WEEK</span></div>
-        <p class="schedule-intro">Every Tuesday at approximately <strong>12:01 AM Pacific</strong>, the previous NFL week clears and the next Tuesday–Monday schedule appears. Each eligible upcoming game receives an <strong>AUTOMATIC WINNER PICK</strong>, predicted points for both teams, and a projected total. Until the model finishes, it shows <strong>PICK PENDING</strong>. Individually reviewed official picks override the automatic prediction on game cards.</p>
-        <div id="nflMeta" class="schedule-meta" aria-live="polite">Loading verified football schedule...</div>
-        <div id="nflGames" class="schedule-grid nfl-grid" aria-live="polite"><div class="panel schedule-empty">Loading football games...</div></div>
-        <div class="schedule-bottom"><a href="https://www.espn.com/nfl/schedule" target="_blank" rel="noopener noreferrer">NFL schedule source ↗</a><span>NFL entries never affect MLB picks, wins, losses, or pending results.</span></div>
         <div class="sectionhead"><h2>Automatic NFL predictions</h2><span>FROZEN PREGAME MODEL</span></div>
         <p class="schedule-intro">Published pregame forecasts show the automatic winner pick, both projected scores, and the combined total. Automatic and official picks have separate records.</p>
         <div id="nflAutoSummary" class="schedule-meta" aria-live="polite">Checking automatically generated NFL picks...</div>
@@ -315,7 +320,10 @@
         </div>
       </section>
       <section class="page" id="page-basketball" aria-label="NBA basketball games">
-        <div class="eyebrow"><span class="line"></span> NBA / BASKETBALL COMMAND CENTER</div>
+        <div class="league-heading"><h1>NBA games</h1><span id="nbaDateLabel">LOADING DAY</span></div>
+        <div id="nbaMeta" class="schedule-meta" aria-live="polite">Loading NBA schedule...</div>
+        <div id="nbaGames" class="schedule-grid nba-grid" aria-live="polite"><div class="panel schedule-empty">Loading basketball games...</div></div>
+        <div class="schedule-bottom"><a href="https://www.espn.com/nba/schedule" target="_blank" rel="noopener noreferrer">NBA schedule source ↗</a><span>Schedule placeholders never count as official picks.</span></div>
         <section class="auto-record-panel" aria-label="NBA automatic prediction accuracy">
           <div class="auto-record-top"><span>🤖 NBA AUTO-PREDICTION RECORD</span><span id="nbaAutoRecordSeason">CURRENT SEASON · WINNER ACCURACY</span></div>
           <div class="auto-record-numbers">
@@ -326,18 +334,6 @@
           </div>
           <p id="nbaAutoRecordNote" class="auto-record-note" aria-live="polite">Loading real NBA auto-pick results. Pending games don't count.</p>
         </section>
-        <div class="football-banner basketball-banner">
-          <div><span class="football-tag">🏀 FROZEN ROOT BASKETBALL</span>
-            <h1>BASKETBALL <em>GAMES.</em></h1>
-            <p>Daily NBA matchups, independent winner picks, projected points and the real final scores. Your basketball record stays separate from football and baseball.</p>
-          </div>
-          <div class="football-mark basketball-mark" aria-hidden="true">🏀</div>
-        </div>
-        <div class="sectionhead"><h2>Today’s NBA schedule</h2><span id="nbaDateLabel">LOADING DAY</span></div>
-        <p class="schedule-intro">Every day at approximately <strong>12:01 AM Pacific</strong>, the previous NBA slate clears and today's games are posted. Each eligible upcoming game receives an <strong>AUTOMATIC WINNER PICK</strong> with projected team scores and total points. A temporary <strong>PICK PENDING</strong> appears if the model has not finished. Manual Root + owner selections take priority; final scores display separately.</p>
-        <div id="nbaMeta" class="schedule-meta" aria-live="polite">Loading NBA schedule...</div>
-        <div id="nbaGames" class="schedule-grid nba-grid" aria-live="polite"><div class="panel schedule-empty">Loading basketball games...</div></div>
-        <div class="schedule-bottom"><a href="https://www.espn.com/nba/schedule" target="_blank" rel="noopener noreferrer">NBA schedule source ↗</a><span>Schedule placeholders never count as official picks.</span></div>
         <div class="sectionhead"><h2>Automatic NBA predictions</h2><span>FROZEN PREGAME MODEL</span></div>
         <p class="schedule-intro">Published pregame forecasts show the automatic winner pick, both projected scores, and the combined total. Automatic and official picks have separate records.</p>
         <div id="nbaAutoSummary" class="schedule-meta" aria-live="polite">Checking automatically generated NBA picks...</div>
@@ -358,7 +354,10 @@
         </div>
       </section>
       <section class="page" id="page-hockey" aria-label="NHL hockey games">
-        <div class="eyebrow"><span class="line"></span> NHL / HOCKEY COMMAND CENTER</div>
+        <div class="league-heading"><h1>NHL games</h1><span id="nhlDateLabel">LOADING DAY</span></div>
+        <div id="nhlMeta" class="schedule-meta" aria-live="polite">Loading NHL schedule...</div>
+        <div id="nhlGames" class="schedule-grid nhl-grid" aria-live="polite"><div class="panel schedule-empty">Loading hockey games...</div></div>
+        <div class="schedule-bottom"><a href="https://www.espn.com/nhl/schedule" target="_blank" rel="noopener noreferrer">NHL schedule source ↗</a><span>Schedule entries are not official picks.</span></div>
         <section class="auto-record-panel" aria-label="NHL automatic prediction accuracy">
           <div class="auto-record-top"><span>🤖 NHL AUTO-PREDICTION RECORD</span><span id="nhlAutoRecordSeason">CURRENT SEASON · WINNER ACCURACY</span></div>
           <div class="auto-record-numbers">
@@ -369,18 +368,6 @@
           </div>
           <p id="nhlAutoRecordNote" class="auto-record-note" aria-live="polite">Loading real NHL auto-pick results. Pending games don't count.</p>
         </section>
-        <div class="football-banner hockey-banner">
-          <div><span class="football-tag">🏒 FROZEN ROOT HOCKEY</span>
-            <h1>HOCKEY <em>GAMES.</em></h1>
-            <p>Daily NHL matchups, independent winner picks, projected goals, and actual final scores. Your hockey record stays separate from MLB, NFL, and NBA.</p>
-          </div>
-          <div class="football-mark hockey-mark" aria-hidden="true">🏒</div>
-        </div>
-        <div class="sectionhead"><h2>Today's NHL schedule</h2><span id="nhlDateLabel">LOADING DAY</span></div>
-        <p class="schedule-intro">At approximately <strong>12:01 AM Pacific</strong>, yesterday's NHL slate clears and today's schedule is published. Each eligible upcoming game receives an <strong>AUTOMATIC WINNER PICK</strong>, forecast goals for both teams, and a projected goal total. It shows <strong>PICK PENDING</strong> until the model runs. Manually locked picks take priority; actual final scores and winners appear separately.</p>
-        <div id="nhlMeta" class="schedule-meta" aria-live="polite">Loading NHL schedule...</div>
-        <div id="nhlGames" class="schedule-grid nhl-grid" aria-live="polite"><div class="panel schedule-empty">Loading hockey games...</div></div>
-        <div class="schedule-bottom"><a href="https://www.espn.com/nhl/schedule" target="_blank" rel="noopener noreferrer">NHL schedule source ↗</a><span>Schedule entries are not official picks.</span></div>
         <div class="sectionhead"><h2>Automatic NHL predictions</h2><span>FROZEN PREGAME MODEL</span></div>
         <p class="schedule-intro">Published pregame forecasts show the automatic winner pick, both projected scores, and the combined total. Automatic and official picks have separate records.</p>
         <div id="nhlAutoSummary" class="schedule-meta" aria-live="polite">Checking automatically generated NHL picks...</div>
@@ -432,38 +419,35 @@
     </div>
     <footer><span>© 2026 FROZEN ROOT PREDICTION SYSTEM — THE CALL IS FINAL.</span><span>For entertainment; $1 units are hypothetical. No real-money transactions.</span></footer>
   </main>
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a class="navlink" href="#overview" data-page="overview"><span aria-hidden="true">⌂</span>Home</a>
-    <a class="navlink" href="#dashboard" data-page="dashboard"><span aria-hidden="true">⚾</span>MLB</a>
-    <a class="navlink" href="#football" data-page="football"><span aria-hidden="true">🏈</span>NFL</a>
-    <a class="navlink" href="#basketball" data-page="basketball"><span aria-hidden="true">🏀</span>NBA</a>
-    <a class="navlink" href="#hockey" data-page="hockey"><span aria-hidden="true">🏒</span>NHL</a>
+  <nav class="mobile-nav frost-dock" aria-label="Mobile navigation">
+    <a class="navlink" href="#history" data-page="history" title="Picks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 0 1 2 2v14l-3-1.5-4 1.5-4-1.5L5 20V6a2 2 0 0 1 2-2Zm2 5h6m-6 4h6"/></svg><span>Picks</span></a>
+    <a class="navlink" href="#seasons" data-page="seasons" title="Seasons"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Zm0 2H4v3a3 3 0 0 0 4 3m8-6h4v3a3 3 0 0 1-4 3m-4 1v5m-4 3h8m-8 0v-3h8v3"/></svg><span>Seasons</span></a>
+    <a class="navlink frost-dock-center" href="#overview" data-page="overview" title="Games"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></svg><span>Games</span></a>
+    <a class="navlink" href="#performance" data-page="performance" title="AI Performance"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M6 15l4-4 3 2 5-6m-4 0h4v4"/></svg><span>AI</span></a>
     <details id="mobileMore">
-      <summary><span aria-hidden="true">⋯</span>More</summary>
+      <summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
       <div class="mobile-nav-menu">
-        <a class="navlink" href="#performance" data-page="performance">AI Performance</a>
-        <a class="navlink" href="#seasons" data-page="seasons">Season archives</a>
-        <a class="navlink" href="#history" data-page="history">Pick history</a>
-        <a class="navlink" href="#status" data-page="status">System Status</a>
-        <a class="navlink" href="#method" data-page="method">The system</a>
-        <a class="navlink" href="#control" data-page="control">Patch notes</a>
+        <a class="navlink" href="#status" data-page="status" title="System Status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-6 4 12 3-6h6"/><circle cx="19" cy="5" r="2"/></svg><span>System Status</span></a>
+        <a class="navlink" href="#method" data-page="method" title="The System"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="4"/></svg><span>The System</span></a>
+        <a class="navlink" href="#control" data-page="control" title="Patch Notes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm6 0v5h5M9 12h5m-5 4h5"/></svg><span>Patch Notes</span></a>
       </div>
     </details>
   </nav>
 </div>
 <script src="./season-records.js?v=prediction-details-v1"></script>
 <script src="./reliability.js?v=mlb-auto-v1"></script>
-<script src="./site-data.js?v=frozen-root-31"></script>
-<script src="./app.js?v=frozen-root-31"></script>
-<script src="./daily.js?v=prediction-details-v1"></script>
+<script src="./site-data.js?v=scoreboard-layout"></script>
+<script src="./matchup-ui.js?v=scoreboard-layout"></script>
+<script src="./app.js?v=scoreboard-layout"></script>
+<script src="./daily.js?v=scoreboard-layout"></script>
 <script src="./sport-results.js?v=prediction-details-v1"></script>
-<script src="./nfl.js?v=prediction-details-v1"></script>
-<script src="./nba.js?v=prediction-details-v1"></script>
-<script src="./nhl.js?v=prediction-details-v1"></script>
+<script src="./nfl.js?v=scoreboard-layout"></script>
+<script src="./nba.js?v=scoreboard-layout"></script>
+<script src="./nhl.js?v=scoreboard-layout"></script>
 <script src="./auto-picks.js?v=prediction-details-v1"></script>
 <script src="./season-archive.js?v=prediction-details-v1"></script>
-<script src="./overview.js?v=frozen-root-31"></script>
-<script src="./prediction-browser.js?v=frozen-root-31"></script>
+<script src="./overview.js?v=scoreboard-layout"></script>
+<script src="./prediction-browser.js?v=scoreboard-layout"></script>
 <script src="./public-status.js?v=frozen-root-31"></script>
 </body>
 </html>

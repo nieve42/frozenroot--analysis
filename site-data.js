@@ -122,7 +122,8 @@
     let local = false;
     try { local = localStorage.getItem('frozen-root-timezone') === 'local'; } catch (_) {}
     return new Intl.DateTimeFormat('en-US', {
-      month: 'short', day: 'numeric', ...(options.year || isDay ? { year: 'numeric' } : {}),
+      ...(options.timeOnly && !isDay ? {} : { month: 'short', day: 'numeric' }),
+      ...(options.year || isDay ? { year: 'numeric' } : {}),
       ...(isDay ? { timeZone: 'UTC' } : {
         hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
         ...(local && !options.pacific ? {} : { timeZone: 'America/Los_Angeles' })

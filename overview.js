@@ -3,25 +3,24 @@
 
   const data = window.FrozenRootData;
   const byId = id => document.getElementById(id);
-  const { escape, leagues, gameHref, gameId, pickGameId, read, score, namedScore, timestamp } = data;
+  const { escape, leagues, gameHref, gameId, pickGameId, read, timestamp } = data;
+  const ui = window.FrozenRootMatchups;
   const gamesView = byId('overviewGameView');
   const timezone = byId('overviewTimezone');
   const dateFilter = byId('overviewGameDate');
-  const dateFilterLabel = byId('overviewGameDateLabel');
+  const calendar = byId('overviewCalendar');
+  const leagueFilter = byId('overviewLeague');
+  const seasons = window.FrozenRootSeason;
+  const calendarDay = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'UTC' });
+  const titleDay = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const favorite = byId('overviewFavorite');
   let favoriteTeam = '';
   try { favoriteTeam = localStorage.getItem('frozen-root-favorite') || ''; } catch (_) {}
   const prior = new Map();
-  const finalGame = game => /final|complete|closed|game over/i.test(game.status || '');
-  const canceled = game => /cancel|abandon/i.test(game.status || '');
-  const delayed = game => /postpon|suspend|delay/i.test(game.status || '');
   const fixtures = slate => [...(slate?.games || []), ...(slate?.upcomingGames || [])];
   const picks = ledger => Array.isArray(ledger?.picks) ? ledger.picks : [];
-  const pulse = {
-    schedule: 'Schedules',
-    predictions: 'Predictions',
-    results: 'Results'
-  };
+  const jumpDay = (day, offset) => new Date(Date.parse(day + 'T12:00:00Z') + offset * 86400000).toISOString().slice(0, 10);
+  const gameStart = game => String(game.dateUTC || game.startUTC || '');
   let busy = false;
   let leaguesOnScreen;
 
@@ -51,18 +50,13 @@
   }
 
   function sportRecord(sport, config, snapshot) {
-    const season = Number.isInteger(snapshot?.records?.season) ?
-      window.FrozenRootSeason.label(sport, snapshot.records.season) : window.FrozenRootSeason.current(sport).label;
+    const season = Number.isInteger(snapshot?.records?.season) ? seasons.label(sport, snapshot.records.season) : seasons.current(sport).label;
     const record = snapshot?.records?.automatic;
-    const accuracy = Number.isFinite(record?.accuracy) ? (100 * record.accuracy).toFixed(1) + '%' : '—';
-    const numbers = record ?
-      '<div class="overview-record-numbers"><b>' + escape(record.wins) + '</b><span>W</span><i>–</i><b>' +
-      escape(record.losses) + '</b><span>L</span></div><div class="overview-record-footer"><span>' + accuracy +
-      ' accuracy</span><span>' + escape(record.wins + record.losses) + ' graded</span></div>' :
-      '<div class="overview-record-numbers">—</div><p>Record unavailable</p>';
-    return '<a href="#' + config.page + '" class="overview-record"><div class="overview-record-top"><span>' +
-      config.label + '</span><span aria-hidden="true">↗</span></div><small>Automatic picks · ' +
-      escape(season) + (snapshot?.stale ? ' · Last saved' : '') + '</small>' + numbers + '</a>';
+    const accuracy = Number.isFinite(record?.accuracy) ? data.percent(record.accuracy) : '—';
+    return '<a class="overview-record" href="#' + config.page + '"><div><b>' + config.label + '</b>' +
+      '<small>' + escape(season + (snapshot?.stale ? ' · Last saved' : '')) + '</small></div>' +
+      '<span class="record-wins">' + escape(record?.wins ?? '—') + '</span>' +
+      '<span class="record-losses">' + escape(record?.losses ?? '—') + '</span><strong>' + accuracy + '</strong></a>';
   }
 
   function matchupPick(sport, game, files) {
@@ -72,92 +66,80 @@
     const id = gameId(game);
     const manual = sport === 'mlb' ? data.officialMlbPick(official, game, files[config.schedule]) :
       official.find(pick => id && pick.locked === true && pickGameId(pick) === id && data.teamMatch(pick, game));
-    return manual || auto.find(pick => id && pick.automated === true && pickGameId(pick) === id) || null;
+    const automatic = auto.find(pick => id && pick.automated === true && pickGameId(pick) === id && data.teamMatch(pick, game));
+    const pick = manual || automatic;
+    return { automatic, pick: pick && { ...pick, ...window.FrozenRootSportResult.get(pick, files[config.schedule], config.field) } };
   }
 
-  function matchupCard(sport, game, files) {
-    const config = leagues[sport];
-    const pick = matchupPick(sport, game, files);
-    const settled = pick && window.FrozenRootSportResult.get(pick, files[config.schedule], config.field);
-    const status = canceled(game) ? 'Canceled' : delayed(game) ? 'Awaiting reschedule' :
-      finalGame(game) ? (settled?.status === 'win' ? 'Correct pick' : settled?.status === 'loss' ? 'Incorrect pick' : 'Final') :
-      game.status || 'Scheduled';
-    const projected = namedScore(pick, score(pick, sport));
-    let actual = '';
-    if (finalGame(game) && !canceled(game) && !delayed(game)) {
-      const away = data.scoreValue(game.awayScore);
-      const home = data.scoreValue(game.homeScore);
-      if (away !== null && home !== null) {
-        actual = game.away + ' ' + away + ', ' + game.home + ' ' + home;
-      } else if (pick) actual = namedScore(pick, score({ ...pick, ...settled }, sport, 'actualScore'));
-    }
-    const href = gameHref(sport, game, pick);
-    const label = pick?.postStartLock ? 'Post-start owner selection · excluded from pregame results' :
-      pick ? data.pickType(pick) + ' pick · ' + pick.team : (finalGame(game) ? 'No published pick' : 'Pick pending');
-    const version = pick?.automated ? data.modelName(pick.modelVersion) : '';
-    const time = timestamp(game.dateUTC || game.startUTC) || 'Time to be announced';
-    const hasFavorite = isFavorite(sport, game);
-    const probability = pick?.automated && data.validProbability(pick.winProbability) && data.teamMatch(pick, game) ?
-      pick.team === game.away ? pick.winProbability : 1 - pick.winProbability : null;
-    const side = (key, sideLabel, share) => '<div class="card-team">' + data.teamMark(sport, game[key], game[key + 'TeamId']) +
-      '<span><small>' + sideLabel + '</small><b>' + escape(game[key]) + '</b></span>' +
-      (share === null ? '' : '<strong>' + data.percent(share) + '</strong>') + '</div>';
-    return '<article class="overview-game' + (hasFavorite ? ' favorite-game' : '') + '"><div class="overview-game-top"><span>' + escape(status) +
-      '</span><span>' + escape(time) + '</span></div><h3 class="sr-only">' + escape(game.away + ' at ' + game.home) + '</h3>' +
-      side('away', 'Away', probability) + side('home', 'Home', probability === null ? null : 1 - probability) +
-      (probability === null ? '' : data.probabilityBar(probability)) +
-      '<p class="overview-game-pick">' + escape(label) + (hasFavorite ? ' · Favorite team' : '') + '</p>' +
-      (projected ? '<p class="overview-game-score">' + (pick.postStartLock ? 'Post-start projection' : 'Projected score') +
-        ' <strong>' + escape(projected) + '</strong></p>' : '') +
-      (actual ? '<p class="overview-game-score">Final score <strong>' + escape(actual) + '</strong></p>' : '') +
-      (version ? '<p class="overview-pick-type">' + escape(version) + '</p>' : '') +
-      (href ? '<a href="' + escape(href) + '" class="overview-game-link" aria-label="View ' + escape(game.away + ' at ' + game.home) +
-        ' game details">Game details <span aria-hidden="true">→</span></a>' : '') + '</article>';
-  }
-
-  function freshness(sport, snapshot, slate) {
-    const publication = snapshot.files['publication-status-' + sport + '.json'];
-    const items = Object.entries(pulse).flatMap(([key, label]) => {
-      const entry = publication?.[key];
-      const time = timestamp(entry?.updatedAt);
-      if (entry?.status === 'failure') return [label + ' refresh failed' + (time ? ' (last updated ' + time + ')' : '')];
-      return time ? [label + ' updated ' + time] : [];
-    });
-    if (items.length) return items.join(' | ');
-    const time = timestamp(slate?.fetchedAt || slate?.generatedAt || slate?.lastUpdated);
-    return time ? 'Schedule source updated ' + time : '';
-  }
-
-  function sportSchedule(sport, config, snapshot, today) {
-    const shell = '<section class="overview-sport-feed"><div class="overview-feed-top"><h3>' +
-      config.label + '</h3><a href="#' + config.page + '">Full schedule <span aria-hidden="true">→</span></a></div>';
-    const files = snapshot?.files;
-    const slate = files?.[config.schedule];
-    if (!Array.isArray(slate?.games)) return shell + '<p class="overview-empty">Schedule unavailable.</p></section>';
-    const dayOf = game => {
-      const start = new Date(game.dateUTC || game.startUTC);
-      return Number.isFinite(start.getTime()) ? window.FrozenRootSeason.localDate(start) : slate.date;
-    };
-    const startTime = game => String(game.dateUTC || game.startUTC || '');
-    const sorted = [...new Map(fixtures(slate).map(game => [gameId(game) || startTime(game) + game.away + game.home, game])).values()]
-      .sort((left, right) => startTime(left).localeCompare(startTime(right)));
-    const view = gamesView.value;
+  function scheduleEntries(today) {
+    const entries = Object.entries(leagues).flatMap(([sport, config]) => {
+      if (leagueFilter.value && leagueFilter.value !== sport) return [];
+      const files = leaguesOnScreen[sport]?.files;
+      const slate = files?.[config.schedule];
+      return [...new Map(fixtures(slate).map(game => [gameId(game) || gameStart(game) + game.away + game.home, game])).values()]
+        .map(game => {
+          const start = Date.parse(gameStart(game));
+          const day = Number.isFinite(start) ? seasons.localDate(new Date(start)) : slate.date;
+          return { sport, game, day, start, ...matchupPick(sport, game, files), state: ui.gameState(game.status).key };
+        });
+    }).sort((first, second) => (first.start || Infinity) - (second.start || Infinity));
     const selectedDate = dateFilter.value || today;
-    let matching;
-    if (view === 'finished') matching = sorted.filter(game => finalGame(game) && !canceled(game) && !delayed(game)).reverse();
-    else if (view === 'today' || view === 'date') matching = sorted.filter(game => dayOf(game) === (view === 'today' ? today : selectedDate));
-    else matching = sorted.filter(game => dayOf(game) >= today && !finalGame(game) && !canceled(game));
-    matching.sort((first, second) => Number(isFavorite(sport, second)) - Number(isFavorite(sport, first)));
-    const stale = snapshot.stale || (sport === 'nfl' ? slate.endDate < today : slate.date && slate.date < today);
-    const meta = [stale ? 'Showing the last available schedule.' : '', freshness(sport, snapshot, slate)].filter(Boolean).join(' ');
-    const empty = stale && view !== 'finished' ? 'Awaiting the latest schedule.' :
-      view === 'finished' ? 'No finals in the published schedule.' :
-        view === 'today' || view === 'date' ? 'No games in the published schedule for this date.' :
-          'No upcoming games in the published schedule.';
-    return shell + (meta ? '<p class="overview-feed-meta">' + escape(meta) + '</p>' : '') +
-      (matching.length ? '<div class="overview-game-list">' +
-        matching.slice(0, view === 'next' ? 2 : 4).map(game => matchupCard(sport, game, files)).join('') + '</div>' :
-        '<p class="overview-empty">' + escape(empty) + '</p>') + '</section>';
+    let title = 'Today’s slate';
+    let matching = entries.filter(entry => entry.day === selectedDate);
+    if (gamesView.value === 'finished') {
+      title = 'Recent finals';
+      matching = entries.filter(entry => entry.state === 'final').reverse();
+    } else if (gamesView.value === 'next') {
+      title = 'Upcoming games';
+      matching = entries.filter(entry => entry.day >= today && ['live', 'scheduled'].includes(entry.state));
+    } else if (selectedDate !== today) title = 'Games on ' + titleDay.format(new Date(selectedDate + 'T12:00:00Z'));
+    if (!matching.length && gamesView.value === 'today') {
+      const latest = entries.filter(entry => entry.day && entry.day < today).at(-1)?.day;
+      if (latest) {
+        title = 'Last published slate';
+        matching = entries.filter(entry => entry.day === latest);
+      }
+    }
+    return { matching, title };
+  }
+
+  function feature(entry) {
+    if (!entry) return '<div class="feature-empty"><span aria-hidden="true">❄</span><h2>No matchups on this slate</h2><p>Choose another day or check upcoming games.</p><button type="button" id="overviewUpcoming">See upcoming games</button></div>';
+    const { sport, game, pick, automatic } = entry;
+    const info = ui.matchup(sport, game, pick, automatic);
+    const href = gameHref(sport, game, pick);
+    const result = info.live || info.actual || info.projection;
+    const label = info.live ? 'Live score' : info.actual ? 'Final score' : info.projection ? 'Projected final score' : 'Pregame forecast';
+    const content = '<div class="feature-top"><span>' + leagues[sport].label + ' <i></i> Featured matchup</span>' + ui.stateBadge(info.state) + '</div>' +
+      ui.duel(sport, info) + '<div class="feature-score"><small>' + label + '</small><strong>' +
+      (result ? result.join(' – ') : 'Pending') + '</strong></div>' +
+      (info.estimate === null ? '' : data.probabilityBar(info.estimate) +
+        '<span class="feature-estimate-label">Automatic win probability</span>') +
+      '<div class="feature-bottom"><div><span>' + escape(timestamp(info.time) || 'Time to be announced') + '</span>' +
+      (pick ? '<small>' + escape(data.pickType(pick) + ' pick · ' + pick.team) + '</small>' : '') + '</div>' +
+      (href ? '<strong class="feature-action">View matchup <span aria-hidden="true">↗</span></strong>' : '') + '</div>';
+    return href ? '<a class="feature-duel" data-sport="' + sport + '" href="' + escape(href) + '">' + content + '</a>' :
+      '<article class="feature-duel" data-sport="' + sport + '">' + content + '</article>';
+  }
+
+  function drawCalendar(today) {
+    const selected = dateFilter.value || today;
+    const focusDay = calendar.contains(document.activeElement) && document.activeElement.dataset.day;
+    calendar.innerHTML = Array.from({ length: 7 }, (_, index) => {
+      const day = jumpDay(selected, index - 3);
+      const date = new Date(day + 'T12:00:00Z');
+      return '<button type="button" data-day="' + day + '" aria-label="' + escape(titleDay.format(date)) +
+        '" aria-pressed="' + (day === selected) + '"' + (day === today ? ' aria-current="date"' : '') + '><small>' +
+        (day === today ? 'Today' : calendarDay.format(date)) + '</small><strong>' + date.getUTCDate() + '</strong></button>';
+    }).join('');
+    if (focusDay) calendar.querySelector('[data-day="' + focusDay + '"]')?.focus({ preventScroll: true });
+  }
+
+  function selectDay(day) {
+    if (!day) return;
+    dateFilter.value = day;
+    gamesView.value = day === seasons.localDate() ? 'today' : 'date';
+    draw();
   }
 
   function isFavorite(sport, game) {
@@ -183,18 +165,30 @@
   }
 
   function draw() {
+    const today = seasons.localDate();
+    if (!dateFilter.value) dateFilter.value = today;
+    drawCalendar(today);
+    byId('overviewDate').textContent = titleDay.format(new Date(dateFilter.value + 'T12:00:00Z')) + ' · Pacific schedule';
     if (!leaguesOnScreen) return;
     drawFavorites();
-    const today = window.FrozenRootSeason.localDate();
-    byId('overviewDate').textContent = timestamp(today) + ' · Pacific calendar';
-    byId('overviewRecords').innerHTML = Object.entries(leagues).map(([sport, config]) =>
-      sportRecord(sport, config, leaguesOnScreen[sport])).join('');
-    byId('overviewFeed').innerHTML = Object.entries(leagues).map(([sport, config]) =>
-      sportSchedule(sport, config, leaguesOnScreen[sport], today)).join('');
+    const { matching, title } = scheduleEntries(today);
+    const priority = { live: 0, scheduled: 1, final: 2, off: 3 };
+    const featured = [...matching].sort((first, second) => priority[first.state] - priority[second.state] ||
+      Number(isFavorite(second.sport, second.game)) - Number(isFavorite(first.sport, first.game)))[0];
+    byId('overviewFeature').innerHTML = feature(featured);
+    byId('slate-list-title').textContent = title;
+    const live = matching.filter(entry => entry.state === 'live').length;
+    byId('overviewSlateCount').textContent = matching.length + (matching.length === 1 ? ' game' : ' games') + (live ? ' · ' + live + ' live' : '');
+    let priorDate;
+    byId('overviewFeed').innerHTML = matching.length ? matching.map(({ sport, game, pick, automatic, day }) => {
+      const label = day && day !== priorDate ? '<h3 class="slate-day-label">' + escape(titleDay.format(new Date(day + 'T12:00:00Z'))) + '</h3>' : '';
+      priorDate = day;
+      return label + ui.compact(sport, game, pick, { automatic, favorite: isFavorite(sport, game) });
+    }).join('') : '<p class="slate-no-games">No games in the published schedule for this view.</p>';
+    byId('overviewRecords').innerHTML = '<div class="record-columns" aria-hidden="true"><span>League</span><span>W</span><span>L</span><span>Accuracy</span></div>' +
+      Object.entries(leagues).map(([sport, config]) => sportRecord(sport, config, leaguesOnScreen[sport])).join('');
     const unavailable = Object.keys(leagues).filter(sport => !leaguesOnScreen[sport]?.files[leagues[sport].schedule]);
-    const note = unavailable.length ? 'Schedule unavailable for ' + unavailable.map(sport => leagues[sport].label).join(', ') + '.' :
-      'Update times reflect when each source last published its data.';
-    if (byId('overviewDataNote').textContent !== note) byId('overviewDataNote').textContent = note;
+    byId('overviewDataNote').textContent = unavailable.length ? 'Schedule unavailable for ' + unavailable.map(sport => leagues[sport].label).join(', ') + '.' : '';
   }
 
   async function refresh() {
@@ -219,11 +213,21 @@
     draw();
   });
   gamesView.addEventListener('change', () => {
-    dateFilterLabel.hidden = gamesView.value !== 'date';
-    if (!dateFilter.value) dateFilter.value = window.FrozenRootSeason.localDate();
+    if (gamesView.value === 'today') dateFilter.value = seasons.localDate();
     draw();
   });
-  dateFilter.addEventListener('change', draw);
+  dateFilter.addEventListener('change', () => selectDay(dateFilter.value));
+  leagueFilter.addEventListener('change', draw);
+  calendar.addEventListener('click', event => selectDay(event.target.closest('button[data-day]')?.dataset.day));
+  byId('overviewPrevWeek').addEventListener('click', () => selectDay(jumpDay(dateFilter.value || seasons.localDate(), -7)));
+  byId('overviewNextWeek').addEventListener('click', () => selectDay(jumpDay(dateFilter.value || seasons.localDate(), 7)));
+  byId('overviewFeature').addEventListener('click', event => {
+    if (event.target.id === 'overviewUpcoming') {
+      gamesView.value = 'next';
+      draw();
+      gamesView.focus();
+    }
+  });
   favorite.addEventListener('change', () => {
     favoriteTeam = favorite.value;
     try { localStorage.setItem('frozen-root-favorite', favoriteTeam); } catch (_) {}
@@ -232,5 +236,6 @@
   window.addEventListener('hashchange', refresh);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60 * 1000);
+  draw();
   refresh();
 })();
