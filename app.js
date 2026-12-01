@@ -159,9 +159,11 @@ function showPage(moveFocus){
   });
   const navPage=page==='game'?window.FrozenRootData.leagues[league]?.page:page;
   document.querySelectorAll('.navlink').forEach(el=>{
-    const current=el.dataset.page===navPage;
+    const gamesSection=el.dataset.page==='overview' && el.closest('.frost-rail,.frost-dock') &&
+      (page==='game' || Object.values(window.FrozenRootData.leagues).some(sport=>sport.page===page));
+    const current=el.dataset.page===navPage || gamesSection;
     el.classList.toggle('active',current);
-    if(current)el.setAttribute('aria-current',page==='game'?'location':'page');
+    if(current)el.setAttribute('aria-current',page==='game' || gamesSection?'location':'page');
     else el.removeAttribute('aria-current');
   });
   $('mobileMore').open=false;

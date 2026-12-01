@@ -23,11 +23,7 @@
   const prettyDay = day => new Intl.DateTimeFormat('en-US', {
     weekday:'short',month:'short',day:'numeric',timeZone:'UTC'
   }).format(new Date(day+'T12:00:00Z'));
-  const gameTime = utc => window.FrozenRootData.timestamp(utc) || 'Time to be announced';
   const isFinal = state => /final|complete|closed/i.test(state);
-  const isOff = state => /cancel|abandon/i.test(state);
-  const isDelayed = state => /postpon|suspend|delay/i.test(state);
-  const isLive = state => /in progress|intermission|period|end of|live|shootout|overtime/i.test(state);
   const statusClass = value => ['win','loss','pending','void','push'].includes(value) ? value : 'pending';
   const readJson = window.FrozenRootData.read;
   // GitHub Actions schedules are best-effort. If the published file is from
@@ -75,6 +71,8 @@
           dateUTC:timestamp,
           away:away.team?.displayName || away.team?.name || 'TBD',
           home:home.team?.displayName || home.team?.name || 'TBD',
+          awayTeamId:away.team?.id,
+          homeTeamId:home.team?.id,
           status:kind.description || kind.name || 'Scheduled',
           awayScore:value(away),homeScore:value(home)
         });
@@ -218,36 +216,17 @@
       grid.innerHTML = '<div class="panel schedule-empty">No NHL games are scheduled for today. The next daily slate will appear after midnight Pacific.</div>';
       return;
     }
-    grid.innerHTML = games.map(g => {
-      const state = String(g.status||'Scheduled');
-      const official = ledger?.picks?.find(p => p.locked===true && String(p.gameId)===String(g.id));
-      const automatic = !official && automaticLedger?.picks?.find(p => p.automated===true && String(p.gameId)===String(g.id));
+    grid.innerHTML = games.map(game => {
+      const shared = window.FrozenRootData;
+      const id = shared.gameId(game);
+      const current = pick => id && shared.pickGameId(pick) === id && shared.teamMatch(pick, game);
+      const official = ledger?.picks?.find(pick => pick.locked === true && current(pick));
+      const automatic = automaticLedger?.picks?.find(pick => pick.automated === true && current(pick));
       const pick = official || automatic;
-      let label='❄ PICK PENDING', cls='await-pick';
-      if (isOff(state)) { label='GAME CANCELED';cls='off'; }
-      else if (isDelayed(state)) { label='GAME DELAYED · AWAITING RESCHEDULE';cls='off'; }
-      else if (official) { label='❄ OFFICIAL NHL PICK: '+official.team+' ('+window.FrozenRootSportResult.get(official,slate,'Goals').status.toUpperCase()+')';cls='official'; }
-      else if (automatic) { label='🤖 AUTOMATIC NHL PICK: '+automatic.team+' ('+window.FrozenRootSportResult.get(automatic,slate,'Goals').status.toUpperCase()+')';cls='automated'; }
-      else if (isFinal(state)) {label='FINAL — NO OFFICIAL PICK';cls='final';}
-      else if (isLive(state)) {label='IN PROGRESS — NO OFFICIAL PICK';cls='final';}
-      else if (!ledger || !Array.isArray(ledger.picks)) {label='PICK STATUS UNAVAILABLE';cls='off';}
-      const away = scoreValue(g.awayScore),home = scoreValue(g.homeScore);
-      const final = isFinal(state) && away !== null && home !== null ?
-        finalCard(g.away,g.home,away,home) : '';
-      const live = isLive(state) && !isFinal(state) && away!==null && home!==null ?
-        '<p class="football-score">LIVE: '+safe(g.away)+' '+away+' – '+home+' '+safe(g.home)+'</p>' : '';
-      const forecast = pick ? pregameScore(pick) : null;
-      const forecastHtml = forecast ?
-        '<p class="nfl-slate-forecast">PREGAME GOALS FORECAST: '+safe(pick.team)+' '+
-        forecast.team+' · '+safe(pick.opponent)+' '+forecast.opponent+
-        ' · TOTAL '+forecast.total+' GOALS</p>' : '';
-      return '<article class="schedule-game">'+
-        '<div class="schedule-game-head"><span>NHL · '+safe(g.id)+'</span><span>'+
-        safe(gameTime(g.dateUTC))+'</span></div>'+
-        '<h3>'+safe(g.away)+' <span class="game-versus">@</span> '+safe(g.home)+'</h3>'+
-        '<p class="schedule-game-state">'+safe(state)+'</p>'+live+
-        '<div class="schedule-status '+cls+'">'+safe(label)+'</div>'+(pick?'<div class="slate-reliability">'+window.FrozenRootReliability.badge(pick,'nhl',!!automatic)+'</div>':'')+forecastHtml+final+
-        (window.FrozenRootData.gameId(g) ? '<a class="overview-game-link" href="'+safe(window.FrozenRootData.gameHref('nhl',g))+'">Game details →</a>' : '')+'</article>';
+      return window.FrozenRootMatchups.compact('nhl', game, pick && { ...pick, ...window.FrozenRootSportResult.get(pick, slate, 'Goals') }, {
+        automatic,
+        title: !pick && !Array.isArray(ledger?.picks) ? 'Pick data unavailable' : '',
+      });
     }).join('');
   }
   let busy = false;

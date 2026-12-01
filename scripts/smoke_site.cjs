@@ -35,6 +35,24 @@ async function serveLocal() {
   return { server, base: 'http://127.0.0.1:' + server.address().port + '/' };
 }
 
+async function stageMatchups(page) {
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', dateStyle: 'short' }).format(new Date());
+  const game = { id: 'layout-fixture', dateUTC: day + 'T19:00:00Z', away: 'Boston Celtics', home: 'Los Angeles Lakers',
+    awayTeamId: '2', homeTeamId: '13', status: 'In Progress', awayScore: 52, homeScore: 49 };
+  const scheduled = { ...game, id: 'unpredicted-fixture', status: 'Scheduled', awayScore: null, homeScore: null,
+    away: 'Portland Trail Blazers', home: 'Phoenix Suns', awayTeamId: '22', homeTeamId: '21' };
+  const schedule = { date: day, generatedAt: game.dateUTC, games: [game, scheduled] };
+  const pick = { id: 'layout-pick', gameId: game.id, date: day, dateUTC: game.dateUTC, team: game.away,
+    opponent: game.home, home: game.home, away: game.away, status: 'pending', locked: true,
+    projectedScore: { teamPoints: 116, opponentPoints: 109 } };
+  const automatic = { picks: [{ ...pick, automated: true, winProbability: .68,
+    explanation: { factors: [{ feature: 'Offensive efficiency', contribution: -.2 }] } }] };
+  const official = { picks: [{ ...pick, id: 'layout-official', analysis: 'Verified fixture for UI testing' }] };
+  const files = { 'nba-schedule.json': schedule, 'auto-nba-picks.json': automatic, 'nba-picks.json': official };
+  await Promise.all(Object.entries({ ...files, 'snapshot-nba.json': { sport: 'nba', schemaVersion: 1, files } })
+    .map(([file, json]) => page.route('**/' + file, route => route.fulfill({ json }))));
+}
+
 async function main() {
   const url = process.env.FROZEN_ROOT_SMOKE_URL;
   const { server, base } = url ? { base: url } : await serveLocal();
@@ -52,6 +70,7 @@ async function main() {
         requestErrors.push(response.status() + ' ' + response.url());
       }
     });
+    await stageMatchups(page);
     const response = await page.goto(base, { waitUntil: 'domcontentloaded' });
     assert.ok(response?.ok(), 'The homepage must respond successfully');
     await page.locator('#page-overview').waitFor({ state: 'visible' });
@@ -73,9 +92,40 @@ async function main() {
     });
     assert.deepEqual(doubleheader, [null, 802], 'The official pick must resolve to its specific doubleheader game');
 
-    await page.locator('.mobile-nav a[href="#football"]').click();
+    assert.equal(await page.locator('#overviewCalendar button').count(), 7);
+    await page.locator('#overviewPrevWeek').click();
+    assert.equal(await page.locator('#overviewGameView').inputValue(), 'date');
+    await page.locator('#overviewNextWeek').click();
+    assert.equal(await page.locator('#overviewGameView').inputValue(), 'today');
+    await page.locator('.slate-settings summary').click();
+    await page.locator('#overviewLeague').selectOption('nba');
+    await page.locator('.slate-settings summary').click();
+    const featured = page.locator('#overviewFeature a');
+    await featured.waitFor();
+    assert.match(await featured.innerText(), /Boston Celtics/);
+    assert.match(await page.locator('#overviewSlateCount').innerText(), /2 games/);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    assert.equal(await page.locator('.slate-layout').evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length), 2);
+    assert.equal(await page.locator('.frost-dock').isVisible(), false);
+    await featured.locator('.team-mark').first().click();
+    await page.locator('#matchup-forecast-0 .breakdown-factors').waitFor();
+    const matchup = page.locator('#matchup-forecast-0');
+    for (const text of ['68%', '32%', '116 – 109', '52 – 49', 'Offensive efficiency', 'Player availability']) {
+      assert.ok((await matchup.innerText()).includes(text), text);
+    }
+    await page.getByRole('button', { name: 'Official Root' }).click();
+    await page.locator('#matchup-forecast-1').waitFor();
+    assert.equal(await matchup.isVisible(), false);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.frost-leagues a[href="#basketball"]').click();
+    await page.locator('#nbaGames a[href$="/game-unpredicted-fixture"] .fixture-team-name').first().click();
+    await page.getByRole('heading', { name: 'Portland Trail Blazers at Phoenix Suns' }).waitFor();
+    await page.locator('#gameForecasts .matchup-scorecard').first().waitFor();
+    assert.match(await page.locator('#gameForecasts').innerText(), /Win probabilities unavailable/);
+    assert.match(await page.locator('#game-heading').innerText(), /Portland Trail Blazers at Phoenix Suns/);
+
+    await page.locator('.frost-leagues a[href="#football"]').click();
     await page.locator('#page-football').waitFor({ state: 'visible' });
-    await page.locator('#mobileMore summary').click();
     await page.locator('.mobile-nav a[href="#history"]').click();
     await page.locator('#page-history').waitFor({ state: 'visible' });
     const search = page.locator('#pickFilters input[name="team"]');
@@ -93,7 +143,6 @@ async function main() {
     await page.locator('#copyGameLink').waitFor();
     assert.match(await page.locator('#game-heading').innerText(), / at | vs\./i);
     await page.locator('#gameForecasts .matchup-scorecard').first().waitFor();
-    await page.locator('#mobileMore summary').click();
     await page.locator('.mobile-nav a[href="#performance"]').click();
     await page.locator('#page-performance').waitFor({ state: 'visible' });
     await page.locator('#modelPerformance .model-performance-sport').first().waitFor();

@@ -35,11 +35,7 @@
   };
   const labelDay = day => format(dayDate(day), {month:'short',day:'numeric',weekday:'short',timeZone:'UTC'});
   const shortDay = day => format(dayDate(day), {month:'short',day:'numeric',timeZone:'UTC'});
-  const gameTime = utc => window.FrozenRootData.timestamp(utc) || 'Time to be announced';
-  const isOff = status => /cancel|abandon/i.test(status);
-  const isDelayed = status => /postpon|suspend|delay/i.test(status);
   const isFinal = status => /final|complete|closed/i.test(status);
-  const isLive = status => /progress|half|quarter|end of|halftime/i.test(status);
   const statusClass = status => ['win','loss','pending','void','push'].includes(status) ? status : 'pending';
   const readJson = window.FrozenRootData.read;
   // Forecast is pregame only and never changes a locked moneyline pick or actual final score.
@@ -193,44 +189,16 @@
     for (const [day, items] of grouped) {
       html += '<div class="nfl-day-heading">'+safe(labelDay(day).toUpperCase())+(day===week.today?' · TODAY':'')+'</div>';
       for (const g of items) {
-        const official = Array.isArray(picks) && picks.find(p => p.locked===true && String(p.gameId)===String(g.id));
-        const automatic = !official && Array.isArray(autos) && autos.find(p => p.automated===true && String(p.gameId)===String(g.id));
-        const state = String(g.status||'Scheduled');
-        let badge='❄ PICK PENDING', kind='await-pick';
-        if (isOff(state)) {badge='GAME CANCELED';kind='off';}
-        else if (isDelayed(state)) {badge='GAME DELAYED · AWAITING RESCHEDULE';kind='off';}
-        else if (official) {badge='❄ OFFICIAL NFL PICK: '+official.team+' ('+window.FrozenRootSportResult.get(official,data,'Points').status.toUpperCase()+')';kind='official';}
-        else if (automatic) {
-          const result=window.FrozenRootSportResult.get(automatic,data,'Points').status.toUpperCase();
-          badge='🤖 '+(result==='PENDING'?'UPCOMING · ':'')+'AUTOMATIC NFL PICK: '+automatic.team+' ('+result+')';
-          kind='automated';
-        }
-        else if (isFinal(state)) {badge='FINAL — NO OFFICIAL PICK';kind='final';}
-        else if (isLive(state)) {badge='IN PROGRESS — NO OFFICIAL PICK';kind='final';}
-        else if (!Array.isArray(picks)) {badge='PICK STATUS UNAVAILABLE';kind='off';}
-        const hasFinalScores=isFinal(state) && g.awayScore!=null && g.homeScore!=null &&
-          Number.isInteger(Number(g.awayScore)) && Number.isInteger(Number(g.homeScore));
-        const a=Number(g.awayScore),b=Number(g.homeScore);
-        const winner=a===b?'TIE GAME':(a>b?g.away:g.home);
-        const finalCard=hasFinalScores ?
-          '<section class="actual-final" aria-label="Actual final score">'+
-          '<div class="actual-final-heading"><span>✓ ACTUAL FINAL SCORE</span><small>GAME COMPLETE</small></div>'+
-          '<div class="actual-final-score"><span>'+safe(g.away)+'</span><strong>'+a+' – '+b+'</strong><span>'+safe(g.home)+'</span></div>'+
-          '<div class="actual-final-winner">'+(winner==='TIE GAME'?'TIE GAME':'🏆 WINNER: '+safe(winner))+'</div></section>' : '';
-        const liveScore=!isFinal(state) && isLive(state) && g.awayScore!=null && g.homeScore!=null ?
-          '<div class="football-score">LIVE SCORE: '+safe(g.away)+' '+safe(g.awayScore)+' – '+safe(g.homeScore)+' '+safe(g.home)+'</div>' : '';
-        const forecastPick = official || automatic;
-        const projected = forecastPick ? projectedPoints(forecastPick) : null;
-        const forecast = projected ?
-          '<p class="nfl-slate-forecast">PREGAME POINTS FORECAST: '+
-          safe(forecastPick.team)+' '+projected.teamPoints+' · '+safe(forecastPick.opponent)+' '+projected.opponentPoints+
-          ' · TOTAL '+projected.totalPoints+' POINTS</p>' : '';
-        html += '<article class="schedule-game">'+
-          '<div class="schedule-game-head"><span>NFL · '+safe(g.id)+'</span><span>'+safe(gameTime(g.dateUTC))+'</span></div>'+
-          '<h3>'+safe(g.away)+' <span class="game-versus">@</span> '+safe(g.home)+'</h3>'+
-          '<p class="schedule-game-state">'+safe(state)+(state==='Scheduled'?' · NOT PLAYED YET':'')+'</p>'+liveScore+
-          '<div class="schedule-status '+kind+'">'+safe(badge)+'</div>'+(forecastPick?'<div class="slate-reliability">'+window.FrozenRootReliability.badge(forecastPick,'nfl',!!automatic)+'</div>':'')+forecast+finalCard+
-          (window.FrozenRootData.gameId(g) ? '<a class="overview-game-link" href="'+safe(window.FrozenRootData.gameHref('nfl',g))+'">Game details →</a>' : '')+'</article>';
+        const shared = window.FrozenRootData;
+        const id = shared.gameId(g);
+        const current = pick => id && shared.pickGameId(pick) === id && shared.teamMatch(pick, g);
+        const official = Array.isArray(picks) && picks.find(pick => pick.locked === true && current(pick));
+        const automatic = Array.isArray(autos) && autos.find(pick => pick.automated === true && current(pick));
+        const pick = official || automatic;
+        html += window.FrozenRootMatchups.compact('nfl', g, pick && { ...pick, ...window.FrozenRootSportResult.get(pick, data, 'Points') }, {
+          automatic,
+          title: !pick && !Array.isArray(picks) ? 'Pick data unavailable' : '',
+        });
       }
     }
     grid.innerHTML = html;

@@ -1,0 +1,313 @@
+:root {
+  --arena-bg: #080e19;
+  --arena-panel: #101b2c;
+  --arena-raised: #15243a;
+  --arena-line: #253950;
+  --arena-text: #eff8ff;
+  --arena-muted: #a2b7cd;
+  --arena-ice: #79d8ff;
+  --arena-action: #b3ebff;
+}
+
+body { background: var(--arena-bg); color-scheme: dark; }
+.ambient { background: radial-gradient(ellipse at 57% -30%, #173151, transparent 65%); }
+.snow-decor { display: none; }
+.shell { display: grid; grid-template-columns: 94px minmax(0, 1fr); max-width: 1600px; margin-inline: auto; }
+.main { min-width: 0; }
+.content { max-width: 1440px; width: 100%; padding: 24px clamp(18px, 3vw, 40px) 40px 12px; margin-inline: auto; }
+.sidebar {
+  display: block; align-self: start; position: sticky; top: 24px; height: auto; padding: 0;
+  margin: 106px 0 24px 14px; border: 0; background: transparent;
+}
+.frost-rail { position: static; border: 1px solid var(--arena-line); border-radius: 22px; padding: 7px; background: #101b2b; gap: 5px; }
+.frost-rail .navlink {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; order: initial !important;
+  gap: 5px; min-height: 54px; padding: 5px 4px; border: 1px solid transparent; border-radius: 15px;
+  color: var(--arena-muted); background: transparent; text-align: center; text-decoration: none;
+}
+.frost-rail .navlink span { font-size: .63rem; line-height: 1.1; }
+.frost-rail .navlink svg, .frost-status-link svg, .frost-dock svg, .slate-settings svg, .slate-date svg { width: 21px; height: 21px; flex: none; }
+.frost-rail .navlink.active { color: #c4eeff; border-color: #355573; background: linear-gradient(150deg, #26435e, #172a40); }
+.frost-rail .navlink:hover, .frost-leagues .navlink:hover { color: #fff; background: #1b2c43; }
+.frost-topbar {
+  display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 18px;
+  position: relative; height: auto; min-height: 83px; padding: 12px clamp(18px, 3vw, 40px) 12px 12px;
+  background: transparent; border-bottom: 1px solid #1e3045;
+}
+.frost-brand { display: inline-flex; align-items: center; justify-self: start; gap: 10px; color: var(--arena-text); text-decoration: none; white-space: nowrap; }
+.frost-brand > strong { font-size: clamp(1.15rem, 2vw, 1.48rem); letter-spacing: -.06em; }
+.frost-brand strong span { color: var(--arena-ice); margin-left: .12em; }
+.frost-brand-mark {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: #072039;
+  font-size: 1.68rem; background: linear-gradient(165deg, #effaff, #67d3ff 65%, #3699ea);
+  box-shadow: inset 0 0 0 1px #bde9ffb0, 0 6px 23px #379fe540;
+}
+.frost-leagues { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(55px, 1fr); gap: 3px; padding: 5px; border-radius: 999px; border: 1px solid var(--arena-line); background: #101c2d; }
+.frost-leagues .navlink {
+  display: grid; place-items: center; min-width: 0; min-height: 37px; order: initial !important; margin: 0;
+  padding: 4px clamp(10px, 1.4vw, 18px); border-radius: 999px; border: 1px solid transparent;
+  font-size: .8rem; font-weight: 650; line-height: 1.15; white-space: nowrap; color: var(--arena-muted); text-decoration: none;
+}
+.frost-leagues .navlink.active {
+  color: #071b30; background: linear-gradient(170deg, #b0e9ff, #68caff);
+  border-color: #8ad8ff; box-shadow: 0 3px 11px #38a5f345;
+}
+.frost-status-link {
+  display: inline-flex; align-items: center; justify-self: end; gap: 8px; min-height: 42px; padding: 0 12px;
+  color: var(--arena-text); background: #111e30; text-decoration: none; border-radius: 12px; border: 1px solid var(--arena-line);
+  font-size: .77rem; white-space: nowrap;
+}
+.frost-status-link svg { color: var(--arena-ice); }
+.frost-status-link:hover { border-color: #5180a5; }
+
+.slate-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 18px; }
+.slate-heading h1 { color: var(--arena-text); font-size: clamp(1.65rem, 3.6vw, 2.6rem); line-height: 1.12; letter-spacing: -.05em; margin: 0 0 6px; }
+.slate-heading p { margin: 0; color: var(--arena-muted); font-size: .82rem; }
+.slate-tools { display: flex; align-items: center; justify-content: end; gap: 7px; flex: none; }
+.slate-tools select, .slate-settings summary, .slate-calendar > button, .slate-date {
+  display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--arena-line);
+  border-radius: 11px; background: #121e30; color: var(--arena-text); font-size: .77rem;
+}
+.slate-tools select { max-width: 100%; cursor: pointer; }
+.slate-settings { position: relative; }
+.slate-settings summary { cursor: pointer; list-style: none; white-space: nowrap; }
+.slate-settings summary::-webkit-details-marker { display: none; }
+.slate-settings summary svg { width: 16px; height: 16px; color: var(--arena-ice); }
+.slate-settings[open] summary { border-color: #5a89a8; }
+.slate-settings > div {
+  position: absolute; z-index: 4; right: 0; top: calc(100% + 7px); width: min(270px, 86vw); display: grid; gap: 12px;
+  padding: 14px; border: 1px solid #3f5771; border-radius: 15px; background: #142238;
+  box-shadow: 0 16px 45px #020710c9;
+}
+.slate-settings label { display: grid; gap: 5px; color: var(--arena-muted); font-size: .77rem; }
+.slate-settings > div select { width: 100%; }
+.slate-calendar {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px 42px; align-items: stretch; gap: 7px;
+  padding: 7px; border: 1px solid var(--arena-line); border-radius: 17px; background: #0e1929; margin-bottom: 18px;
+}
+.calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: stretch; gap: 5px; min-width: 0; }
+.calendar-days button {
+  min-width: 0; min-height: 50px; display: grid; place-content: center; gap: 3px; padding: 4px 0;
+  background: #152236; border: 1px solid transparent; border-radius: 10px; color: var(--arena-text); font-variant-numeric: tabular-nums;
+}
+.calendar-days button small { color: var(--arena-muted); font-size: .73rem; }
+.calendar-days button strong { font-size: .92rem; }
+.calendar-days button:hover { border-color: #4c789b; }
+.calendar-days button[aria-pressed="true"] { background: linear-gradient(160deg, #214566, #182d46); color: #c5efff; border-color: #5da9d7; }
+.calendar-days button[aria-pressed="true"] small { color: #c3e9ff; }
+.slate-calendar > button { display: grid; place-content: center; min-height: 44px; padding: 0; font-size: 1.4rem; }
+.slate-date { justify-content: center; position: relative; padding: 0; color: var(--arena-ice); }
+.slate-date input { position: absolute; inset: 0; opacity: 0; width: 100%; min-width: 0; color-scheme: dark; }
+.slate-date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; cursor: pointer; }
+.slate-date:focus-within { outline: 2px solid var(--arena-ice); }
+.slate-layout { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(285px, 1fr); gap: 16px; align-items: start; }
+.slate-main { display: grid; min-width: 0; align-content: start; gap: 16px; }
+.feature-slot, .record-board, .schedule-board { min-width: 0; }
+[data-sport="mlb"] { --duel-accent: #64b9fd; }
+[data-sport="nfl"] { --duel-accent: #81c7f7; }
+[data-sport="nba"] { --duel-accent: #96a6ff; }
+[data-sport="nhl"] { --duel-accent: #77def2; }
+.feature-duel, .feature-empty {
+  display: block; min-height: 321px; padding: clamp(17px, 3.4vw, 30px); border-radius: 21px; border: 1px solid #314966;
+  background: radial-gradient(ellipse at 83% 22%, #1d3957 0, transparent 57%), linear-gradient(145deg, #192b43, #0d1727 75%);
+  color: var(--arena-text); text-decoration: none; box-shadow: inset 0 1px 0 #ffffff0b, 0 12px 36px #0003;
+}
+a.feature-duel:hover { border-color: #6ea8ce; color: var(--arena-text); }
+.feature-top, .matchup-scorecard > header { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #c2d9f0; font-size: .8rem; font-weight: 700; }
+.feature-top i, .matchup-scorecard > header i { display: inline-block; width: 4px; height: 4px; margin: 0 5px 2px; border-radius: 50%; background: var(--duel-accent, var(--arena-ice)); }
+.duel-teams { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(8px, 2vw, 24px); align-items: center; text-align: center; margin: 19px 0 14px; }
+.duel-team { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; }
+.duel-team .team-mark {
+  width: clamp(55px, 8vw, 92px); height: clamp(55px, 8vw, 92px); border-radius: 24%;
+  background: #101d30; font-size: 1rem; border: 1px solid #3a5878;
+  box-shadow: 0 11px 20px #050a1366, 0 0 22px #66bfff1a;
+}
+.duel-team .team-mark img { padding: 11%; background: #101d30; }
+.duel-team b { color: #f3f9ff; font-size: clamp(.95rem, 2.2vw, 1.35rem); letter-spacing: -.025em; line-height: 1.14; overflow-wrap: anywhere; }
+.duel-team small { color: var(--arena-muted); font-size: .7rem; }
+.duel-team strong { color: #c7eeff; font-variant-numeric: tabular-nums; line-height: 1.1; font-size: clamp(1.3rem, 3.4vw, 2.05rem); margin-top: 4px; }
+.duel-versus { color: #a9cbe7; background: #162740; border: 1px solid #304864; border-radius: 10px; padding: 8px; font-size: .69rem; font-weight: 800; }
+.feature-score { display: grid; justify-items: center; gap: 3px; margin: 8px 0 12px; }
+.feature-score small, .breakdown-score span { color: var(--arena-muted); font-size: .75rem; }
+.feature-score strong { font-size: clamp(1.42rem, 3.1vw, 2rem); color: var(--arena-text); font-variant-numeric: tabular-nums; }
+.feature-duel .probability-bar, .matchup-scorecard .probability-bar { height: 5px; background: #5c7792; }
+.feature-duel .probability-bar span, .matchup-scorecard .probability-bar span { background: linear-gradient(90deg, #62c6ff, #9cecff); }
+.feature-duel .probability-bar { margin-bottom: 5px; }
+.feature-estimate-label { display: block; margin: 0 0 10px; text-align: center; color: var(--arena-muted); font-size: .69rem; }
+.feature-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #2b425c; }
+.feature-bottom div { display: grid; gap: 4px; min-width: 0; font-size: .78rem; }
+.feature-bottom div small { color: var(--arena-muted); font-size: .73rem; }
+.feature-action, .feature-empty button {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 40px; flex: none; padding: 7px 13px; text-decoration: none;
+  border-radius: 12px; border: 1px solid #c3f0ff; background: linear-gradient(155deg, #d5f4ff, #79cfff);
+  color: #071e35; font-weight: 800; font-size: .76rem;
+}
+.feature-empty { display: grid; align-content: center; justify-items: start; gap: 10px; }
+.feature-empty > span { color: var(--arena-ice); font-size: 2.6rem; }
+.feature-empty h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.9rem); }
+.feature-empty p { color: var(--arena-muted); margin: 0 0 7px; font-size: .87rem; }
+.record-board, .schedule-board { border: 1px solid var(--arena-line); border-radius: 19px; background: var(--arena-panel); box-shadow: 0 10px 22px #0002; }
+.record-board-heading, .schedule-board-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 15px 16px 11px; }
+.record-board-heading h2, .schedule-board-heading h2 { margin: 0 0 4px; color: var(--arena-text); font-size: 1.04rem; letter-spacing: -.02em; }
+.record-board-heading p, .schedule-board-heading p { margin: 0; color: var(--arena-muted); font-size: .75rem; }
+.record-board-heading a { color: var(--arena-ice); font-size: .74rem; font-weight: 700; text-decoration: none; }
+.record-board .overview-records { display: block; margin: 0; padding: 0 11px 7px; }
+.record-board :is(.record-columns,.overview-record) { display: grid; grid-template-columns: minmax(0, 1fr) 34px 34px 65px; gap: 8px; text-align: end; align-items: center; }
+.record-board .record-columns { padding: 7px 10px; color: var(--arena-muted); font-size: .7rem; border-bottom: 1px solid var(--arena-line); }
+.record-board .overview-record {
+  min-height: 44px; padding: 6px 10px; margin: 4px 0 0; border: 1px solid transparent; border-radius: 8px; background: #132136;
+  color: var(--arena-text); font-variant-numeric: tabular-nums; text-decoration: none; font-size: .81rem;
+}
+.record-board :is(.record-columns,.overview-record) > :first-child { text-align: start; }
+.record-board .overview-record div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.record-board .overview-record small { color: var(--arena-muted); font-size: .7rem; }
+.record-board .overview-record strong { color: var(--arena-ice); }
+.record-board .overview-record:hover { border-color: #4d7394; }
+.record-board .record-wins { color: #a5eace; }
+.schedule-board { padding-bottom: 7px; }
+.schedule-feed-note { color: var(--arena-muted); margin: 8px 14px; font-size: .73rem; }
+.schedule-feed-note:empty { display: none; }
+.slate-fixtures { display: grid; align-content: start; gap: 9px; padding: 2px 10px 5px; max-height: 630px; overflow: auto; scrollbar-color: #395673 #142031; }
+.slate-day-label, .slate-no-games { margin: 3px 4px 0; font-size: .75rem; color: var(--arena-muted); }
+.slate-no-games { margin-block: 15px; }
+.fixture-card {
+  display: block; position: relative; padding: 11px; min-width: 0; border-radius: 13px; border: 1px solid #2d425d;
+  background: linear-gradient(155deg, #1a2c45 0%, #132136 64%); text-decoration: none; color: var(--arena-text);
+  box-shadow: inset 0 1px 0 #ffffff06; transition: border-color .15s, background-color .15s;
+}
+a.fixture-card:hover { border-color: #7faecc; color: var(--arena-text); }
+.fixture-favorite { border-color: #4e9ec3; }
+.fixture-card-top { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; font-size: .72rem; }
+.fixture-league { color: var(--duel-accent, var(--arena-ice)); font-weight: 800; letter-spacing: .015em; }
+.fixture-card-top time { margin-left: auto; color: var(--arena-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.fixture-status { border-radius: 999px; padding: 3px 7px; color: #cce5f8; background: #253c56; font-size: .68rem; line-height: 1.3; }
+.fixture-status-live { color: #ffc6d4; background: #563145; }
+.fixture-status-live::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 4px 1px 0; border-radius: 50%; background: #ff8bad; }
+.fixture-status-final { color: #bbd9e9; background: #243948; }
+.fixture-status-off { color: #ffdeb1; background: #473822; }
+.fixture-team-stack { display: grid; gap: 5px; }
+.fixture-team-row { display: flex; align-items: center; min-width: 0; gap: 8px; }
+.fixture-team-row .team-mark { flex-basis: 31px; width: 31px; height: 31px; background: #101d30; }
+.fixture-team-row .team-mark img { background: #101d30; }
+.fixture-team-name { display: grid; flex: 1; min-width: 0; gap: 2px; font-size: .82rem; line-height: 1.12; }
+.fixture-team-name b { overflow-wrap: anywhere; }
+.fixture-team-name small { font-size: .65rem; color: var(--arena-muted); }
+.fixture-percent { font-size: .76rem; color: #9fddff; font-variant-numeric: tabular-nums; }
+.fixture-points { min-width: 2ch; font-variant-numeric: tabular-nums; text-align: right; font-size: .98rem; }
+.fixture-card .probability-bar { height: 3px; margin: 8px 0 0; }
+.fixture-card-bottom, .fixture-card-bottom > div { display: flex; gap: 5px 10px; }
+.fixture-card-bottom { align-items: center; justify-content: space-between; margin-top: 7px; color: var(--arena-muted); font-size: .71rem; }
+.fixture-card-bottom > div { flex-wrap: wrap; }
+.fixture-card-bottom small { font-size: inherit; }
+.fixture-card-bottom b { color: #e4f3ff; white-space: nowrap; }
+.fixture-card-bottom .fixture-pick { color: #cfe4f9; }
+.fixture-star { color: #fff0be; }
+.fixture-arrow { flex: 0 0 auto; color: var(--arena-ice); font-weight: 800; font-size: .95rem; }
+.schedule-grid .fixture-card { padding: 15px; }
+.schedule-grid .fixture-team-name { font-size: .91rem; }
+.schedule-grid .fixture-card-bottom { margin-top: 11px; }
+.league-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; padding-bottom: 9px; }
+.content .league-heading h1 { color: var(--arena-text); font-size: clamp(1.65rem, 3.5vw, 2.4rem); line-height: 1.12; letter-spacing: -.05em; margin: 0; }
+.league-heading span { color: var(--arena-muted); font-size: .76rem; }
+.schedule-bottom + .auto-record-panel { margin-top: 20px; }
+
+#page-game { max-width: 860px; margin-inline: auto; }
+.game-detail-nav { margin: 0 0 11px; font-size: .78rem; }
+.game-detail-nav a { text-decoration: none; color: var(--arena-ice); }
+.game-detail-nav a:hover { text-decoration: underline; }
+#page-game #game-heading { font-size: clamp(1.25rem, 3.6vw, 2rem); line-height: 1.18; letter-spacing: -.04em; margin: 0 0 6px; color: var(--arena-text); }
+#gameSummary { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin: 0 0 15px; color: var(--arena-muted); font-size: .79rem; }
+#gameSummary > div { display: flex; align-items: center; justify-content: end; gap: 5px 10px; }
+#gameSummary button { padding: 6px 12px; min-height: 35px; background: #16273d; color: var(--arena-text); border: 1px solid var(--arena-line); border-radius: 9px; white-space: nowrap; font-size: .75rem; }
+.game-forecast-grid { display: block; }
+.forecast-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 9px; }
+.forecast-tabs button {
+  min-height: 39px; padding: 6px 14px; border: 1px solid var(--arena-line); color: var(--arena-muted);
+  background: #111c2d; border-radius: 11px; font-size: .78rem; font-weight: 700;
+}
+.forecast-tabs button[aria-pressed="true"] { background: #1d3b57; border-color: #5c9bc3; color: #d8f1ff; }
+.forecast-panel { overflow: hidden; background: #0e1a2c; border-radius: 20px; border: 1px solid #344c67; box-shadow: 0 15px 38px #0004; }
+.forecast-panel[hidden] { display: none; }
+.forecast-panel .matchup-scorecard {
+  margin: 0; padding: clamp(15px, 3.5vw, 29px); border: 0; border-radius: 0;
+  background: radial-gradient(ellipse at 50% -20%, #284766 0%, transparent 75%), linear-gradient(145deg, #14243b, #101d30 65%);
+}
+.forecast-panel .duel-teams { margin: 20px 0 12px; }
+.forecast-panel .duel-team strong { font-size: clamp(1.6rem, 5vw, 2.55rem); color: #f1f9ff; }
+.game-forecast .scorecard-odds-label { text-align: center; margin: 3px 0 11px; color: var(--arena-muted); font-size: .72rem; }
+.breakdown-scores { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; padding-top: 12px; border-top: 1px solid var(--arena-line); }
+.breakdown-score { min-width: min(140px, 42%); display: grid; justify-items: center; gap: 4px; }
+.breakdown-score strong { color: #f5faff; font-size: clamp(1.52rem, 4vw, 2.12rem); font-variant-numeric: tabular-nums; line-height: 1; }
+.breakdown-factors, .breakdown-notes { padding: 15px clamp(15px, 3.5vw, 29px); border-top: 1px solid var(--arena-line); }
+.breakdown-factor-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.breakdown-factors h2 { font-size: 1.05rem; margin: 0; }
+.breakdown-factor-title > span { font-size: .75rem; color: var(--arena-ice); }
+.breakdown-factors > p { margin: 9px 0 0; font-size: .82rem; }
+.breakdown-factors .matchup-factors { margin: 8px 0 0; font-size: .86rem; }
+.breakdown-factors .matchup-factors + .matchup-factors { margin: 0; }
+.breakdown-factors .matchup-factors dd { overflow-wrap: anywhere; }
+.breakdown-notes { background: #111d30; }
+.breakdown-notes .game-facts { margin-top: 9px; }
+.breakdown-pick { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 8px; font-size: .8rem; color: var(--arena-muted); }
+.breakdown-pick b { color: var(--arena-text); }
+
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { display: none; }
+  .frost-topbar { grid-template-columns: minmax(0, 1fr) auto; min-height: auto; gap: 9px 12px; padding: 9px 14px 10px; }
+  .frost-brand-mark { width: 35px; height: 35px; border-radius: 11px; font-size: 1.35rem; }
+  .frost-leagues { grid-row: 2; grid-column: 1 / -1; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+  .frost-leagues .navlink { padding-inline: 3px; min-height: 35px; font-size: .73rem; }
+  .frost-status-link { min-height: 35px; }
+  .frost-status-link svg { width: 18px; height: 18px; }
+  .content { padding: 16px 13px 25px; }
+  .main { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .frost-dock {
+    grid-template-columns: repeat(5,minmax(0, 1fr)); inset: auto max(9px, calc((100% - 480px) / 2)) calc(8px + env(safe-area-inset-bottom));
+    border: 1px solid #39526e; border-radius: 21px; padding: 5px;
+    background: #111e31f5; box-shadow: 0 11px 28px #02060fce;
+  }
+  .frost-dock :is(.navlink,summary) { position: relative; gap: 4px; min-height: 50px; padding-inline: 1px; color: #c4d8ec; font-size: .68rem; text-align: center; }
+  .frost-dock .navlink > span, .frost-dock summary span { font-size: .68rem; }
+  .frost-dock .navlink.active { background: #233a54; color: #c8efff; border-radius: 14px; }
+  .frost-dock .frost-dock-center { padding-top: 20px; }
+  .frost-dock .frost-dock-center svg {
+    position: absolute; top: -12px; width: 35px; height: 35px; padding: 7px; border-radius: 13px; color: #0a243e;
+    background: linear-gradient(160deg, #d7f4ff, #71cdfa); box-shadow: 0 4px 15px #2a9fe366; border: 1px solid #bce9ff;
+  }
+  .frost-dock .mobile-nav-menu { bottom: calc(100% + 6px); padding: 6px; border-radius: 14px; }
+  .frost-dock .mobile-nav-menu .navlink { flex-direction: row; justify-content: start; align-items: center; gap: 9px; min-height: 42px; padding: 6px 9px; }
+  .frost-dock .mobile-nav-menu .navlink > span { font-size: .79rem; }
+}
+
+@media (max-width: 690px) {
+  .slate-heading { align-items: start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .slate-tools { justify-content: start; }
+  .slate-calendar { grid-template-columns: 24px minmax(0, 1fr) 24px 30px; gap: 3px; padding: 5px; margin-bottom: 12px; border-radius: 13px; }
+  .calendar-days { gap: 3px; }
+  .calendar-days button { min-height: 43px; border-radius: 7px; }
+  .calendar-days button small { font-size: .6rem; }
+  .slate-date svg { width: 17px; height: 17px; }
+  .slate-layout { display: flex; flex-direction: column; gap: 12px; }
+  .slate-main { display: contents; }
+  .slate-layout > *, .slate-main > * { width: 100%; }
+  .feature-slot { order: 0; }
+  .schedule-board { order: 1; }
+  .record-board { order: 2; }
+  .feature-duel, .feature-empty { min-height: 250px; }
+  .feature-duel { padding: 14px; }
+  .feature-duel .duel-teams { margin: 12px 0 8px; }
+  .feature-duel .team-mark { width: 49px; height: 49px; }
+  .feature-duel .duel-team strong { margin-top: 0; }
+  .feature-score { margin: 6px 0; }
+  .feature-duel .probability-bar { margin-top: 8px; }
+  .feature-bottom { align-items: end; }
+  .feature-action { gap: 5px; padding-inline: 8px; min-height: 35px; }
+  .slate-fixtures { max-height: none; overflow: visible; }
+  .fixture-card { margin-left: 39px; }
+  .fixture-card-top time { margin: 0; position: absolute; right: calc(100% + 5px); top: 13px; width: 35px; text-align: center; font-size: .63rem; }
+  .schedule-grid .fixture-card { margin-left: 0; }
+  .schedule-grid .fixture-card-top time { position: static; width: auto; margin-left: auto; font-size: .72rem; }
+  #gameSummary { align-items: start; }
+  #gameSummary > div { flex-wrap: wrap-reverse; }
+}

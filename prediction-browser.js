@@ -2,6 +2,7 @@
   'use strict';
 
   const data = window.FrozenRootData;
+  const ui = window.FrozenRootMatchups;
   const { escape, leagues, read, gameId, pickGameId, gameHref, pickType, modelName, timestamp, score, namedScore } = data;
   const byId = id => document.getElementById(id);
   const archive = byId('pickFilters');
@@ -28,6 +29,7 @@
   let loaded = false;
   let busy = false;
   let detailRequest = 0;
+  let previousRoute = '#overview';
   let loadingPerformance = false;
   let performanceData;
 
@@ -153,35 +155,27 @@
       return '<dl class="matchup-factors">' + entries.slice(0, 5).map(factor =>
         '<div><dt>' + escape(typeof factor === 'string' ? factor : factor.label || factor.feature || factor.name) + '</dt><dd>' +
         (Number.isFinite(factor.contribution) && factor.contribution !== 0 ?
-          escape(factor.contribution > 0 ? pick.home : pick.away) + '<small>' +
-          Math.abs(factor.contribution).toFixed(2) + ' model weight</small>' : 'Even') + '</dd></div>').join('') + '</dl>';
+          escape((factor.contribution > 0 ? pick.home : pick.away) || 'Recorded contribution') + '<small>' +
+          Math.abs(factor.contribution).toFixed(2) + ' model weight</small>' : Number.isFinite(factor.contribution) ? 'Neutral' : 'Recorded input') + '</dd></div>').join('') + '</dl>';
     }
     const coverage = pick.dataCoverage?.usedAdvancedFeatures || pick.validation?.availableFeatures;
     return Array.isArray(coverage) && coverage.length ? '<p>Historical inputs available for this forecast include ' +
       escape(coverage.map(feature => feature.replace(/([a-z])([A-Z])/g, '$1 $2')).join(', ')) + '.</p>' : '';
   }
 
-  function matchupScorecard(pick, game, projected, actual) {
-    const sport = pick.sport;
-    const verifiedSides = pick.away && pick.home || game?.away && game?.home;
-    const left = pick.away || game?.away || pick.team;
-    const right = pick.home || game?.home || pick.opponent;
-    const verifiedProbability = pick.automated && data.validProbability(pick.winProbability) && [left, right].includes(pick.team);
-    const probability = verifiedProbability ? (left === pick.team ? pick.winProbability : 1 - pick.winProbability) : null;
-    const team = (name, side, share) => '<div class="matchup-team">' +
-      data.teamMark(sport, name, game?.[side + 'TeamId'] || pick[side + 'TeamId']) + '<b>' + escape(name) + '</b>' +
-      (verifiedSides ? '<small>' + (side === 'away' ? 'Away' : 'Home') + '</small>' : '') +
-      (share === null ? '' : '<strong>' + data.percent(share) + '</strong>') + '</div>';
-    return '<div class="matchup-scorecard"><div class="matchup-sides">' + team(left, 'away', probability) +
-      '<span aria-hidden="true">vs</span>' + team(right, 'home', probability === null ? null : 1 - probability) + '</div>' +
-      (probability === null ? '' : data.probabilityBar(probability) + '<small>Estimated win probability</small>') +
-      '<div class="matchup-outcome">' + (pick.postStartLock ? 'Post-start projection' : 'Projected final score') + '<strong>' +
-      escape(namedScore(pick, projected) || 'Unrecorded') + '</strong></div>' +
-      (actual ? '<div class="matchup-outcome">Verified final score<strong>' + escape(namedScore(pick, actual)) + '</strong></div>' : '') +
-      '</div>';
+  function matchupScorecard(sport, pick, game) {
+    const dataForGame = ui.matchup(sport, game, pick);
+    const scores = (label, pair) => '<div class="breakdown-score"><span>' + label + '</span><strong>' +
+      (pair ? pair.join(' – ') : '—') + '</strong></div>';
+    return '<div class="matchup-scorecard" data-sport="' + sport + '"><header><span>' + leagues[sport].label +
+      ' <i></i> Matchup</span>' + ui.stateBadge(dataForGame.state) + '</header>' + ui.duel(sport, dataForGame) +
+      (dataForGame.estimate === null ? '<p class="scorecard-odds-label">Win probabilities unavailable</p>' :
+        data.probabilityBar(dataForGame.estimate) + '<p class="scorecard-odds-label">Estimated win probability</p>') +
+      '<div class="breakdown-scores">' + scores(pick?.postStartLock ? 'Post-start projection' : 'Projected final score', dataForGame.projection) +
+      (dataForGame.live ? scores('Live score', dataForGame.live) : dataForGame.actual ? scores('Final score', dataForGame.actual) : '') + '</div></div>';
   }
 
-  function forecastDetail(pick, game) {
+  function forecastDetail(pick, game, index) {
     const sport = pick.sport;
     const projected = score(pick, sport);
     const actual = score(pick, sport, 'actualScore');
@@ -213,10 +207,7 @@
       contextItems.push('Reported injuries: ' + context.reportedInjuries.map(injury => injury.player + ' (' + injury.status + ')').join(', '));
     }
     const corrections = Array.isArray(pick.resultCorrections) ? pick.resultCorrections : [];
-    return '<article class="panel game-forecast"><h2>' + escape(pickType(pick)) + '</h2>' +
-      matchupScorecard(pick, game, projected, actual) + '<p class="game-selection">' +
-      escape(pick.team) + ' to win</p><p>' + escape(statusNames[pick.status] || 'Unverified') +
-      (pick.recordEligible === false ? ' · Excluded from the pregame record' : '') + '</p><dl class="game-facts">' +
+    const facts = '<dl class="game-facts">' +
       '<div><dt>Pick recorded</dt><dd>' +
       escape(lockTime || 'Timestamp unrecorded') + '</dd></div>' +
       (version ? '<div><dt>Model version used</dt><dd>' + escape(version) + '</dd></div>' : '') +
@@ -225,12 +216,17 @@
         '<div><dt>Prior games available</dt><dd>' + coverage.awayGames + ' away team · ' + coverage.homeGames +
         ' home team' + (coverage.limited ? ' · Limited history' : '') + '</dd></div>' : '') +
       (settlementTime || resultSource ? '<div><dt>Result verification</dt><dd>' + escape(settlementTime) +
-        (settlementTime && resultSource ? ' · ' : '') + resultSource + '</dd></div>' : '') + '</dl>' + comparison +
-      '<h3>Prediction factors</h3>' + (explanation || '<p>Model factors were not recorded for this pick.</p>') +
+        (settlementTime && resultSource ? ' · ' : '') + resultSource + '</dd></div>' : '') + '</dl>';
+    return '<article class="game-forecast forecast-panel" id="matchup-forecast-' + index + '"' + (index ? ' hidden' : '') + '>' +
+      matchupScorecard(sport, pick, game) + '<section class="breakdown-factors"><div class="breakdown-factor-title"><h2>Prediction factors</h2>' +
+      '<span>' + escape(pickType(pick)) + ' pick</span></div>' +
+      (explanation || '<p>Model factors were not recorded for this pick.</p>') +
       '<dl class="matchup-factors"><div><dt>Player availability</dt><dd>' + playerAvailability + '</dd></div></dl>' +
       (Number.isFinite(pick.shadowPredictions?.['v4-availability']?.homeWinProbability) ?
-        '<p>Availability experiment · ' + escape(pick.home) + ' ' +
-        data.percent(pick.shadowPredictions['v4-availability'].homeWinProbability) + ' estimated win probability.</p>' : '') +
+        '<p>Availability experiment · ' + escape(pick.home) + ' ' + data.percent(pick.shadowPredictions['v4-availability'].homeWinProbability) + ' estimated win probability.</p>' : '') +
+      '</section><div class="breakdown-notes"><div class="breakdown-pick"><span>Winner pick <b>' + escape(pick.team) + '</b></span><span>' +
+      escape(statusNames[pick.status] || 'Unverified') + (pick.recordEligible === false ? ' · Excluded from the pregame record' : '') + '</span></div>' +
+      '<details><summary>Forecast details</summary>' + facts + comparison + '</details>' +
       (pick.analysis || fallback ? '<details><summary>How this pick was made</summary>' +
         (pick.analysis ? '<p>' + escape(pick.analysis) + '</p>' : '') +
         (fallback ? '<p>' + escape(fallback) + '</p>' : '') +
@@ -244,22 +240,20 @@
         const recorded = timestamp(correction.verifiedAt);
         return '<li>' + escape(previous + ' → ' + updated + (recorded ? ' · ' + recorded : '')) +
           (correction.source ? ' · ' + sourceLink(correction.source) : '') + '</li>';
-      }).join('') + '</ul></details>' : '') + '</article>';
+      }).join('') + '</ul></details>' : '') + '</div></article>';
   }
 
   function gameSummary(game, picks) {
-    const first = picks[0];
-    const time = timestamp(game?.dateUTC || game?.startUTC || first?.dateUTC || first?.date, { year: true });
-    const scheduledFinal = /final|complete|closed|game over/i.test(String(game?.status || '')) &&
-      !/cancel|postpon|abandon/i.test(String(game?.status || ''));
-    const awayScore = data.scoreValue(game?.awayScore);
-    const homeScore = data.scoreValue(game?.homeScore);
-    const finalFromSchedule = scheduledFinal && awayScore !== null && homeScore !== null ?
-      game.away + ' ' + awayScore + ', ' + game.home + ' ' + homeScore : '';
-    return '<dl class="game-facts"><div><dt>Game time</dt><dd>' + escape(time || 'Time to be announced') +
-      '</dd></div><div><dt>Game status</dt><dd>' + escape(game?.status || (picks.some(pick => ['win', 'loss', 'push'].includes(pick.status)) ? 'Final' : 'See published picks below')) +
-      '</dd></div>' + (finalFromSchedule ? '<div><dt>Final score</dt><dd>' + escape(finalFromSchedule) + '</dd></div>' : '') +
-      '</dl><button type="button" id="copyGameLink">Copy game link</button><span id="gameLinkStatus" role="status"></span>';
+    const time = timestamp(game?.dateUTC || game?.startUTC || picks[0]?.dateUTC || picks[0]?.date, { year: true });
+    return '<span>' + escape(time || 'Time to be announced') + '</span><div><span id="gameLinkStatus" role="status"></span>' +
+      '<button type="button" id="copyGameLink">Copy link</button></div>';
+  }
+
+  function forecastTabs(picks) {
+    if (picks.length < 2) return '';
+    return '<div class="forecast-tabs" aria-label="Available forecasts">' + picks.map((pick, index) =>
+      '<button type="button" aria-pressed="' + (index === 0) + '" aria-controls="matchup-forecast-' + index + '">' +
+      escape(pickType(pick)) + '</button>').join('') + '</div>';
   }
 
   async function showGame(sport, encodedReference) {
@@ -268,6 +262,9 @@
     const heading = byId('game-heading');
     const forecasts = byId('gameForecasts');
     const sportLink = byId('gameSportLink');
+    const backLink = byId('gameBackLink');
+    backLink.href = previousRoute;
+    backLink.textContent = previousRoute === '#history' ? '← Pick archive' : '← Games';
     heading.textContent = 'Game details';
     forecasts.replaceChildren();
     summary.textContent = 'Loading game…';
@@ -287,14 +284,16 @@
     if (request !== detailRequest || !location.hash.startsWith('#game/')) return;
     const slate = value.schedule;
     const fixtures = [...(slate?.games || []), ...(slate?.upcomingGames || [])];
-    const game = isGame ? fixtures.find(entry => gameId(entry) === id) : null;
+    const published = isGame ? fixtures.find(entry => gameId(entry) === id) : null;
+    const fromCard = isGame ? ui.saved(sport, id) : null;
+    const game = published && ui.gameState(published.status).key === 'final' ? published : fromCard?.game || published;
     const rawPicks = value.picks.filter(pick => isGame ? pickGameId(pick) === id && (!game || data.teamMatch(pick, game)) : String(pick.id) === id);
     if (sport === 'mlb' && game) {
-      const legacy = data.officialMlbPick(value.picks.filter(pick => !pick.automated), game, slate);
+      const legacy = data.officialMlbPick(value.picks.filter(pick => !pick.automated), game, fromCard?.schedule || slate);
       if (legacy && !rawPicks.includes(legacy)) rawPicks.push(legacy);
     }
     const picks = rawPicks.map(pick => withOutcome(pick, sport, slate))
-      .sort((first, second) => Number(Boolean(first.automated)) - Number(Boolean(second.automated)));
+      .sort((first, second) => Number(Boolean(second.automated)) - Number(Boolean(first.automated)));
     const first = picks[0];
     if (!game && !first) {
       summary.textContent = value.valid ? 'This matchup is no longer in the published schedule and has no archived pick.' :
@@ -306,8 +305,17 @@
     heading.textContent = home && away ? away + ' at ' + home : first.team + ' vs. ' + first.opponent;
     document.title = heading.textContent + ' | Frozen Root';
     summary.innerHTML = gameSummary(game, picks);
-    forecasts.innerHTML = picks.length ? picks.map(pick => forecastDetail(pick, game)).join('') :
-      '<p class="panel game-forecast">A pregame prediction has not been published for this game.</p>';
+    forecasts.innerHTML = picks.length ? forecastTabs(picks) + picks.map((pick, index) => forecastDetail(pick, game, index)).join('') :
+      '<article class="game-forecast forecast-panel">' + matchupScorecard(sport, null, game) +
+      '<section class="breakdown-factors"><h2>Prediction factors</h2><p>A pregame prediction has not been published for this matchup.</p></section></article>';
+    forecasts.querySelector('.forecast-tabs')?.addEventListener('click', event => {
+      const button = event.target.closest('button[aria-controls]');
+      if (!button) return;
+      for (const option of forecasts.querySelectorAll('.forecast-tabs button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+        byId(option.getAttribute('aria-controls')).hidden = option !== button;
+      }
+    });
     byId('copyGameLink').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(location.href);
@@ -604,6 +612,7 @@
 
   function route() {
     const [name, sport, id] = location.hash.slice(1).split('/');
+    if (name !== 'game') previousRoute = name ? '#' + name : '#overview';
     if (name === 'game') showGame(sport, id);
     else if (name === 'history') loadHistory();
     else if (name === 'performance') loadPerformance();
