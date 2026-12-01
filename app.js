@@ -140,7 +140,7 @@ function render(){
   $('historyFoot').textContent=`Current MLB ${s.season.label} record: ${s.wins} wins / ${s.losses} losses. The verified historical baseline ${state.baseline.wins}-${state.baseline.losses}-${state.baseline.pushes} through ${formatDate(state.baseline.asOf)} stays in the original MLB season record. Owner-confirmed pregame bets reported after the result are labeled in the history; pending results never increase wins or losses. Post-start locked selections are preserved in history but excluded from the pregame performance record.`;
   const pending=sorted.filter(p=>p.status==='pending');
 }
-const pageTitles={overview:'All-Sports Dashboard',dashboard:'MLB Predictions and Record',history:'Pick Archive',method:'The System',control:'Patch Notes & Updates',football:'NFL / Football',basketball:'NBA / Basketball',hockey:'NHL / Hockey',seasons:'Season Archives',game:'Game Details'};
+const pageTitles={overview:'All-Sports Dashboard',dashboard:'MLB Predictions and Record',history:'Pick Archive',method:'The System',control:'Patch Notes & Updates',football:'NFL / Football',basketball:'NBA / Basketball',hockey:'NHL / Hockey',seasons:'Season Archives',performance:'AI Performance',status:'System Status',game:'Game Details'};
 async function getState(){
   try{
     state=await window.FrozenRootData.read('site.json');
@@ -164,6 +164,7 @@ function showPage(moveFocus){
     if(current)el.setAttribute('aria-current',page==='game'?'location':'page');
     else el.removeAttribute('aria-current');
   });
+  $('mobileMore').open=false;
   $('pageName').textContent=pageTitles[page].toUpperCase();
   document.title=pageTitles[page]+' | Frozen Root';
   if($('sportIndicator'))$('sportIndicator').textContent=page==='overview'?'MLB / NFL / NBA / NHL':pageTitles[page].toUpperCase();
@@ -180,6 +181,13 @@ function showPage(moveFocus){
 document.querySelector('.skip-content')?.addEventListener('click',event=>{
   event.preventDefault();
   $('main-content').focus();
+});
+document.querySelectorAll('#mobileMore a').forEach(link=>link.addEventListener('click',()=>{ $('mobileMore').open=false; }));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && $('mobileMore').open){
+    $('mobileMore').open=false;
+    $('mobileMore').querySelector('summary').focus();
+  }
 });
 window.addEventListener('hashchange',()=>showPage(true));
 showPage(false);

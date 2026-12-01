@@ -13,6 +13,9 @@
     'score-baseline-v2': 'Version 2.0 scoring baseline',
     'ensemble-v2': 'Version 2.0',
     'advanced-v3': 'Version 3.0',
+    'elo-v4': 'Elo team ratings',
+    'team-scoring-v2': 'Team scoring model',
+    'independent-score-v4': 'Independent margin and total model',
     'unrecorded': 'Version unrecorded'
   };
   const pendingReads = new Map();
@@ -22,6 +25,36 @@
   const pickGameId = pick => String(pick?.gamePk ?? pick?.gameId ?? '');
   const gameId = game => String(game?.gamePk ?? game?.id ?? '');
   const modelName = version => Object.hasOwn(models, version) ? models[version] : (version ? String(version) : models.unrecorded);
+  const espnTeamCodes = {
+    nfl: 'atl buf chi cin cle dal den det gb ten ind kc lv lar mia min ne no nyg nyj phi ari pit lac sf sea tb wsh car jax bal hou',
+    nba: 'atl bos no chi cle dal den det gs hou ind lac lal mia mil min bkn ny orl phi phx por sac sa okc utah wsh tor',
+    nhl: 'bos buf det fla mtl ott tb tor car cbj nj nyi nyr phi pit wsh chi col dal min nsh stl wpg ana cgy edm la sj sea van vgk'
+  };
+  const nbaLegacyCodes = { 3: 'no', 17: 'bkn', 25: 'okc', 29: 'mem', 30: 'cha' };
+  const nhlCodes = { 1:'bos', 2:'buf', 3:'cgy', 4:'chi', 5:'col', 6:'dal', 7:'det', 8:'edm', 9:'car', 10:'fla', 11:'la', 12:'ana', 13:'tor', 14:'mtl', 15:'nj', 16:'nyi', 17:'nyr', 18:'ott', 19:'phi', 20:'pit', 21:'sj', 22:'sea', 23:'stl', 24:'van', 25:'wsh', 26:'ari', 27:'nsh', 28:'wpg', 29:'cbj', 30:'min', 54:'vgk', 55:'sea', 59:'utah', 129764:'utah' };
+  const teamCodes = { 'Boston Celtics': 'bos', 'Los Angeles Lakers': 'lal' };
+
+  function teamMark(sport, name, id) {
+    const numeric = /^\d+$/.test(id ?? '') ? Number(id) : null;
+    const code = sport === 'nhl' ? nhlCodes[numeric] :
+      (sport === 'nba' ? nbaLegacyCodes[numeric] : null) || espnTeamCodes[sport]?.split(' ')[numeric - 1];
+    const short = String(name || '').trim().split(/\s+/).slice(-1).join('').slice(0, 3).toUpperCase();
+    const logo = sport === 'mlb' && numeric ? 'https://www.mlbstatic.com/team-logos/' + numeric + '.svg' :
+      (code || teamCodes[name]) ? 'https://a.espncdn.com/i/teamlogos/' + sport + '/500/' + (code || teamCodes[name]) + '.png' : '';
+    return '<span class="team-mark" aria-hidden="true"><span>' + escape(short) + '</span>' +
+      (logo ? '<img src="' + escape(logo) + '" alt="" loading="lazy" decoding="async">' : '') + '</span>';
+  }
+
+  const validProbability = value => Number.isFinite(value) && value >= .5 && value <= 1;
+  const percent = value => (value * 100).toFixed(1).replace(/\.0$/, '') + '%';
+
+  function probabilityBar(left) {
+    return '<div class="probability-bar" aria-hidden="true"><span style="width:' + percent(left) + '"></span></div>';
+  }
+
+  document.addEventListener('error', event => {
+    if (event.target.matches?.('.team-mark img')) event.target.hidden = true;
+  }, true);
   const pickType = pick => pick?.automated ? 'Automatic' : pick?.postStartLock ? 'Post-start owner lock' :
     pick?.ownerConfirmedPregameBet ? 'Owner-confirmed' : 'Official Root';
   const scoreValue = value => {
@@ -110,5 +143,6 @@
   }
 
   window.FrozenRootData = { leagues, read, escape, normalized, gameId, pickGameId, gameHref, officialMlbPick,
-    teamMatch: teamsMatch, modelName, pickType, fallbackName, timestamp, score, scoreValue, namedScore };
+    teamMatch: teamsMatch, modelName, pickType, fallbackName, timestamp, score, scoreValue, namedScore,
+    teamMark, validProbability, percent, probabilityBar };
 })();

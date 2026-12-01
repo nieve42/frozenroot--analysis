@@ -2,6 +2,8 @@
 """Collect historical final scores for replay from the existing public league feeds."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict
+import csv
 from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
@@ -12,8 +14,10 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from auto_mlb_picks import API as MLB_API, GAME_TYPES, PLAYOFF_TYPES, completed, team_name
+from auto_sports_picks import final_event
 from backtest_forecasts import write_report
 from forecast_v4 import parse_time, season_key
+import forecast_v3 as v3
 
 
 NHL_API = "https://api-web.nhle.com/v1/schedule/"
@@ -167,18 +171,123 @@ def collect(sport, first, last, observed):
             "games":sorted(games.values(),key=lambda row:(row["date"],row["id"]))}
 
 
+def espn_period(sport, start, end, observed):
+    resource = "https://site.api.espn.com/apis/site/v2/sports/" + v3.ESPN[sport] + "/scoreboard"
+    feed = read_feed(resource, {"dates": start.strftime("%Y%m%d") + "-" + end.strftime("%Y%m%d"), "limit": 300})
+    if not isinstance(feed.get("events"), list):
+        raise ValueError(f"Missing ESPN {sport.upper()} scoreboard for {start}–{end}")
+    rows = []
+    for event in feed["events"]:
+        row = final_event(event, observed)
+        if not row or row["season_type"] not in (2, 3) or not row["id"]:
+            continue
+        row["season"] = season_key(row["date"], sport)
+        row["week"] = (event.get("week") or {}).get("number")
+        rows.append(row)
+    return rows
+
+
+def nfl_injury_snapshots(rows):
+    """Join explicit official report updates by season, week and team."""
+    reports = defaultdict(list)
+    aliases = {"WSH": "WAS", "LAR": "LA"}
+    statuses = ("out", "doubtful", "questionable")
+    for year in sorted({row["season"] for row in rows}):
+        url = f"https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_{year}.csv"
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "FrozenRootHistory/1.0"}), timeout=30) as source:
+                entries = list(csv.DictReader(source.read().decode("utf-8-sig").splitlines()))
+        except (TimeoutError, URLError) as error:
+            print(f"Historical NFL injury reports unavailable for {year}: {error}")
+            continue
+        for entry in entries:
+            updated = parse_time(entry.get("date_modified"))
+            week, team, player = entry.get("week"), entry.get("team"), entry.get("gsis_id")
+            status = (entry.get("report_status") or "").strip().lower()
+            if updated and week and team and player and status:
+                reports[(year, entry.get("season_type"), str(week), aliases.get(team, team))].append((updated, player, status))
+    snapshots = {}
+    for row in rows:
+        group = "POST" if row["postseason"] else "REG"
+        sides = {side: reports[(row["season"], group, str(row["week"]),
+                                aliases.get(row[side + "_abbr"], row[side + "_abbr"]))]
+                 for side in ("home", "away")}
+        for hours in (24, 1):
+            cutoff = row["date"] - timedelta(hours=hours)
+            available = {side: sorted(update for update in entries if update[0] <= cutoff) for side, entries in sides.items()}
+            if not all(available.values()):
+                continue
+            latest = {side: {player: status for _, player, status in entries} for side, entries in available.items()}
+            counts = {side: {status: sum(value == status for value in team.values()) for status in statuses}
+                      for side, team in latest.items()}
+            recorded = max(entries[-1][0] for entries in available.values())
+            snapshot = {"source": "nflverse archived official injury reports", "recordedAt": recorded.isoformat(),
+                        "availabilityReports": counts}
+            history = snapshots.setdefault(str(row["id"]), [])
+            if snapshot not in history:
+                history.append(snapshot)
+    return snapshots
+
+
+def collect_advanced(sport, first, last, observed, cache, availability_path=None):
+    if sport == "mlb":
+        rows = collect(sport, first, last, observed)["games"]
+        rows = [{**row, "date": parse_time(row["date"])} for row in rows]
+        source = "MLB Stats API schedules, finals and historical box scores"
+    else:
+        months = {"nfl": (8, 7), "nba": (7, 6), "nhl": (7, 6)}
+        start_month, end_month = months[sport]
+        periods = list(weekly_ranges(date(first, start_month, 1), min(date(last + 1, end_month, 28), observed.date())))
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            rows = [row for week in pool.map(lambda period: espn_period(sport, *period, observed), periods)
+                    for row in week if first <= row["season"] <= last]
+        source = "ESPN historical scoreboards and box scores" + (" with nflverse play-by-play" if sport == "nfl" else "")
+    rows = {str(row["id"]): row for row in rows if row["date"] + timedelta(days=1) <= observed}
+    advanced = v3.enrich(list(rows.values()), sport, cache, all_games=True)
+    coverage = sum(bool(row.get("advanced")) for row in advanced)
+    if not coverage:
+        raise ValueError(f"No archived {sport.upper()} box-score inputs returned by the source")
+    snapshots = nfl_injury_snapshots(advanced) if sport == "nfl" else {}
+    if snapshots:
+        source += " and timestamped injury reports"
+    if availability_path:
+        with availability_path.open(encoding="utf-8") as stream:
+            supplied = json.load(stream)
+        if not isinstance(supplied, dict):
+            raise ValueError("Availability input must map source game IDs to pregame snapshots")
+        snapshots.update(supplied)
+    for row in advanced:
+        start = row["date"]
+        row["date"] = start.isoformat()
+        row["final_at"] = (start + timedelta(days=1)).isoformat()
+        if row.get("advanced") and start + timedelta(days=2) <= observed:
+            row["advanced_at"] = (start + timedelta(days=2)).isoformat()
+        else:
+            row.pop("advanced", None)
+        if str(row["id"]) in snapshots:
+            row["contexts"] = snapshots[str(row["id"])]
+    return {"sport": sport, "source": source, "observedAt": observed.isoformat(),
+            "availabilityMode": "historical-boxscore-lag", "games": advanced}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sport",required=True,choices=("nba","nhl","mlb"))
+    parser.add_argument("--sport",required=True,choices=("nfl","nba","nhl","mlb"))
     parser.add_argument("--from-season",required=True,type=int)
     parser.add_argument("--through-season",required=True,type=int)
     parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--advanced", action="store_true", help="Collect finalized historical box scores")
+    parser.add_argument("--boxscore-cache", type=Path)
+    parser.add_argument("--availability", type=Path, help="Optional game-ID mapping of timestamped pregame snapshots")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     if not 1900 <= args.from_season <= args.through_season <= now.year:
         parser.error("Choose ordered seasons between 1900 and the current year")
+    if not args.advanced and (args.sport == "nfl" or args.boxscore_cache or args.availability):
+        parser.error("NFL and optional sources require --advanced")
     try:
-        output = collect(args.sport,args.from_season,args.through_season,now)
+        output = (collect_advanced(args.sport, args.from_season, args.through_season, now, args.boxscore_cache, args.availability)
+                  if args.advanced else collect(args.sport, args.from_season, args.through_season, now))
         write_report(args.output,output)
     except (OSError,ValueError,URLError) as error:
         parser.error(str(error))

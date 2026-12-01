@@ -10,6 +10,7 @@ from unittest.mock import patch
 import auto_mlb_picks as mlb
 import auto_sports_picks as sports
 from forecast_records import season_for_game, write_json
+from model_selection import apply_publication, choose_models, probability_calibration
 from publication_status import record_stage
 
 
@@ -31,6 +32,39 @@ def mlb_game(away, home, state="Final"):
 
 
 class PublicationTest(unittest.TestCase):
+    def test_league_selection_requires_completed_holdout_and_independent_score_gain(self):
+        def models(elo_accuracy, total_error):
+            base = {"winnerGames": 250, "accuracy": .60, "brier": .23,
+                    "scoreGames": 250, "marginMae": 10., "totalMae": 12.}
+            return {"v2": base, "elo": {**base, "accuracy": elo_accuracy, "brier": .22},
+                    "v4-score": {**base, "marginMae": 9., "totalMae": total_error}}
+        seasons = {"2024": {"models": models(.64, 11.)}, "2025": {"models": models(.62, 11.)},
+                   "2026": {"models": models(.54, 14.)}}
+        report = {"windows": {"early": {"bySeason": seasons}}}
+        self.assertEqual(choose_models(report, 2026), ("elo", "v4-score"))
+        self.assertEqual(choose_models(report, 2027), ("v2", "v2"))
+
+    def test_independent_score_does_not_rewrite_winner_or_force_score_orientation(self):
+        record = {"home": "Home", "away": "Away", "dataCoverage": {}}
+        forecast = {"winnerHome": False, "modelVersion": "elo-v4", "usedAdvancedFeatures": [],
+                    "modelSelection": {"score": "v4-score"},
+                    "rawScoreProjection": {"home": 25.3, "away": 21.2}}
+        apply_publication(record, forecast, "Points")
+        self.assertEqual(record["team"], "Away")
+        self.assertEqual(record["projectedScore"], {"teamPoints": 21, "opponentPoints": 25})
+
+    def test_calibration_uses_only_results_verified_at_the_cutoff(self):
+        picks = []
+        for sample in range(110):
+            created = NOW - timedelta(days=111 - sample)
+            picks.append({"status": "win" if sample % 2 == 0 else "loss", "modelVersion": "elo-v4",
+                          "automated": True, "createdAt": created.isoformat(), "rawWinProbability": .8,
+                          "resultVerifiedAt": (created + timedelta(hours=1)).isoformat()})
+        self.assertEqual(probability_calibration(picks, "elo-v4", NOW)[0], .5)
+        for pick in picks[70:]:
+            pick["resultVerifiedAt"] = (NOW + timedelta(days=1)).isoformat()
+        self.assertEqual(probability_calibration(picks, "elo-v4", NOW), (1., 0))
+
     def test_espn_postponement_preserves_pick_and_correction_preserves_forecast(self):
         pick = automatic_pick("fixture", "Points")
         visible = {"fixture": {"dateUTC": PAST, "home": "Home", "away": "Away", "status": "Postponed"}}

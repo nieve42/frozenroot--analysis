@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 from forecast_records import cancelled, forecast_details, grade_game, scheduled
 from forecast_records import score_value, season_for_game, selection_method, stamp, update_result, write_json
+from model_selection import apply_publication, load_selection, publication_forecast
 
 ROOT = Path(__file__).resolve().parents[1]
 PT = ZoneInfo("America/Los_Angeles")
@@ -379,8 +380,16 @@ def main():
     rates = expected_rates(config, outcomes, now)
     rows = [r for event in outcomes.values() if (r := final_event(event, now)) and r["season_type"] in (2,3)]
     rows = v3.enrich(rows, sport)
+    saved_context = {str(pick["gameId"]): pick["pregameContext"] for pick in entries
+                     if pick.get("automated") and pick.get("gameId") and isinstance(pick.get("pregameContext"), dict)}
+    for row in rows:
+        context = saved_context.get(str(row["id"]))
+        recorded = v4.parse_time(context.get("recordedAt")) if context else None
+        if recorded and recorded < row["date"]:
+            row["context"] = context
     trained = v3.train(rows, sport)
     shadow_models = v4.prepare(rows, sport, trained_v3=trained)
+    selection = load_selection(ROOT / f"model-performance-{sport}.json", sport, now)
     added = 0
     for g in sorted(upcoming, key=lambda game: str(game.get("dateUTC", ""))):
         game_id=str(g.get("id",""))
@@ -393,12 +402,16 @@ def main():
         record = forecast(g, config, rates, game_at, as_of, sport, rows, trained)
         if record:
             record["pregameContext"] = context
+            record.update(homeTeamId=g.get("homeTeamId"), awayTeamId=g.get("awayTeamId"))
             record["dataCoverage"]["historyDaysRequested"] = len(past_days)
             record["dataCoverage"]["historyDaysMissing"] = len(missing_days)
-            record["shadowPredictions"] = v4.shadow(rows, g["home"], g["away"], as_of, sport,
-                                                     shadow_models, context=context, start=game_at,
-                                                     neutral=g.get("neutralSite") is True,
-                                                     postseason=g.get("postseason") is True)
+            choice = publication_forecast(rows, g["home"], g["away"], as_of, sport, shadow_models,
+                                          context, game_at, selection, entries,
+                                          neutral=g.get("neutralSite") is True,
+                                          postseason=g.get("postseason") is True)
+            record["shadowPredictions"] = choice["shadowPredictions"]
+            if rows:
+                apply_publication(record, choice, config["score_key"])
             if game_at <= utc_now():
                 continue
             entries.append(record)

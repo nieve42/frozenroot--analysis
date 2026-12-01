@@ -17,7 +17,7 @@
     'v4-form': 'V4 team form candidate', 'v4-availability': 'V4 lineup candidate', 'v4-score': 'V4 score candidate' };
   const versionGroups = new Map([
     ['score-form-v1', 'v1'], ['mlb-score-form-v1', 'v1'],
-    ['ensemble-v2', 'v2'], ['score-baseline-v2', 'v2'], ['advanced-v3', 'v3'],
+    ['ensemble-v2', 'v2'], ['score-baseline-v2', 'v2'], ['advanced-v3', 'v3'], ['elo-v4', 'elo'],
     ['experimental-form-v4', 'v4-form'], ['experimental-availability-v4', 'v4-availability'], ['experimental-score-v4', 'v4-score']
   ]);
   const replayName = key => Object.hasOwn(replayNames, key) ? replayNames[key] : modelName(key);
@@ -150,22 +150,42 @@
     const entries = Array.isArray(pick.explanation?.factors) ? pick.explanation.factors :
       Array.isArray(pick.modelFactors) ? pick.modelFactors : [];
     if (entries.length) {
-      return '<ul>' + entries.slice(0, 5).map(factor => '<li>' +
-        escape(typeof factor === 'string' ? factor : factor.label || factor.feature || factor.name) +
-        (typeof factor.contribution === 'number' && Number.isFinite(factor.contribution) ?
-          ' <small>(' + escape(factor.contribution.toFixed(2)) + ' model contribution)</small>' : '') + '</li>').join('') + '</ul>';
+      return '<dl class="matchup-factors">' + entries.slice(0, 5).map(factor =>
+        '<div><dt>' + escape(typeof factor === 'string' ? factor : factor.label || factor.feature || factor.name) + '</dt><dd>' +
+        (Number.isFinite(factor.contribution) && factor.contribution !== 0 ?
+          escape(factor.contribution > 0 ? pick.home : pick.away) + '<small>' +
+          Math.abs(factor.contribution).toFixed(2) + ' model weight</small>' : 'Even') + '</dd></div>').join('') + '</dl>';
     }
     const coverage = pick.dataCoverage?.usedAdvancedFeatures || pick.validation?.availableFeatures;
     return Array.isArray(coverage) && coverage.length ? '<p>Historical inputs available for this forecast include ' +
       escape(coverage.map(feature => feature.replace(/([a-z])([A-Z])/g, '$1 $2')).join(', ')) + '.</p>' : '';
   }
 
-  function forecastDetail(pick) {
+  function matchupScorecard(pick, game, projected, actual) {
+    const sport = pick.sport;
+    const verifiedSides = pick.away && pick.home || game?.away && game?.home;
+    const left = pick.away || game?.away || pick.team;
+    const right = pick.home || game?.home || pick.opponent;
+    const verifiedProbability = pick.automated && data.validProbability(pick.winProbability) && [left, right].includes(pick.team);
+    const probability = verifiedProbability ? (left === pick.team ? pick.winProbability : 1 - pick.winProbability) : null;
+    const team = (name, side, share) => '<div class="matchup-team">' +
+      data.teamMark(sport, name, game?.[side + 'TeamId'] || pick[side + 'TeamId']) + '<b>' + escape(name) + '</b>' +
+      (verifiedSides ? '<small>' + (side === 'away' ? 'Away' : 'Home') + '</small>' : '') +
+      (share === null ? '' : '<strong>' + data.percent(share) + '</strong>') + '</div>';
+    return '<div class="matchup-scorecard"><div class="matchup-sides">' + team(left, 'away', probability) +
+      '<span aria-hidden="true">vs</span>' + team(right, 'home', probability === null ? null : 1 - probability) + '</div>' +
+      (probability === null ? '' : data.probabilityBar(probability) + '<small>Estimated win probability</small>') +
+      '<div class="matchup-outcome">' + (pick.postStartLock ? 'Post-start projection' : 'Projected final score') + '<strong>' +
+      escape(namedScore(pick, projected) || 'Unrecorded') + '</strong></div>' +
+      (actual ? '<div class="matchup-outcome">Verified final score<strong>' + escape(namedScore(pick, actual)) + '</strong></div>' : '') +
+      '</div>';
+  }
+
+  function forecastDetail(pick, game) {
     const sport = pick.sport;
     const projected = score(pick, sport);
     const actual = score(pick, sport, 'actualScore');
     const version = pick.automated ? modelName(pick.modelVersion || pick.validation?.activeModel) : '';
-    const probability = pick.winProbability;
     const lockTime = timestamp(pick.createdAt || pick.lockedAt, { year: true });
     const settlementTime = timestamp(pick.resultVerifiedAt || pick.resultVerifiedOn, { year: true });
     const resultSource = sourceLink(pick.resultSource);
@@ -181,6 +201,9 @@
     const coverage = pick.dataCoverage;
     const raw = pick.rawScoreProjection;
     const explanation = explanatoryFactors(pick);
+    const playerAvailability = context?.availability?.home && context?.availability?.away ? 'Timestamped estimate available' :
+      context?.reportedInjuries?.length || Object.keys(context?.probablePitchers || {}).length ?
+        'Source reports available' : 'Unverified';
     if (context?.probablePitchers && Object.keys(context.probablePitchers).length) {
       contextItems.push('Probable pitchers: ' + Object.entries(context.probablePitchers)
         .map(([side, pitcher]) => side + ' ' + pitcher).join(', '));
@@ -190,25 +213,27 @@
       contextItems.push('Reported injuries: ' + context.reportedInjuries.map(injury => injury.player + ' (' + injury.status + ')').join(', '));
     }
     const corrections = Array.isArray(pick.resultCorrections) ? pick.resultCorrections : [];
-    return '<article class="panel game-forecast"><h2>' + escape(pickType(pick)) + '</h2><p class="game-selection">' +
+    return '<article class="panel game-forecast"><h2>' + escape(pickType(pick)) + '</h2>' +
+      matchupScorecard(pick, game, projected, actual) + '<p class="game-selection">' +
       escape(pick.team) + ' to win</p><p>' + escape(statusNames[pick.status] || 'Unverified') +
       (pick.recordEligible === false ? ' · Excluded from the pregame record' : '') + '</p><dl class="game-facts">' +
-      '<div><dt>' + (pick.postStartLock ? 'Post-start projection' : 'Pregame projection') + '</dt><dd>' +
-      escape(namedScore(pick, projected) || 'Unrecorded') +
-      (projected ? '<small> · Total ' + projected.total + '</small>' : '') + '</dd></div><div><dt>Verified final score</dt><dd>' +
-      escape(namedScore(pick, actual) || 'Awaiting verification') + '</dd></div><div><dt>Pick recorded</dt><dd>' +
+      '<div><dt>Pick recorded</dt><dd>' +
       escape(lockTime || 'Timestamp unrecorded') + '</dd></div>' +
       (version ? '<div><dt>Model version used</dt><dd>' + escape(version) + '</dd></div>' : '') +
-      (Number.isFinite(probability) && probability >= .5 && probability <= 1 ?
-        '<div><dt>Estimated win probability</dt><dd>' + (100 * probability).toFixed(1) + '%</dd></div>' : '') +
+      (pick.scoreModelVersion ? '<div><dt>Score model</dt><dd>' + escape(modelName(pick.scoreModelVersion)) + '</dd></div>' : '') +
       (Number.isInteger(coverage?.homeGames) && Number.isInteger(coverage?.awayGames) ?
         '<div><dt>Prior games available</dt><dd>' + coverage.awayGames + ' away team · ' + coverage.homeGames +
         ' home team' + (coverage.limited ? ' · Limited history' : '') + '</dd></div>' : '') +
       (settlementTime || resultSource ? '<div><dt>Result verification</dt><dd>' + escape(settlementTime) +
         (settlementTime && resultSource ? ' · ' : '') + resultSource + '</dd></div>' : '') + '</dl>' + comparison +
-      (pick.analysis || fallback || explanation ? '<details><summary>How this pick was made</summary>' +
+      '<h3>Prediction factors</h3>' + (explanation || '<p>Model factors were not recorded for this pick.</p>') +
+      '<dl class="matchup-factors"><div><dt>Player availability</dt><dd>' + playerAvailability + '</dd></div></dl>' +
+      (Number.isFinite(pick.shadowPredictions?.['v4-availability']?.homeWinProbability) ?
+        '<p>Availability experiment · ' + escape(pick.home) + ' ' +
+        data.percent(pick.shadowPredictions['v4-availability'].homeWinProbability) + ' estimated win probability.</p>' : '') +
+      (pick.analysis || fallback ? '<details><summary>How this pick was made</summary>' +
         (pick.analysis ? '<p>' + escape(pick.analysis) + '</p>' : '') +
-        (fallback ? '<p>' + escape(fallback) + '</p>' : '') + explanation +
+        (fallback ? '<p>' + escape(fallback) + '</p>' : '') +
         (Number.isFinite(raw?.away) && Number.isFinite(raw?.home) ? '<p>Raw score estimates before rounding: ' +
           escape(pick.away || 'Away') + ' ' + raw.away.toFixed(1) + ', ' + escape(pick.home || 'Home') + ' ' + raw.home.toFixed(1) + '.</p>' : '') + '</details>' : '') +
       (contextItems.length ? '<details><summary>Reported lineup and weather context</summary><ul>' +
@@ -281,7 +306,7 @@
     heading.textContent = home && away ? away + ' at ' + home : first.team + ' vs. ' + first.opponent;
     document.title = heading.textContent + ' | Frozen Root';
     summary.innerHTML = gameSummary(game, picks);
-    forecasts.innerHTML = picks.length ? picks.map(forecastDetail).join('') :
+    forecasts.innerHTML = picks.length ? picks.map(pick => forecastDetail(pick, game)).join('') :
       '<p class="panel game-forecast">A pregame prediction has not been published for this game.</p>';
     byId('copyGameLink').addEventListener('click', async () => {
       try {
@@ -302,14 +327,16 @@
       const accuracy = Number.isFinite(stats.accuracy) ? (100 * stats.accuracy).toFixed(1) + '%' : '—';
       return '<tr><th scope="row">' + escape(name(key)) + '</th><td>' + escape(stats.winnerGames) + '</td><td>' + accuracy +
         '</td><td>' + metric(stats.brier, 3) + '</td><td>' + metric(stats.logLoss, 3) + '</td><td>' +
-        escape(stats.scoreGames) + '</td><td>' + metric(stats.marginMae, 1) + '</td><td>' + metric(stats.totalMae, 1) + '</td></tr>';
+        escape(stats.scoreGames) + '</td><td>' + metric(stats.teamScoreMae ??
+          (Number.isFinite(stats.homeMae) && Number.isFinite(stats.awayMae) ? (stats.homeMae + stats.awayMae) / 2 : null), 1) + '</td><td>' +
+        metric(stats.marginMae, 1) + '</td><td>' + metric(stats.totalMae, 1) + '</td></tr>';
     }).join('');
   }
 
   function performanceTable(league, title, models, name) {
     return '<div class="table-wrap" tabindex="0" role="region" aria-label="' + league + ' model results"><table><caption>' +
       escape(title) + '</caption><thead><tr><th scope="col">Model</th><th scope="col">Winner sample</th><th scope="col">Accuracy</th><th scope="col">Brier</th>' +
-      '<th scope="col">Log loss</th><th scope="col">Score sample</th><th scope="col">Margin error</th><th scope="col">Total error</th></tr></thead><tbody>' +
+      '<th scope="col">Log loss</th><th scope="col">Score sample</th><th scope="col">Team score error</th><th scope="col">Margin error</th><th scope="col">Total error</th></tr></thead><tbody>' +
       performanceRows(models, name) + '</tbody></table></div>';
   }
 
@@ -323,7 +350,7 @@
     return summarizedPerformance(models);
   }
 
-  function shadowPerformance(picks, sport) {
+  function shadowPerformance(picks, sport, selected) {
     const models = Object.create(null);
     for (const pick of picks) {
       if (!pick.automated || !pick.home || !pick.away || !['win', 'loss', 'push'].includes(pick.status)) continue;
@@ -332,21 +359,25 @@
       const home = pick.team === pick.home ? actual.team : actual.opponent;
       const away = pick.team === pick.home ? actual.opponent : actual.team;
       for (const [model, shadow] of Object.entries(pick.shadowPredictions || {})) {
-        if (typeof shadow?.pickedHome !== 'boolean') continue;
+        if (typeof shadow?.pickedHome !== 'boolean' || selected && (versionGroups.get(model) || model) !== selected &&
+            (versionGroups.get(pick.modelVersion) || pick.modelVersion) !== selected) continue;
         const status = home === away ? 'push' : (home > away) === shadow.pickedHome ? 'win' : 'loss';
         const probability = Number.isFinite(shadow.homeWinProbability) ?
           (shadow.pickedHome ? shadow.homeWinProbability : 1 - shadow.homeWinProbability) : null;
         const h = shadow.projectedHomeScore;
         const a = shadow.projectedAwayScore;
         const projected = Number.isFinite(h) && Number.isFinite(a) ? { team: h, opponent: a, total: h + a } : null;
-        recordPerformance(models, model, status, probability, projected, { team: home, opponent: away, total: actual.total });
+        const matchup = models[model] ??= {};
+        recordPerformance(matchup, 'challenger', status, probability, projected, { team: home, opponent: away, total: actual.total });
+        recordPerformance(matchup, 'published', pick.status, pick.winProbability, score(pick, sport), actual);
       }
     }
-    return summarizedPerformance(models);
+    return Object.fromEntries(Object.entries(models).map(([model, pair]) => [model, summarizedPerformance(pair)]));
   }
 
   function recordPerformance(models, label, status, probability, projected, actual) {
-    const row = models[label] ??= { winnerGames: 0, wins: 0, probs: 0, brierSum: 0, logLossSum: 0, scoreGames: 0, margin: 0, total: 0 };
+    const row = models[label] ??= { winnerGames: 0, wins: 0, probs: 0, brierSum: 0, logLossSum: 0,
+      scoreGames: 0, margin: 0, total: 0, perTeam: 0, bands: {} };
     if (status !== 'push') {
       const won = Number(status === 'win');
       row.winnerGames++;
@@ -356,12 +387,18 @@
         row.probs++;
         row.brierSum += (probability - won) ** 2;
         row.logLossSum -= Math.log(won ? safeProbability : 1 - safeProbability);
+        const from = Math.min(9, Math.floor(probability * 10)) / 10;
+        const band = row.bands[from] ??= { from, to: from + .1, games: 0, probability: 0, wins: 0 };
+        band.games++;
+        band.probability += probability;
+        band.wins += won;
       }
     }
     if (projected && actual) {
       row.scoreGames++;
       row.margin += Math.abs((projected.team - projected.opponent) - (actual.team - actual.opponent));
       row.total += Math.abs(projected.total - actual.total);
+      row.perTeam += (Math.abs(projected.team - actual.team) + Math.abs(projected.opponent - actual.opponent)) / 2;
     }
   }
 
@@ -369,6 +406,10 @@
     return Object.fromEntries(Object.entries(models).map(([label, row]) => [label, {
       winnerGames: row.winnerGames, accuracy: row.winnerGames ? row.wins / row.winnerGames : null,
       brier: row.probs ? row.brierSum / row.probs : null, logLoss: row.probs ? row.logLossSum / row.probs : null,
+      teamScoreMae: row.scoreGames ? row.perTeam / row.scoreGames : null,
+      calibration: Object.values(row.bands).sort((a, b) => a.from - b.from).map(band => ({
+        ...band, meanProbability: band.probability / band.games, winRate: band.wins / band.games
+      })),
       scoreGames: row.scoreGames, marginMae: row.scoreGames ? row.margin / row.scoreGames : null,
       totalMae: row.scoreGames ? row.total / row.scoreGames : null
     }]));
@@ -378,11 +419,46 @@
     const entries = Object.entries(models).flatMap(([key, model]) => (model.calibration || []).map(band => [key, band]));
     if (!entries.length) return '';
     const percent = val => Number.isFinite(val) ? (100 * val).toFixed(0) + '%' : '—';
-    return '<details><summary>Probability calibration for ' + escape(title) + '</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Probability calibration">' +
+    const bar = value => '<span class="calibration-track"><span style="width:' + data.percent(value) + '"></span></span>';
+    const chart = '<div class="calibration-chart" aria-hidden="true"><small>Blue: mean forecast · Green: actual win rate</small>' +
+      entries.filter(([, band]) => Number.isFinite(band.meanProbability) && Number.isFinite(band.winRate)).map(([key, band]) =>
+        '<div class="calibration-band"><span>' + escape(replayName(key)) + ' · ' + percent(band.from) + '–' + percent(band.to) +
+        '</span><div>' + bar(band.meanProbability) + bar(band.winRate) + '</div></div>').join('') + '</div>';
+    return '<details><summary>Probability calibration for ' + escape(title) + '</summary>' + chart +
+      '<div class="table-wrap" tabindex="0" role="region" aria-label="Probability calibration">' +
       '<table><thead><tr><th scope="col">Model</th><th scope="col">Range</th><th scope="col">Games</th><th scope="col">Average forecast</th><th scope="col">Actual win rate</th></tr></thead><tbody>' +
       entries.map(([key, band]) => '<tr><th scope="row">' + escape(replayName(key)) + '</th><td>' +
         percent(band.from) + '–' + percent(band.to) + '</td><td>' + escape(band.games) + '</td><td>' +
         percent(band.meanProbability) + '</td><td>' + percent(band.winRate) + '</td></tr>').join('') + '</tbody></table></div></details>';
+  }
+
+  function recentAccuracy(picks, sport, season, model) {
+    const seasons = window.FrozenRootSeason;
+    const now = new Date();
+    const selectedSeason = Number(season) || seasons.current(sport, now).id;
+    const graded = picks.filter(pick => pick.automated && ['win', 'loss'].includes(pick.status) &&
+      (!model || (versionGroups.get(pick.modelVersion) || pick.modelVersion || 'unrecorded') === model))
+      .sort((a, b) => (a.dateUTC || a.date || '').localeCompare(b.dateUTC || b.date || '') || String(a.id).localeCompare(String(b.id)));
+    const seasonPicks = graded.filter(pick => seasons.seasonForPick(sport, pick) === selectedSeason);
+    const cutoff = days => seasons.localDate(new Date(now.getTime() - (days - 1) * 86400000));
+    const today = seasons.localDate(now);
+    const metric = rows => rows.length ? data.percent(rows.filter(pick => pick.status === 'win').length / rows.length) +
+      ' (' + rows.length + ')' : '—';
+    let longestWin = 0, longestLoss = 0, wins = 0, losses = 0;
+    for (const pick of seasonPicks) {
+      wins = pick.status === 'win' ? wins + 1 : 0;
+      losses = pick.status === 'loss' ? losses + 1 : 0;
+      longestWin = Math.max(longestWin, wins);
+      longestLoss = Math.max(longestLoss, losses);
+    }
+    const recent = days => graded.filter(pick => pick.date >= cutoff(days) && pick.date <= today);
+    const facts = [
+      ...(selectedSeason === seasons.current(sport, now).id ? [['Last 7 days', metric(recent(7))], ['Last 30 days', metric(recent(30))]] : []),
+      [seasons.label(sport, selectedSeason) + ' accuracy', metric(seasonPicks)],
+      ['Longest winning streak', seasonPicks.length ? longestWin : '—'], ['Longest losing streak', seasonPicks.length ? longestLoss : '—'],
+    ];
+    return '<dl class="game-facts performance-summary">' + facts.map(([label, value]) =>
+      '<div><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl>';
   }
 
   function perSeasonWindows(replay, season) {
@@ -419,7 +495,9 @@
     const league = performanceFilters.elements.namedItem('league').value;
     const seasonSelect = performanceFilters.elements.namedItem('season');
     const modelSelect = performanceFilters.elements.namedItem('model');
-    const selectedLeagues = performanceData.filter(({ sport }) => !league || sport === league);
+    const advanced = performanceFilters.elements.namedItem('dataset').value === 'advanced';
+    const selectedLeagues = performanceData.filter(({ sport }) => !league || sport === league)
+      .map(entry => advanced ? { ...entry, replay: entry.advancedReplay } : entry);
     const seasonsApi = window.FrozenRootSeason;
     const seasons = new Set();
     for (const { sport, picks, replay } of selectedLeagues) {
@@ -437,7 +515,7 @@
     const groups = selectedLeagues.map(entry => {
       const { sport, picks, replay } = entry;
       const seasonPicks = season ? picks.filter(pick => seasonsApi.seasonForPick(sport, pick) === Number(season)) : picks;
-      return { ...entry, live: livePerformance(seasonPicks, sport), shadow: shadowPerformance(seasonPicks, sport),
+      return { ...entry, seasonPicks, live: livePerformance(seasonPicks, sport), shadow: shadowPerformance(seasonPicks, sport),
         windows: perSeasonWindows(replay, season) };
     });
     const keys = new Set();
@@ -450,11 +528,12 @@
     fillFilter(modelSelect, 'All models', options);
     const model = modelSelect.value;
 
-    performancePanel.innerHTML = groups.map(({ sport, valid, replay, live, shadow, windows }) => {
+    performancePanel.innerHTML = groups.map(({ sport, valid, replay, live, shadow, windows, seasonPicks }) => {
       const { label } = leagues[sport];
       const published = modelsMatching(live, model);
-      const experimental = modelsMatching(shadow, model);
-      const settled = Object.keys(published).length ? performanceTable(label, 'Settled published picks', published, modelName) :
+      const comparisons = Object.entries(model ? shadowPerformance(seasonPicks, sport, model) : shadow);
+      const settled = Object.keys(published).length ? performanceTable(label, 'Settled published picks', published, modelName) +
+        calibrationTable(published, 'published picks') :
         '<p>' + (valid ? 'No settled published picks match these filters.' : 'Published model data is temporarily unavailable.') + '</p>';
       const historical = windows.map(window => {
         const cutoff = window.hoursBeforeStart + (window.hoursBeforeStart === 1 ? ' hour' : ' hours') + ' before game time';
@@ -471,14 +550,19 @@
       const statGroups = windows.flatMap(window => Object.values(window.featureExperiments || {}));
       const statsCoverage = !model && statGroups.length && !statGroups.some(group => group.status === 'graded') ?
         '<p>These historical feeds lack enough timestamped box scores to grade individual stat groups.</p>' : '';
-      return '<article class="panel model-performance-sport"><h3>' + label + '</h3>' + settled +
-        (Object.keys(experimental).length ? '<p>Experimental forecasts recorded before actual games. Sample sizes vary by candidate.</p>' +
-          performanceTable(label, 'Settled model experiments', experimental, replayName) : '') +
+      const availabilityCoverage = windows.some(window => window.availabilityExperiment?.commonGames) ? '' :
+        '<p>There are too few verified pregame player reports to grade the availability model in this sample.</p>';
+      return '<article class="panel model-performance-sport"><h3>' + label + '</h3>' +
+        recentAccuracy(seasonPicks, sport, season, model) + settled +
+        (comparisons.length ? '<details><summary>Published model vs. challengers on the same games</summary>' +
+          comparisons.map(([key, pair]) => performanceTable(label, replayName(key), pair,
+            kind => kind === 'published' ? 'Published model' : replayName(key))).join('') + '</details>' : '') +
         '<h4>Historical model comparisons</h4>' + (historical ? '<p>' +
           escape([replay.source, timestamp(replay.generatedAt), typeof replay.availabilityPolicy === 'string' ? replay.availabilityPolicy : '']
-            .filter(Boolean).join(' · ')) + '</p>' + historical + statsCoverage :
+            .filter(Boolean).join(' · ')) + '</p>' + historical + statsCoverage + availabilityCoverage :
           '<p>' + (replay ? 'No published historical results match these filters.' :
-            'A comparable historical test report has not been published for this league.') + '</p>') + '</article>';
+            advanced ? 'The archived box-score replay has not been published for this league yet.' :
+              'A comparable historical test report has not been published for this league.') + '</p>') + '</article>';
     }).join('');
   }
 
@@ -488,11 +572,12 @@
     if (!performanceData) performancePanel.textContent = 'Loading model results…';
     try {
       performanceData = await Promise.all(Object.keys(leagues).map(async sport => {
-        const [detail, report] = await Promise.allSettled([leagueData(sport), read('model-performance-' + sport + '.json')]);
+        const [detail, report, advanced] = await Promise.allSettled([leagueData(sport), read('model-performance-' + sport + '.json'),
+          read('model-performance-advanced-' + sport + '.json')]);
         const saved = detail.value;
         const picks = (saved?.picks || []).map(pick => withOutcome(pick, sport, saved.schedule));
         const replay = report.value?.schemaVersion === 1 ? report.value : null;
-        return { sport, picks, replay, valid: saved?.valid };
+        return { sport, picks, replay, advancedReplay: advanced.value?.schemaVersion === 1 ? advanced.value : null, valid: saved?.valid };
       }));
       renderPerformance();
     } finally {
@@ -520,7 +605,7 @@
     const [name, sport, id] = location.hash.slice(1).split('/');
     if (name === 'game') showGame(sport, id);
     else if (name === 'history') loadHistory();
-    else if (name === 'seasons') loadPerformance();
+    else if (name === 'performance') loadPerformance();
   }
   window.addEventListener('hashchange', route);
   route();

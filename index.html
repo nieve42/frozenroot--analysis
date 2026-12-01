@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#070e1a">
   <meta name="description" content="Frozen Root publishes pregame score projections and tracks the accuracy of locked MLB, NFL, NBA and NHL predictions.">
   <title>FROZEN ROOT PREDICTION SYSTEM | MLB, NFL, NBA & NHL</title>
-  <link rel="stylesheet" href="./style.css?v=prediction-details-v1">
+  <link rel="stylesheet" href="./style.css?v=frozen-root-31">
   <style>
     .patch-release{padding:clamp(20px,4vw,36px);border-color:#285476}.patch-release + .patch-release{margin-top:20px}
     .patch-release h2{font-size:clamp(24px,4vw,36px);margin:8px 0 12px;color:var(--ice2)}
@@ -52,30 +52,24 @@
       <a class="navlink" href="#basketball" data-page="basketball" title="NBA basketball games"><span>🏀</span><span class="nav-caption">NBA</span> NBA basketball</a>
       <a class="navlink" href="#hockey" data-page="hockey" title="NHL hockey games"><span>🏒</span><span class="nav-caption">NHL</span> NHL hockey</a>
       <a class="navlink" href="#seasons" data-page="seasons" title="Completed season records"><span>🏆</span><span class="nav-caption">Seasons</span> Season archives</a>
+      <a class="navlink" href="#performance" data-page="performance"><span aria-hidden="true">▥</span> AI Performance</a>
+      <a class="navlink" href="#status" data-page="status"><span aria-hidden="true">◉</span> System Status</a>
       <a class="navlink" href="#history" data-page="history"><span>▤</span><span class="nav-caption">History</span> Pick history</a>
       <a class="navlink" href="#method" data-page="method"><span>◇</span><span class="nav-caption">System</span> The system</a>
       <a class="navlink" href="#control" data-page="control" aria-label="Patch notes and updates"><span>⚙</span><span class="nav-caption">Updates</span> Patch notes</a>
     </nav>
-    <div class="mobile-nav-scroll-note">Swipe to see more sections →</div>
     <div class="side-bottom"><span class="vtag">FROZEN ROOT / VERSION 3.1</span></div>
   </aside>
   <main class="main" id="main-content" tabindex="-1">
     <header class="topbar"><div class="bread">FROZEN ROOT PREDICTION SYSTEM <span>/</span> <strong id="pageName">ALL-SPORTS DASHBOARD</strong></div><div class="topright"><span class="small-pill"><span class="tiny-blue-dot"></span> <span id="sportIndicator">FOUR-SPORT COMMAND CENTER</span></span><span class="round-avatar">R</span></div></header>
     <div class="content">
       <section class="page active" id="page-overview" aria-label="All sports dashboard">
-        <div class="eyebrow"><span class="line"></span> FROZEN ROOT / ALL-SPORTS COMMAND CENTER</div>
-        <div class="overview-hero">
-          <div><span class="overview-kicker">❄ FROZEN PICKS. VERIFIED RECORDS.</span>
-            <h1>ONE HOME.<br><em>FOUR SPORTS.</em></h1>
-            <p>MLB, NFL, NBA and NHL in one place. See our published picks, pregame score forecasts, and current season accuracy without mixing automatic predictions with official Root selections.</p>
-          </div>
-          <div class="overview-hero-icons" aria-hidden="true">⚾ 🏈<br>🏀 🏒</div>
-        </div>
-        <div class="sectionhead overview-games-heading"><h2>Games and pregame picks</h2><span>CURRENT PUBLISHED SCHEDULES</span></div>
+        <div class="schedule-heading"><h1>Games and predictions</h1><a href="#status">Feed status</a></div>
         <div class="overview-controls" aria-label="Schedule preferences">
-          <label>Games <select id="overviewGameView"><option value="next">Upcoming and in progress</option><option value="today">Today</option><option value="date">Choose a date</option><option value="finished">Recent final results</option></select></label>
+          <label>Games <select id="overviewGameView"><option value="today">Today</option><option value="next">Upcoming and in progress</option><option value="date">Choose a date</option><option value="finished">Recent final results</option></select></label>
           <label id="overviewGameDateLabel" hidden>Schedule date <input id="overviewGameDate" type="date"></label>
           <label>Game time <select id="overviewTimezone"><option value="pacific">Pacific time</option><option value="local">My local time</option></select></label>
+          <label>Favorite team <select id="overviewFavorite"><option value="">No favorite</option></select></label>
         </div>
         <div id="overviewFeed" class="overview-feed" aria-live="polite"><div class="overview-empty">Loading game previews…</div></div>
         <p id="overviewDataNote" class="overview-help" role="status">Checking published data…</p>
@@ -165,7 +159,7 @@
           <div class="panel method-card"><b>03 / MLB BASEBALL</b><h3>Batting and pitching performance</h3><p>Team OPS where available, strikeouts minus walks, fielding-independent pitching component (without league constant), relief-pitch counts, workload and scoring form.</p><p><strong>Context only:</strong> MLB-reported probable pitchers and game weather when available. SIERA, xFIP, handedness splits and pitcher-specific availability are not yet weighted.</p><p>Baseline 4.45 runs; home advantage 0.26 runs.</p></div>
           <div class="panel method-card"><b>04 / NHL HOCKEY</b><h3>Shot and special-teams performance</h3><p>Shot share, team save-rate proxy, power-play and penalty-kill conversion, opponent-adjusted form and schedule workload, where box scores provide the relevant data.</p><p><strong>Still needed:</strong> actual shot-quality xG, confirmed starting goalies and individual goalie forecasts.</p><p>Baseline 3.05 goals; home advantage 0.28 goals.</p></div>
         </div>
-        <div class="panel protocol"><h3>Published picks and experimental models</h3><p>Version 3.0 can contribute to newly published picks after it passes the validation gate. Version 2.0 is the fallback. Pregame lineup and weather reports are shared as context on the matchup page when available.</p><p>Version 4 candidates run alongside the published model for comparison. Historical replays test the same games at different pregame cutoffs. The performance page labels those results separately and reports how each replay determines what information was available.</p><p><a href="#seasons" style="color:var(--ice2)">Season records and model performance</a> · <a href="#control" style="color:var(--ice2)">Release history</a></p></div>
+        <div class="panel protocol"><h3>Published picks and experimental models</h3><p>Each league evaluates Elo, V2 and V3 on the same historical games. A separate score model can qualify on margin and total error. New forecasts show the model actually used.</p><p>Version 4 candidates run alongside the published model for comparison. Historical replays test the same games at different pregame cutoffs. The performance page labels those results separately and reports how each replay determines what information was available.</p><p><a href="#seasons" style="color:var(--ice2)">Season records</a> · <a href="#performance">AI Performance</a> · <a href="#control" style="color:var(--ice2)">Release history</a></p></div>
       </section>
       <section class="page" id="page-control" aria-label="Frozen Root updates">
         <div class="eyebrow"><span class="line"></span> RELEASE NOTES / CHANGELOG</div>
@@ -177,9 +171,11 @@
           <ul>
             <li>Search every published pick by team, league, date, model, pick type or result, and export matching picks to CSV.</li>
             <li>Open shareable matchup pages with named projected and final scores, lock times, model details and recorded result corrections.</li>
-            <li>Compare settled model records, forecast errors and available historical replays in Season Archives.</li>
+            <li>Use the AI Performance tab to compare recent accuracy, streaks, score error, probability calibration, pregame challengers and historical replays by league, season and model.</li>
             <li>Save experimental forecasts alongside new automatic picks for matched-game comparisons after results settle.</li>
-            <li>Show source update times on the dashboard and match official MLB picks to a unique fixture, including doubleheaders.</li>
+            <li>Show today’s games first, with team marks, estimated probabilities, projected and final scores, favorite-team tracking and fixed mobile navigation.</li>
+            <li>View automatic forecast factors and player reports on each matchup. Use System Status to check public feed health.</li>
+            <li>Check league-specific model selection and score-model validation. Historical feature and player-availability coverage is reported on the AI Performance page.</li>
           </ul>
         </article>
         <article class="panel frostpanel patch-release" aria-labelledby="release-30-title">
@@ -414,24 +410,50 @@
           <article class="panel season-sport-panel" id="seasonArchiveNba"><div class="loading">Loading NBA season records...</div></article>
           <article class="panel season-sport-panel" id="seasonArchiveNhl"><div class="loading">Loading NHL season records...</div></article>
         </div>
-        <div class="sectionhead"><h2>Model performance</h2><span>SETTLED AUTOMATIC PICKS</span></div>
+        <p class="season-archive-disclaimer">See <a href="#performance">AI Performance</a> for model results.</p>
+      </section>
+      <section class="page" id="page-performance" aria-labelledby="performance-heading">
+        <h1 class="subhero" id="performance-heading">AI <em>PERFORMANCE</em></h1>
         <p class="muted">Winner accuracy uses correct picks divided by graded picks. Brier score measures probability error. Lower is better. Margin and total errors are shown in each sport's scoring units.</p>
         <form id="modelPerformanceFilters" class="panel prediction-filters" aria-label="Filter model performance">
+          <label>Historical data <select name="dataset"><option value="original">Original replay</option><option value="advanced">Archived box scores</option></select></label>
           <label>League <select name="league"><option value="">All leagues</option><option value="mlb">MLB</option><option value="nfl">NFL</option><option value="nba">NBA</option><option value="nhl">NHL</option></select></label>
           <label>Season <select name="season"><option value="">All seasons</option></select></label>
           <label>Model <select name="model"><option value="">All models</option></select></label>
         </form>
         <div id="modelPerformance" class="model-performance" aria-live="polite"></div>
-        <p class="season-archive-disclaimer">WIN and LOSS count only graded winner picks, not pending, void or tied games. The MLB, NFL, NBA and NHL automatic model records remain separate from manually locked Root predictions, preventing double counting. Individual game history stays accessible on its original sport page.</p>
+      </section>
+      <section class="page" id="page-status" aria-labelledby="status-heading">
+        <h1 class="subhero" id="status-heading">SYSTEM <em>STATUS</em></h1>
+        <p class="muted">Public refresh status for schedules, predictions and verified results.</p>
+        <div id="publicFeedStatus" class="model-performance" aria-live="polite">Checking feed status.</div>
       </section>
     </div>
     <footer><span>© 2026 FROZEN ROOT PREDICTION SYSTEM — THE CALL IS FINAL.</span><span>For entertainment; $1 units are hypothetical. No real-money transactions.</span></footer>
   </main>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="navlink" href="#overview" data-page="overview"><span aria-hidden="true">⌂</span>Home</a>
+    <a class="navlink" href="#dashboard" data-page="dashboard"><span aria-hidden="true">⚾</span>MLB</a>
+    <a class="navlink" href="#football" data-page="football"><span aria-hidden="true">🏈</span>NFL</a>
+    <a class="navlink" href="#basketball" data-page="basketball"><span aria-hidden="true">🏀</span>NBA</a>
+    <a class="navlink" href="#hockey" data-page="hockey"><span aria-hidden="true">🏒</span>NHL</a>
+    <details id="mobileMore">
+      <summary><span aria-hidden="true">⋯</span>More</summary>
+      <div class="mobile-nav-menu">
+        <a class="navlink" href="#performance" data-page="performance">AI Performance</a>
+        <a class="navlink" href="#seasons" data-page="seasons">Season archives</a>
+        <a class="navlink" href="#history" data-page="history">Pick history</a>
+        <a class="navlink" href="#status" data-page="status">System Status</a>
+        <a class="navlink" href="#method" data-page="method">The system</a>
+        <a class="navlink" href="#control" data-page="control">Patch notes</a>
+      </div>
+    </details>
+  </nav>
 </div>
 <script src="./season-records.js?v=prediction-details-v1"></script>
 <script src="./reliability.js?v=mlb-auto-v1"></script>
-<script src="./site-data.js?v=prediction-details-v1"></script>
-<script src="./app.js?v=prediction-details-v1"></script>
+<script src="./site-data.js?v=frozen-root-31"></script>
+<script src="./app.js?v=frozen-root-31"></script>
 <script src="./daily.js?v=prediction-details-v1"></script>
 <script src="./sport-results.js?v=prediction-details-v1"></script>
 <script src="./nfl.js?v=prediction-details-v1"></script>
@@ -439,7 +461,8 @@
 <script src="./nhl.js?v=prediction-details-v1"></script>
 <script src="./auto-picks.js?v=prediction-details-v1"></script>
 <script src="./season-archive.js?v=prediction-details-v1"></script>
-<script src="./overview.js?v=prediction-details-v1"></script>
-<script src="./prediction-browser.js?v=model-filters-v1"></script>
+<script src="./overview.js?v=frozen-root-31"></script>
+<script src="./prediction-browser.js?v=frozen-root-31"></script>
+<script src="./public-status.js?v=frozen-root-31"></script>
 </body>
 </html>
