@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/historical-replay.yml'
+      - 'scripts/collect_forecast_history.py'
   workflow_dispatch:
 
 permissions:
@@ -16,6 +17,9 @@ jobs:
     timeout-minutes: 100
     permissions:
       contents: write
+    concurrency:
+      group: frozen-root-historical-replay-${{ matrix.sport }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:

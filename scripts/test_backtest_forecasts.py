@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,6 +13,12 @@ import forecast_v4 as v4
 
 
 class BacktestTests(unittest.TestCase):
+    def test_espn_scoreboard_queries_one_historical_day(self):
+        observed = datetime(2026, 11, 30, tzinfo=timezone.utc)
+        with patch.object(collector, "read_feed", return_value={"events": []}) as read:
+            self.assertEqual(collector.espn_day("nba", date(2023, 10, 26), observed), [])
+        self.assertEqual(read.call_args.args[1], {"dates": "20231026", "limit": 120})
+
     def test_past_result_and_later_box_score_are_separately_gated(self):
         start = datetime(2025,10,20,19,tzinfo=timezone.utc)
         row = {"date":start,"final_at":start+timedelta(hours=3),"advanced_at":start+timedelta(hours=8),

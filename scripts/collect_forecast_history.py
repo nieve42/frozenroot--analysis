@@ -171,11 +171,11 @@ def collect(sport, first, last, observed):
             "games":sorted(games.values(),key=lambda row:(row["date"],row["id"]))}
 
 
-def espn_period(sport, start, end, observed):
+def espn_day(sport, day, observed):
     resource = "https://site.api.espn.com/apis/site/v2/sports/" + v3.ESPN[sport] + "/scoreboard"
-    feed = read_feed(resource, {"dates": start.strftime("%Y%m%d") + "-" + end.strftime("%Y%m%d"), "limit": 300})
+    feed = read_feed(resource, {"dates": day.strftime("%Y%m%d"), "limit": 120})
     if not isinstance(feed.get("events"), list):
-        raise ValueError(f"Missing ESPN {sport.upper()} scoreboard for {start}–{end}")
+        raise ValueError(f"Missing ESPN {sport.upper()} scoreboard for {day}")
     rows = []
     for event in feed["events"]:
         row = final_event(event, observed)
@@ -235,12 +235,14 @@ def collect_advanced(sport, first, last, observed, cache, availability_path=None
         rows = [{**row, "date": parse_time(row["date"])} for row in rows]
         source = "MLB Stats API schedules, finals and historical box scores"
     else:
-        months = {"nfl": (8, 7), "nba": (7, 6), "nhl": (7, 6)}
-        start_month, end_month = months[sport]
-        periods = list(weekly_ranges(date(first, start_month, 1), min(date(last + 1, end_month, 28), observed.date())))
-        with ThreadPoolExecutor(max_workers=5) as pool:
-            rows = [row for week in pool.map(lambda period: espn_period(sport, *period, observed), periods)
-                    for row in week if first <= row["season"] <= last]
+        months = {"nfl": {8, 9, 10, 11, 12, 1, 2}, "nba": {10, 11, 12, 1, 2, 3, 4, 5, 6},
+                  "nhl": {10, 11, 12, 1, 2, 3, 4, 5, 6}}
+        start, end = date(first, 7, 1), min(date(last + 1, 6, 30), observed.date())
+        dates = (start + timedelta(days=offset) for offset in range((end - start).days + 1))
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            rows = [row for day in pool.map(lambda day: espn_day(sport, day, observed),
+                                           (day for day in dates if day.month in months[sport]))
+                    for row in day if first <= row["season"] <= last]
         source = "ESPN historical scoreboards and box scores" + (" with nflverse play-by-play" if sport == "nfl" else "")
     rows = {str(row["id"]): row for row in rows if row["date"] + timedelta(days=1) <= observed}
     advanced = v3.enrich(list(rows.values()), sport, cache, all_games=True)
