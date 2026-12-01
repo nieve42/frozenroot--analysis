@@ -187,6 +187,27 @@ def espn_day(sport, day, observed):
     return rows
 
 
+def espn_history(sport, dates, observed):
+    def get_day(day):
+        try:
+            return espn_day(sport, day, observed)
+        except (ValueError, TimeoutError, URLError) as error:
+            print(f"Historical {sport.upper()} scoreboard unavailable for {day}: {error}")
+            return None
+
+    rows = []
+    missing = 0
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for games in pool.map(get_day, dates):
+            if games is None:
+                missing += 1
+            else:
+                rows.extend(games)
+    if missing > max(3, len(dates) * .05):
+        raise ValueError(f"Too many {sport.upper()} scoreboard gaps: {missing} of {len(dates)} dates failed")
+    return rows, missing
+
+
 def nfl_injury_snapshots(rows):
     """Join explicit official report updates by season, week and team."""
     reports = defaultdict(list)
@@ -239,16 +260,18 @@ def collect_advanced(sport, first, last, observed, cache, availability_path=None
                   "nhl": {10, 11, 12, 1, 2, 3, 4, 5, 6}}
         start, end = date(first, 7, 1), min(date(last + 1, 6, 30), observed.date())
         dates = (start + timedelta(days=offset) for offset in range((end - start).days + 1))
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            rows = [row for day in pool.map(lambda day: espn_day(sport, day, observed),
-                                           (day for day in dates if day.month in months[sport]))
-                    for row in day if first <= row["season"] <= last]
+        scheduled_dates = [day for day in dates if day.month in months[sport]]
+        history, missing = espn_history(sport, scheduled_dates, observed)
+        rows = [row for row in history if first <= row["season"] <= last]
         source = "ESPN historical scoreboards and box scores" + (" with nflverse play-by-play" if sport == "nfl" else "")
+        if missing:
+            source += f" ({missing} of {len(scheduled_dates)} scoreboard dates unavailable)"
     rows = {str(row["id"]): row for row in rows if row["date"] + timedelta(days=1) <= observed}
     advanced = v3.enrich(list(rows.values()), sport, cache, all_games=True)
     coverage = sum(bool(row.get("advanced")) for row in advanced)
     if not coverage:
         raise ValueError(f"No archived {sport.upper()} box-score inputs returned by the source")
+    source += f"; box-score inputs for {coverage:,} of {len(advanced):,} finals"
     snapshots = nfl_injury_snapshots(advanced) if sport == "nfl" else {}
     if snapshots:
         source += " and timestamped injury reports"
