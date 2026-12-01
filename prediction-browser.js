@@ -415,7 +415,7 @@
     }]));
   }
 
-  function calibrationTable(models, title) {
+  function calibrationTable(models, title, side = 'home team') {
     const entries = Object.entries(models).flatMap(([key, model]) => (model.calibration || []).map(band => [key, band]));
     if (!entries.length) return '';
     const percent = val => Number.isFinite(val) ? (100 * val).toFixed(0) + '%' : '—';
@@ -424,7 +424,8 @@
       entries.filter(([, band]) => Number.isFinite(band.meanProbability) && Number.isFinite(band.winRate)).map(([key, band]) =>
         '<div class="calibration-band"><span>' + escape(replayName(key)) + ' · ' + percent(band.from) + '–' + percent(band.to) +
         '</span><div>' + bar(band.meanProbability) + bar(band.winRate) + '</div></div>').join('') + '</div>';
-    return '<details><summary>Probability calibration for ' + escape(title) + '</summary>' + chart +
+    return '<details><summary>Probability calibration for ' + escape(title) + '</summary><p>Probabilities and results refer to the ' +
+      side + '.</p>' + chart +
       '<div class="table-wrap" tabindex="0" role="region" aria-label="Probability calibration">' +
       '<table><thead><tr><th scope="col">Model</th><th scope="col">Range</th><th scope="col">Games</th><th scope="col">Average forecast</th><th scope="col">Actual win rate</th></tr></thead><tbody>' +
       entries.map(([key, band]) => '<tr><th scope="row">' + escape(replayName(key)) + '</th><td>' +
@@ -533,7 +534,7 @@
       const published = modelsMatching(live, model);
       const comparisons = Object.entries(model ? shadowPerformance(seasonPicks, sport, model) : shadow);
       const settled = Object.keys(published).length ? performanceTable(label, 'Settled published picks', published, modelName) +
-        calibrationTable(published, 'published picks') :
+        calibrationTable(published, 'published picks', 'team picked') :
         '<p>' + (valid ? 'No settled published picks match these filters.' : 'Published model data is temporarily unavailable.') + '</p>';
       const historical = windows.map(window => {
         const cutoff = window.hoursBeforeStart + (window.hoursBeforeStart === 1 ? ' hour' : ' hours') + ' before game time';

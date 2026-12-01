@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/historical-replay.yml'
       - 'scripts/collect_forecast_history.py'
   workflow_dispatch:
 
@@ -53,10 +52,13 @@ jobs:
         env:
           SPORT: ${{ matrix.sport }}
         run: |
+          git fetch origin main
+          git switch --detach origin/main
           cp "data/model-performance-$SPORT.json" "model-performance-advanced-$SPORT.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "model-performance-advanced-$SPORT.json"
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish $SPORT historical box-score replay"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main || exit 1
