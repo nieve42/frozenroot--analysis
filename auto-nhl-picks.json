@@ -2,7 +2,7 @@
   "sport": "NHL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-01T11:00:07Z",
+  "lastUpdated": "2026-12-01T11:00:11Z",
   "picks": [
     {
       "id": "nhl-auto-401892539",
@@ -10441,6 +10441,686 @@
           "projectedAwayScore": 3.237825662677731,
           "activeModel": "experimental-score-v4"
         }
+      }
+    },
+    {
+      "id": "nhl-auto-401892840",
+      "sport": "NHL",
+      "gameId": "401892840",
+      "date": "2026-12-02",
+      "seasonId": 2026,
+      "dateUTC": "2026-12-03T00:30Z",
+      "team": "Tampa Bay Lightning",
+      "opponent": "Montreal Canadiens",
+      "away": "Tampa Bay Lightning",
+      "home": "Montreal Canadiens",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-12-01T11:00:11Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "modelVersion": "ensemble-v2",
+      "winProbability": 0.5412,
+      "probabilityStatus": "experimental estimate",
+      "validation": {
+        "sampleGames": 116,
+        "trainingGames": 64,
+        "validationGames": 52,
+        "promoted": false,
+        "v2": {
+          "sampleGames": 116,
+          "trainingGames": 81,
+          "validationGames": 35,
+          "promoted": true,
+          "baseline": {
+            "accuracy": 0.5142857142857142,
+            "logLoss": 0.6933192224605628,
+            "brier": 0.2501391798095629
+          },
+          "candidate": {
+            "accuracy": 0.5714285714285714,
+            "logLoss": 0.692296250365258,
+            "brier": 0.24957285188076916
+          },
+          "fallbackReason": null
+        },
+        "boxscoreGames": 171,
+        "baseline": {
+          "accuracy": 0.5384615384615384,
+          "logLoss": 0.7014760599431114,
+          "brier": 0.2540397203232558
+        },
+        "candidate": {
+          "accuracy": 0.4807692307692308,
+          "logLoss": 0.696805288700233,
+          "brier": 0.2518203594782964
+        },
+        "availableFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "activeModel": "ensemble-v2"
+      },
+      "dataCoverage": {
+        "homeGames": 12,
+        "awayGames": 11,
+        "limited": false,
+        "availableAdvancedFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "usedAdvancedFeatures": [],
+        "historyDaysRequested": 25,
+        "historyDaysMissing": 0
+      },
+      "fallbackReason": null,
+      "rawScoreProjection": {
+        "home": 2.729,
+        "away": 2.812
+      },
+      "risk": "MODEL ESTIMATE",
+      "analysis": "The winner and score models were selected using league-specific historical comparisons. The displayed factors come from the selected winner model. Source-reported player availability remains separate from the public winner forecast.",
+      "pregameContext": {
+        "source": "ESPN game summary",
+        "reportedInjuries": [
+          {
+            "team": "Montreal Canadiens",
+            "player": "Kaiden Guhle",
+            "status": "Out"
+          },
+          {
+            "team": "Montreal Canadiens",
+            "player": "Zack Bolduc",
+            "status": "Out"
+          },
+          {
+            "team": "Montreal Canadiens",
+            "player": "Mike Matheson",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Montreal Canadiens",
+            "player": "Josh Anderson",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Montreal Canadiens",
+            "player": "Chris Kreider",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Tampa Bay Lightning",
+            "player": "Victor Hedman",
+            "status": "Day-To-Day"
+          },
+          {
+            "team": "Tampa Bay Lightning",
+            "player": "Erik Cernak",
+            "status": "Day-To-Day"
+          },
+          {
+            "team": "Tampa Bay Lightning",
+            "player": "Brandon Hagel",
+            "status": "Day-To-Day"
+          },
+          {
+            "team": "Tampa Bay Lightning",
+            "player": "Nikita Kucherov",
+            "status": "Day-To-Day"
+          },
+          {
+            "team": "Tampa Bay Lightning",
+            "player": "Pontus Holmberg",
+            "status": "Injured Reserve"
+          }
+        ],
+        "availabilityReports": {
+          "home": {
+            "out": 2,
+            "doubtful": 0,
+            "questionable": 0
+          },
+          "away": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          }
+        },
+        "note": "Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup.",
+        "recordedAt": "2026-12-01T11:00:11Z"
+      },
+      "homeTeamId": "10",
+      "awayTeamId": "20",
+      "shadowPredictions": {
+        "home": {
+          "pickedHome": true,
+          "homeWinProbability": 0.45251396648044695,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "home-team"
+        },
+        "elo": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5082532524266368,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "elo"
+        },
+        "v1": {
+          "pickedHome": false,
+          "homeWinProbability": null,
+          "projectedHomeScore": 2.7659779172668744,
+          "projectedAwayScore": 2.820678743784191,
+          "activeModel": "score-form-v1"
+        },
+        "v2": {
+          "pickedHome": false,
+          "homeWinProbability": 0.45880426377122013,
+          "projectedHomeScore": 2.729396900672635,
+          "projectedAwayScore": 2.812249459417265,
+          "activeModel": "ensemble-v2"
+        },
+        "v3": {
+          "pickedHome": false,
+          "homeWinProbability": 0.45880426377122013,
+          "projectedHomeScore": 2.729396900672635,
+          "projectedAwayScore": 2.812249459417265,
+          "activeModel": "ensemble-v2"
+        },
+        "v4-form": {
+          "pickedHome": false,
+          "homeWinProbability": 0.24084581180400166,
+          "projectedHomeScore": 2.729396900672635,
+          "projectedAwayScore": 2.812249459417265,
+          "activeModel": "experimental-form-v4"
+        },
+        "v4-score": {
+          "pickedHome": false,
+          "homeWinProbability": 0.45880426377122013,
+          "projectedHomeScore": 2.9685965433367394,
+          "projectedAwayScore": 3.7387357563234285,
+          "activeModel": "experimental-score-v4"
+        }
+      },
+      "rawWinProbability": 0.5412,
+      "calibrationGames": 0,
+      "scoreModelVersion": "team-scoring-v2",
+      "modelSelection": {
+        "winner": "v2",
+        "score": "v2",
+        "requestedWinner": "v2",
+        "evaluatedAt": "2026-12-01T11:00:11Z"
+      },
+      "explanation": {
+        "factors": [
+          {
+            "feature": "Rest advantage",
+            "contribution": -0.14515
+          },
+          {
+            "feature": "Scoring matchup",
+            "contribution": -0.01294
+          },
+          {
+            "feature": "Elo team strength",
+            "contribution": -0.00706
+          }
+        ]
+      }
+    },
+    {
+      "id": "nhl-auto-401892841",
+      "sport": "NHL",
+      "gameId": "401892841",
+      "date": "2026-12-02",
+      "seasonId": 2026,
+      "dateUTC": "2026-12-03T01:00Z",
+      "team": "St. Louis Blues",
+      "opponent": "Pittsburgh Penguins",
+      "away": "Pittsburgh Penguins",
+      "home": "St. Louis Blues",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-12-01T11:00:11Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "modelVersion": "ensemble-v2",
+      "winProbability": 0.5289,
+      "probabilityStatus": "experimental estimate",
+      "validation": {
+        "sampleGames": 116,
+        "trainingGames": 64,
+        "validationGames": 52,
+        "promoted": false,
+        "v2": {
+          "sampleGames": 116,
+          "trainingGames": 81,
+          "validationGames": 35,
+          "promoted": true,
+          "baseline": {
+            "accuracy": 0.5142857142857142,
+            "logLoss": 0.6933192224605628,
+            "brier": 0.2501391798095629
+          },
+          "candidate": {
+            "accuracy": 0.5714285714285714,
+            "logLoss": 0.692296250365258,
+            "brier": 0.24957285188076916
+          },
+          "fallbackReason": null
+        },
+        "boxscoreGames": 171,
+        "baseline": {
+          "accuracy": 0.5384615384615384,
+          "logLoss": 0.7014760599431114,
+          "brier": 0.2540397203232558
+        },
+        "candidate": {
+          "accuracy": 0.4807692307692308,
+          "logLoss": 0.696805288700233,
+          "brier": 0.2518203594782964
+        },
+        "availableFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "activeModel": "ensemble-v2"
+      },
+      "dataCoverage": {
+        "homeGames": 11,
+        "awayGames": 11,
+        "limited": false,
+        "availableAdvancedFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "usedAdvancedFeatures": [],
+        "historyDaysRequested": 25,
+        "historyDaysMissing": 0
+      },
+      "fallbackReason": null,
+      "rawScoreProjection": {
+        "home": 3.629,
+        "away": 3.0
+      },
+      "risk": "MODEL ESTIMATE",
+      "analysis": "The winner and score models were selected using league-specific historical comparisons. The displayed factors come from the selected winner model. Source-reported player availability remains separate from the public winner forecast.",
+      "pregameContext": {
+        "source": "ESPN game summary",
+        "reportedInjuries": [
+          {
+            "team": "St. Louis Blues",
+            "player": "Jimmy Snuggerud",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "St. Louis Blues",
+            "player": "Brandon Carlo",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "St. Louis Blues",
+            "player": "Torey Krug",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "St. Louis Blues",
+            "player": "Dillon Dube",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "St. Louis Blues",
+            "player": "Tyler Tucker",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Pittsburgh Penguins",
+            "player": "Egor Chinakhov",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Pittsburgh Penguins",
+            "player": "Nick Robertson",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Pittsburgh Penguins",
+            "player": "Elmer Soderblom",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Pittsburgh Penguins",
+            "player": "Ryan Graves",
+            "status": "Injured Reserve"
+          }
+        ],
+        "availabilityReports": {
+          "home": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          },
+          "away": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          }
+        },
+        "note": "Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup.",
+        "recordedAt": "2026-12-01T11:00:11Z"
+      },
+      "homeTeamId": "19",
+      "awayTeamId": "16",
+      "shadowPredictions": {
+        "home": {
+          "pickedHome": true,
+          "homeWinProbability": 0.45251396648044695,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "home-team"
+        },
+        "elo": {
+          "pickedHome": true,
+          "homeWinProbability": 0.63425205789008,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "elo"
+        },
+        "v1": {
+          "pickedHome": true,
+          "homeWinProbability": null,
+          "projectedHomeScore": 3.592502723047764,
+          "projectedAwayScore": 2.992323612497626,
+          "activeModel": "score-form-v1"
+        },
+        "v2": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5289012433477619,
+          "projectedHomeScore": 3.6289471896170133,
+          "projectedAwayScore": 3.000019182833506,
+          "activeModel": "ensemble-v2"
+        },
+        "v3": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5289012433477619,
+          "projectedHomeScore": 3.6289471896170133,
+          "projectedAwayScore": 3.000019182833506,
+          "activeModel": "ensemble-v2"
+        },
+        "v4-form": {
+          "pickedHome": true,
+          "homeWinProbability": 0.6369456967181628,
+          "projectedHomeScore": 3.6289471896170133,
+          "projectedAwayScore": 3.000019182833506,
+          "activeModel": "experimental-form-v4"
+        },
+        "v4-score": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5289012433477619,
+          "projectedHomeScore": 3.4944574219934887,
+          "projectedAwayScore": 3.0550346090745544,
+          "activeModel": "experimental-score-v4"
+        }
+      },
+      "rawWinProbability": 0.5289,
+      "calibrationGames": 0,
+      "scoreModelVersion": "team-scoring-v2",
+      "modelSelection": {
+        "winner": "v2",
+        "score": "v2",
+        "requestedWinner": "v2",
+        "evaluatedAt": "2026-12-01T11:00:11Z"
+      },
+      "explanation": {
+        "factors": [
+          {
+            "feature": "Rest advantage",
+            "contribution": 0.13529
+          },
+          {
+            "feature": "Elo team strength",
+            "contribution": -0.1178
+          },
+          {
+            "feature": "Scoring matchup",
+            "contribution": 0.09825
+          }
+        ]
+      }
+    },
+    {
+      "id": "nhl-auto-401892842",
+      "sport": "NHL",
+      "gameId": "401892842",
+      "date": "2026-12-02",
+      "seasonId": 2026,
+      "dateUTC": "2026-12-03T02:30Z",
+      "team": "Winnipeg Jets",
+      "opponent": "Utah Mammoth",
+      "away": "Winnipeg Jets",
+      "home": "Utah Mammoth",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-12-01T11:00:11Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "modelVersion": "ensemble-v2",
+      "winProbability": 0.5062,
+      "probabilityStatus": "experimental estimate",
+      "validation": {
+        "sampleGames": 116,
+        "trainingGames": 64,
+        "validationGames": 52,
+        "promoted": false,
+        "v2": {
+          "sampleGames": 116,
+          "trainingGames": 81,
+          "validationGames": 35,
+          "promoted": true,
+          "baseline": {
+            "accuracy": 0.5142857142857142,
+            "logLoss": 0.6933192224605628,
+            "brier": 0.2501391798095629
+          },
+          "candidate": {
+            "accuracy": 0.5714285714285714,
+            "logLoss": 0.692296250365258,
+            "brier": 0.24957285188076916
+          },
+          "fallbackReason": null
+        },
+        "boxscoreGames": 171,
+        "baseline": {
+          "accuracy": 0.5384615384615384,
+          "logLoss": 0.7014760599431114,
+          "brier": 0.2540397203232558
+        },
+        "candidate": {
+          "accuracy": 0.4807692307692308,
+          "logLoss": 0.696805288700233,
+          "brier": 0.2518203594782964
+        },
+        "availableFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "activeModel": "ensemble-v2"
+      },
+      "dataCoverage": {
+        "homeGames": 12,
+        "awayGames": 12,
+        "limited": false,
+        "availableAdvancedFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "usedAdvancedFeatures": [],
+        "historyDaysRequested": 25,
+        "historyDaysMissing": 0
+      },
+      "fallbackReason": null,
+      "rawScoreProjection": {
+        "home": 3.054,
+        "away": 3.134
+      },
+      "risk": "MODEL ESTIMATE",
+      "analysis": "The winner and score models were selected using league-specific historical comparisons. The displayed factors come from the selected winner model. Source-reported player availability remains separate from the public winner forecast.",
+      "pregameContext": {
+        "source": "ESPN game summary",
+        "reportedInjuries": [
+          {
+            "team": "Utah Mammoth",
+            "player": "Mikhail Sergachev",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Utah Mammoth",
+            "player": "Daniil But",
+            "status": "Out"
+          },
+          {
+            "team": "Utah Mammoth",
+            "player": "Logan Cooley",
+            "status": "Out"
+          },
+          {
+            "team": "Utah Mammoth",
+            "player": "Michael Carcone",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Utah Mammoth",
+            "player": "John Marino",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Winnipeg Jets",
+            "player": "Dylan DeMelo",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Winnipeg Jets",
+            "player": "Isak Rosen",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Winnipeg Jets",
+            "player": "Vladislav Namestnikov",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Winnipeg Jets",
+            "player": "Nick Bjugstad",
+            "status": "Injured Reserve"
+          }
+        ],
+        "availabilityReports": {
+          "home": {
+            "out": 2,
+            "doubtful": 0,
+            "questionable": 0
+          },
+          "away": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          }
+        },
+        "note": "Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup.",
+        "recordedAt": "2026-12-01T11:00:11Z"
+      },
+      "homeTeamId": "129764",
+      "awayTeamId": "28",
+      "shadowPredictions": {
+        "home": {
+          "pickedHome": true,
+          "homeWinProbability": 0.45251396648044695,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "home-team"
+        },
+        "elo": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5077471088829868,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "elo"
+        },
+        "v1": {
+          "pickedHome": false,
+          "homeWinProbability": null,
+          "projectedHomeScore": 3.0644128280904988,
+          "projectedAwayScore": 3.116609398763574,
+          "activeModel": "score-form-v1"
+        },
+        "v2": {
+          "pickedHome": false,
+          "homeWinProbability": 0.4938063978888833,
+          "projectedHomeScore": 3.0538896392731965,
+          "projectedAwayScore": 3.1339534779464326,
+          "activeModel": "ensemble-v2"
+        },
+        "v3": {
+          "pickedHome": false,
+          "homeWinProbability": 0.4938063978888833,
+          "projectedHomeScore": 3.0538896392731965,
+          "projectedAwayScore": 3.1339534779464326,
+          "activeModel": "ensemble-v2"
+        },
+        "v4-form": {
+          "pickedHome": false,
+          "homeWinProbability": 0.4719827780657025,
+          "projectedHomeScore": 3.0538896392731965,
+          "projectedAwayScore": 3.1339534779464326,
+          "activeModel": "experimental-form-v4"
+        },
+        "v4-score": {
+          "pickedHome": false,
+          "homeWinProbability": 0.4938063978888833,
+          "projectedHomeScore": 3.026950856968362,
+          "projectedAwayScore": 2.871497152784628,
+          "activeModel": "experimental-score-v4"
+        }
+      },
+      "rawWinProbability": 0.5062,
+      "calibrationGames": 0,
+      "scoreModelVersion": "team-scoring-v2",
+      "modelSelection": {
+        "winner": "v2",
+        "score": "v2",
+        "requestedWinner": "v2",
+        "evaluatedAt": "2026-12-01T11:00:11Z"
+      },
+      "explanation": {
+        "factors": [
+          {
+            "feature": "Scoring matchup",
+            "contribution": -0.01251
+          },
+          {
+            "feature": "Elo team strength",
+            "contribution": -0.00663
+          },
+          {
+            "feature": "Rest advantage",
+            "contribution": -0.00564
+          }
+        ]
       }
     }
   ],
