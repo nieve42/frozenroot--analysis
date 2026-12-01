@@ -108,6 +108,22 @@ async function main() {
     await page.locator('#modelPerformance caption').filter({
       hasText: /24 hours before game time · \d+ common games/i,
     }).waitFor();
+    const advancedLeagues = await page.evaluate(async () => {
+      const names = ['mlb', 'nfl', 'nba', 'nhl'];
+      return (await Promise.all(names.map(async sport => {
+        const response = await fetch('./model-performance-advanced-' + sport + '.json');
+        return response.ok && (await response.json()).schemaVersion === 1 ? sport : null;
+      }))).filter(Boolean);
+    });
+    if (advancedLeagues.length) {
+      await page.locator('#modelPerformanceFilters select[name="season"]').selectOption('');
+      await page.locator('#modelPerformanceFilters select[name="model"]').selectOption('');
+      await page.locator('#modelPerformanceFilters select[name="dataset"]').selectOption('advanced');
+      for (const sport of advancedLeagues) {
+        await page.locator('#modelPerformanceFilters select[name="league"]').selectOption(sport);
+        await page.locator('#modelPerformance caption').filter({ hasText: /24 hours before game time/i }).first().waitFor();
+      }
+    }
     await page.locator('#mobileMore summary').click();
     await page.locator('.mobile-nav a[href="#status"]').click();
     await page.locator('#publicFeedStatus article').first().waitFor();
