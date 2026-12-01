@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-11-30T20:37:59Z",
+  "generatedAt": "2026-12-01T02:13:54Z",
   "startDate": "2026-11-24",
   "endDate": "2026-11-30",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -224,7 +224,7 @@
       "postseason": false,
       "away": "Carolina Panthers",
       "home": "Tampa Bay Buccaneers",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
