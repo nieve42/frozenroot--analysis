@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 from forecast_records import cancelled, forecast_details, grade_game, scheduled
 from forecast_records import season_for_game, selection_method, stamp, update_result, write_json
+from model_selection import apply_publication, load_selection, publication_forecast
 
 ROOT = Path(__file__).resolve().parents[1]
 PACIFIC = ZoneInfo("America/Los_Angeles")
@@ -304,6 +305,7 @@ def main():
     rows = v3.enrich(rows, "mlb")
     trained = v3.train(rows, "mlb")
     shadow_models = v4.prepare(rows, "mlb", trained_v3=trained)
+    selection = load_selection(ROOT / "model-performance-mlb.json", "mlb", now)
     rates_cache = {}
     added = 0
     for game in sorted(upcoming, key=lambda row: str(row.get("startUTC") or "")):
@@ -320,9 +322,12 @@ def main():
         pick = make_pick(game, rates_cache[playoff], as_of, rows, trained)
         if pick:
             pick["pregameContext"] = context
-            pick["shadowPredictions"] = v4.shadow(rows, game["home"], game["away"], as_of,
-                                                   "mlb", shadow_models, context=context,
-                                                   start=game_time, postseason=playoff)
+            pick.update(homeTeamId=game.get("homeTeamId"), awayTeamId=game.get("awayTeamId"))
+            choice = publication_forecast(rows, game["home"], game["away"], as_of, "mlb", shadow_models,
+                                          context, game_time, selection, entries, postseason=playoff)
+            pick["shadowPredictions"] = choice["shadowPredictions"]
+            if rows:
+                apply_publication(pick, choice, "Runs")
             if game_time <= datetime.now(timezone.utc):
                 continue
             entries.append(pick)

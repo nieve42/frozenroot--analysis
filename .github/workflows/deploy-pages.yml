@@ -16,6 +16,7 @@ on:
       - Frozen Root NFL schedule
       - Frozen Root NBA schedule
       - Frozen Root NHL schedule
+      - Collect historical sports data and replay models
     types: [completed]
     branches: [main]
   workflow_dispatch:

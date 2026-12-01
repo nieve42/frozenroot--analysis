@@ -17,6 +17,9 @@ import forecast_v4 as v4
 
 
 STRICT_AVAILABILITY = "Observed final and feature availability timestamps supplied by the input."
+HISTORICAL_BOX_SCORE_AVAILABILITY = ("Public scoreboards and historical box scores. Replay assumes final results were "
+                                    "available 24 hours after scheduled start and box scores after 48 hours. "
+                                    "Player estimates require separately timestamped pregame snapshots.")
 SCORE_FEED_AVAILABILITY = ("Verified historical final scores. Final availability uses a conservative 24-hour delay "
                            "after scheduled start. This source contains no archived pregame player availability "
                            "or timestamped box-score features.")
@@ -60,6 +63,7 @@ def read_json(path, sport):
     source = data.get("source", path.name) if isinstance(data, dict) else path.name
     availability_mode = data.get("availabilityMode") if isinstance(data,dict) else None
     score_feed = availability_mode == "schedule-plus-24-hours"
+    archived_boxscores = availability_mode == "historical-boxscore-lag"
     raw = data.get("games") if isinstance(data, dict) else data
     if not isinstance(raw, list):
         raise ValueError("History must contain a games list or one JSON object per JSONL line")
@@ -77,7 +81,7 @@ def read_json(path, sport):
         final = time_value(row,"final_at",label)
         if final <= start:
             raise ValueError(f"{label}: final_at must follow the game start")
-        if score_feed and final != start+timedelta(days=1):
+        if (score_feed or archived_boxscores) and final != start+timedelta(days=1):
             raise ValueError(f"{label}: expected the declared 24-hour delay after scheduled start")
         home, away = row.get("home"), row.get("away")
         if not all(isinstance(team,str) and team.strip() for team in (home,away)) or home == away:
@@ -94,6 +98,8 @@ def read_json(path, sport):
         advanced_at = time_value(row,"advanced_at",label) if any(advanced.values()) else None
         if advanced_at and advanced_at < final:
             raise ValueError(f"{label}: advanced_at cannot predate the verified final")
+        if archived_boxscores and advanced_at and advanced_at != start+timedelta(days=2):
+            raise ValueError(f"{label}: expected the declared 48-hour delay for archived box scores")
         if any(name in v3.METRICS[sport] and (type(value) not in (int,float) or not isfinite(value))
                for values in advanced.values() for name,value in values.items()):
             raise ValueError(f"{label}: advanced metrics must be finite numbers")
@@ -109,7 +115,9 @@ def read_json(path, sport):
             raise ValueError(f"{label}: season must be an integer")
         games.append(dict(row,id=str(row["id"]),date=start,final_at=final,advanced=advanced,
                           advanced_at=advanced_at,contexts=contexts,season=season))
-    return games,str(source),SCORE_FEED_AVAILABILITY if score_feed else STRICT_AVAILABILITY
+    policy = (SCORE_FEED_AVAILABILITY if score_feed else
+              HISTORICAL_BOX_SCORE_AVAILABILITY if archived_boxscores else STRICT_AVAILABILITY)
+    return games,str(source),policy
 
 
 def read_nflverse(path):

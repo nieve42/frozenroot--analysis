@@ -52,6 +52,13 @@ def context_features(context, at):
     observed = parse_time(context.get("recordedAt"))
     if not observed or observed > at:
         return None
+    report = context.get("availabilityReports")
+    if isinstance(report, dict):
+        home, away = report.get("home"), report.get("away")
+        if isinstance(home, dict) and isinstance(away, dict):
+            counts = [(home.get(status), away.get(status)) for status in ("out", "doubtful", "questionable")]
+            if all(type(value) is int and value >= 0 for pair in counts for value in pair):
+                return tuple(h - a for h, a in counts)
     availability = context.get("availability")
     if not isinstance(availability, dict):
         return None
@@ -211,8 +218,11 @@ def prepare_examples(examples, sport, trained_v3=None, cutoff=None, boxscore_gam
     form = fit_linear([(candidate_inputs(e.features),int(e.home_score>e.away_score)) for e in decided],
                       classification=True)
     eligible = [e for e in decided if e.context is not None]
-    availability = fit_linear([(candidate_inputs(e.features)+e.context,int(e.home_score>e.away_score))
-                               for e in eligible], classification=True)
+    availability = {
+        width: fit_linear([(candidate_inputs(e.features)+e.context,int(e.home_score>e.away_score))
+                           for e in eligible if len(e.context) == width], classification=True)
+        for width in {len(e.context) for e in eligible}
+    }
     margin = fit_linear([(candidate_inputs(e.features),(e.home_score-e.away_score)/scale) for e in examples])
     total = fit_linear([(candidate_inputs(e.features),(e.home_score+e.away_score-2*base)/scale) for e in examples])
     return {"v3":trained_v3,"form":form,"availability":availability,"availabilityGames":len(eligible),
@@ -257,8 +267,9 @@ def forecast_features(features, sport, models, context=None):
     predictors = candidate_inputs(features)
     if models["form"]:
         result["v4-form"] = prediction(models["form"].estimate(predictors),eh,ea,"experimental-form-v4")
-    if models["availability"] and context is not None:
-        p = models["availability"].estimate(predictors+context)
+    availability_model = models["availability"].get(len(context)) if context is not None else None
+    if availability_model:
+        p = availability_model.estimate(predictors+context)
         result["v4-availability"] = prediction(p,eh,ea,"experimental-availability-v4")
     if models["margin"] and models["total"]:
         t = max(0,models["total"].estimate(predictors)*scale+2*base)

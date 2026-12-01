@@ -244,11 +244,11 @@ def nfl_epa(rows, cache=None):
         result.append(apply_metrics(r, metrics))
     return result
 
-def enrich(rows,sport,cache_dir=None):
+def enrich(rows,sport,cache_dir=None,*,all_games=False):
     cache_dir = cache_dir or os.getenv("FROZENROOT_BOXSCORE_CACHE")
     cache = Path(cache_dir) if cache_dir else None
     rows=sorted(rows,key=lambda r:r["date"])
-    selected=rows[-LIMITS[sport]:]
+    selected=rows if all_games else rows[-LIMITS[sport]:]
     def one(r):
         if not r.get("id"):return r
         cache_feed = "box-v2" if sport == "nfl" else "box"
@@ -375,12 +375,19 @@ def pregame_context(sport,game_id,home,away):
     if not comps or comps[0].get("status",{}).get("type",{}).get("state")!="pre":
         return {"source":"ESPN game summary","status":"unavailable"}
     injuries=[]
+    covered = set()
     for group in data.get("injuries",[]):
         team=group.get("team",{}).get("displayName")
         if team not in (home,away):continue
+        if not isinstance(group.get("injuries"), list):
+            continue
+        covered.add(team)
         for entry in group.get("injuries",[]):
             name=entry.get("athlete",{}).get("displayName")
             status=entry.get("status")
             if name and isinstance(status,str):injuries.append({"team":team,"player":name,"status":status})
+    counts = {side: {status: sum(injury["team"] == team and injury["status"].lower() == status for injury in injuries)
+                     for status in ("out", "doubtful", "questionable")} for side, team in (("home", home), ("away", away))}
     return {"source":"ESPN game summary","reportedInjuries":injuries,
+            **({"availabilityReports": counts} if covered == {home, away} else {}),
             "note":"Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup."}

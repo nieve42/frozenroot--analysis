@@ -73,9 +73,10 @@ async function main() {
     });
     assert.deepEqual(doubleheader, [null, 802], 'The official pick must resolve to its specific doubleheader game');
 
-    await page.locator('nav a[href="#football"]').click();
+    await page.locator('.mobile-nav a[href="#football"]').click();
     await page.locator('#page-football').waitFor({ state: 'visible' });
-    await page.locator('nav a[href="#history"]').click();
+    await page.locator('#mobileMore summary').click();
+    await page.locator('.mobile-nav a[href="#history"]').click();
     await page.locator('#page-history').waitFor({ state: 'visible' });
     const search = page.locator('#pickFilters input[name="team"]');
     await search.waitFor();
@@ -91,8 +92,10 @@ async function main() {
     await page.goto(new URL(gameLink, base).href, { waitUntil: 'domcontentloaded' });
     await page.locator('#copyGameLink').waitFor();
     assert.match(await page.locator('#game-heading').innerText(), / at | vs\./i);
-    await page.locator('nav a[href="#seasons"]').click();
-    await page.locator('#page-seasons').waitFor({ state: 'visible' });
+    await page.locator('#gameForecasts .matchup-scorecard').first().waitFor();
+    await page.locator('#mobileMore summary').click();
+    await page.locator('.mobile-nav a[href="#performance"]').click();
+    await page.locator('#page-performance').waitFor({ state: 'visible' });
     await page.locator('#modelPerformance .model-performance-sport').first().waitFor();
     await page.locator('#modelPerformanceFilters select[name="league"]').selectOption('nfl');
     await page.locator('#modelPerformanceFilters select[name="season"]').selectOption('2026');
@@ -105,7 +108,15 @@ async function main() {
     await page.locator('#modelPerformance caption').filter({
       hasText: /24 hours before game time · \d+ common games/i,
     }).waitFor();
-    await page.locator('nav a[href="#method"]').click();
+    await page.locator('#mobileMore summary').click();
+    await page.locator('.mobile-nav a[href="#status"]').click();
+    await page.locator('#publicFeedStatus article').first().waitFor();
+    assert.equal(await page.locator('#publicFeedStatus article').count(), 4);
+    await page.locator('#mobileMore summary').click();
+    await page.locator('.mobile-nav a[href="#control"]').click();
+    assert.equal(await page.locator('#release-31-title').innerText(), 'Frozen Root 3.1');
+    await page.locator('#mobileMore summary').click();
+    await page.locator('.mobile-nav a[href="#method"]').click();
     await page.locator('#page-method').waitFor({ state: 'visible' });
     assert.match(await page.locator('#page-method').innerText(), /prediction|forecast/i);
     assert.deepEqual(requestErrors, [], 'Main site scripts and styles should load');

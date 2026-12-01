@@ -8,6 +8,9 @@
   const timezone = byId('overviewTimezone');
   const dateFilter = byId('overviewGameDate');
   const dateFilterLabel = byId('overviewGameDateLabel');
+  const favorite = byId('overviewFavorite');
+  let favoriteTeam = '';
+  try { favoriteTeam = localStorage.getItem('frozen-root-favorite') || ''; } catch (_) {}
   const prior = new Map();
   const finalGame = game => /final|complete|closed|game over/i.test(game.status || '');
   const canceled = game => /cancel|abandon/i.test(game.status || '');
@@ -93,9 +96,17 @@
       pick ? data.pickType(pick) + ' pick · ' + pick.team : (finalGame(game) ? 'No published pick' : 'Pick pending');
     const version = pick?.automated ? data.modelName(pick.modelVersion) : '';
     const time = timestamp(game.dateUTC || game.startUTC) || 'Time to be announced';
-    return '<article class="overview-game"><div class="overview-game-top"><span>' + escape(status) +
-      '</span><span>' + escape(time) + '</span></div><h3>' + escape(game.away) + ' <span>at</span> ' +
-      escape(game.home) + '</h3><p class="overview-game-pick">' + escape(label) + '</p>' +
+    const hasFavorite = isFavorite(sport, game);
+    const probability = pick?.automated && data.validProbability(pick.winProbability) && data.teamMatch(pick, game) ?
+      pick.team === game.away ? pick.winProbability : 1 - pick.winProbability : null;
+    const side = (key, sideLabel, share) => '<div class="card-team">' + data.teamMark(sport, game[key], game[key + 'TeamId']) +
+      '<span><small>' + sideLabel + '</small><b>' + escape(game[key]) + '</b></span>' +
+      (share === null ? '' : '<strong>' + data.percent(share) + '</strong>') + '</div>';
+    return '<article class="overview-game' + (hasFavorite ? ' favorite-game' : '') + '"><div class="overview-game-top"><span>' + escape(status) +
+      '</span><span>' + escape(time) + '</span></div><h3 class="sr-only">' + escape(game.away + ' at ' + game.home) + '</h3>' +
+      side('away', 'Away', probability) + side('home', 'Home', probability === null ? null : 1 - probability) +
+      (probability === null ? '' : data.probabilityBar(probability)) +
+      '<p class="overview-game-pick">' + escape(label) + (hasFavorite ? ' · Favorite team' : '') + '</p>' +
       (projected ? '<p class="overview-game-score">' + (pick.postStartLock ? 'Post-start projection' : 'Projected score') +
         ' <strong>' + escape(projected) + '</strong></p>' : '') +
       (actual ? '<p class="overview-game-score">Final score <strong>' + escape(actual) + '</strong></p>' : '') +
@@ -136,6 +147,7 @@
     if (view === 'finished') matching = sorted.filter(game => finalGame(game) && !canceled(game) && !delayed(game)).reverse();
     else if (view === 'today' || view === 'date') matching = sorted.filter(game => dayOf(game) === (view === 'today' ? today : selectedDate));
     else matching = sorted.filter(game => dayOf(game) >= today && !finalGame(game) && !canceled(game));
+    matching.sort((first, second) => Number(isFavorite(sport, second)) - Number(isFavorite(sport, first)));
     const stale = snapshot.stale || (sport === 'nfl' ? slate.endDate < today : slate.date && slate.date < today);
     const meta = [stale ? 'Showing the last available schedule.' : '', freshness(sport, snapshot, slate)].filter(Boolean).join(' ');
     const empty = stale && view !== 'finished' ? 'Awaiting the latest schedule.' :
@@ -148,8 +160,31 @@
         '<p class="overview-empty">' + escape(empty) + '</p>') + '</section>';
   }
 
+  function isFavorite(sport, game) {
+    return [game.home, game.away].some(name => sport + ':' + name === favoriteTeam);
+  }
+
+  function drawFavorites() {
+    const choices = new Map();
+    for (const [sport, config] of Object.entries(leagues)) {
+      for (const game of fixtures(leaguesOnScreen[sport]?.files[config.schedule])) {
+        for (const team of [game.home, game.away]) {
+          if (team && !/\btbd$/i.test(team)) choices.set(sport + ':' + team, config.label + ' · ' + team);
+        }
+      }
+    }
+    if (favoriteTeam && !choices.has(favoriteTeam)) {
+      const split = favoriteTeam.indexOf(':');
+      choices.set(favoriteTeam, favoriteTeam.slice(0, split).toUpperCase() + ' · ' + favoriteTeam.slice(split + 1));
+    }
+    favorite.replaceChildren(new Option('No favorite', ''), ...[...choices].sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([value, label]) => new Option(label, value)));
+    favorite.value = favoriteTeam;
+  }
+
   function draw() {
     if (!leaguesOnScreen) return;
+    drawFavorites();
     const today = window.FrozenRootSeason.localDate();
     byId('overviewDate').textContent = timestamp(today) + ' · Pacific calendar';
     byId('overviewRecords').innerHTML = Object.entries(leagues).map(([sport, config]) =>
@@ -189,6 +224,11 @@
     draw();
   });
   dateFilter.addEventListener('change', draw);
+  favorite.addEventListener('change', () => {
+    favoriteTeam = favorite.value;
+    try { localStorage.setItem('frozen-root-favorite', favoriteTeam); } catch (_) {}
+    draw();
+  });
   window.addEventListener('hashchange', refresh);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60 * 1000);

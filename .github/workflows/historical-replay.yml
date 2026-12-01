@@ -1,0 +1,62 @@
+name: Collect historical sports data and replay models
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/historical-replay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        sport: [mlb, nfl, nba, nhl]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore historical box-score cache
+        uses: actions/cache@v4
+        with:
+          path: .historical-boxscores
+          key: historical-boxscores-v1-${{ matrix.sport }}-${{ github.run_id }}
+          restore-keys: historical-boxscores-v1-${{ matrix.sport }}-
+      - name: Collect advanced history and compare the same games
+        env:
+          SPORT: ${{ matrix.sport }}
+        run: |
+          python scripts/collect_forecast_history.py --sport "$SPORT" --from-season 2022 --through-season 2025 \
+            --advanced --boxscore-cache .historical-boxscores --output "data/$SPORT-history.json"
+          python scripts/backtest_forecasts.py --sport "$SPORT" --input "data/$SPORT-history.json" \
+            --from-season 2023 --output "data/model-performance-$SPORT.json"
+      - name: Save reviewable replay artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-replay-${{ matrix.sport }}
+          path: data/*.json
+      - name: Publish the completed historical replay
+        if: github.ref == 'refs/heads/main'
+        env:
+          SPORT: ${{ matrix.sport }}
+        run: |
+          cp "data/model-performance-$SPORT.json" "model-performance-advanced-$SPORT.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "model-performance-advanced-$SPORT.json"
+          git commit -m "Publish $SPORT historical box-score replay"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 4))"
+          done
+          exit 1
