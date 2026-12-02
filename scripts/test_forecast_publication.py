@@ -10,7 +10,7 @@ from unittest.mock import patch
 import auto_mlb_picks as mlb
 import auto_sports_picks as sports
 from forecast_records import season_for_game, write_json
-from model_selection import apply_publication, choose_models, probability_calibration
+from model_selection import apply_publication, choose_models, probability_calibration, team_comparison
 from publication_status import record_stage
 
 
@@ -32,6 +32,20 @@ def mlb_game(away, home, state="Final"):
 
 
 class PublicationTest(unittest.TestCase):
+    def test_team_comparison_uses_latest_unique_finals_and_complete_box_score_windows(self):
+        def game(i, team, days):
+            return {"id": str(i), "date": NOW - timedelta(days=days), "home": team, "away": "Opponent",
+                    "home_score": 108, "away_score": 100,
+                    "advanced": {team: {"offRating": 110 + i, "effectiveFG": .5}}}
+        rows = [game(i, "Home", i) for i in (1, 2, 3)] + [game(i, "Away", i - 3) for i in (4, 5, 6)]
+        rows[0]["advanced"]["Home"].pop("effectiveFG")
+        duplicate = dict(rows[0])
+        late = dict(game(9, "Home", 0.25), final_at=NOW + timedelta(hours=1))
+        form = team_comparison([*rows, duplicate, late], "Home", "Away", NOW, "nba")
+        self.assertEqual([row["gameId"] for row in form["home"]["recent"]], ["1", "2", "3"])
+        self.assertEqual(form["away"]["recent"][0]["opponent"], "Opponent")
+        self.assertEqual(form["metrics"], {"offRating": {"home": 112, "away": 115, "games": 3}})
+
     def test_league_selection_requires_completed_holdout_and_independent_score_gain(self):
         def models(elo_accuracy, total_error):
             base = {"winnerGames": 250, "accuracy": .60, "brier": .23,

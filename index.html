@@ -20,6 +20,7 @@
     .patch-owner summary{cursor:pointer;color:var(--ice2);font-weight:700;font-size:13px}
   </style>
   <link rel="stylesheet" href="./arena.css?v=scoreboard-layout">
+  <link rel="stylesheet" href="./analytics.css?v=visual-stats">
 </head>
 <body>
 <a class="skip-content" href="#main-content">Skip to content</a>
@@ -152,6 +153,7 @@
         <h1 class="game-page-title" id="game-heading">Matchup</h1>
         <div id="gameSummary" class="game-summary" aria-live="polite">Loading game…</div>
         <div id="gameForecasts" class="game-forecast-grid"></div>
+        <div id="gameTeamComparison"></div>
       </section>
       <section class="page" id="page-method" aria-label="How Frozen Root predicts winners">
         <div class="eyebrow"><span class="line"></span> UNDER THE ICE / PREDICTION METHODOLOGY</div>
@@ -192,6 +194,7 @@
             <li>View automatic forecast factors and player reports on each matchup. Use System Status to check public feed health.</li>
             <li>Check league-specific model selection and score-model validation. Historical feature and player-availability coverage is reported on the AI Performance page.</li>
             <li>Replay 16,407 historical matchups across MLB, NFL, NBA and NHL with archived box-score inputs. Pregame player availability remains experimental while timestamped report coverage grows.</li>
+            <li>Explore interactive accuracy trends and model comparisons in AI Performance. Matchup pages show verified recent form and side-by-side team stats when both teams have coverage.</li>
           </ul>
         </article>
         <article class="panel frostpanel patch-release" aria-labelledby="release-30-title">
@@ -401,15 +404,41 @@
         <p class="season-archive-disclaimer">See <a href="#performance">AI Performance</a> for model results.</p>
       </section>
       <section class="page" id="page-performance" aria-labelledby="performance-heading">
-        <h1 class="subhero" id="performance-heading">AI <em>PERFORMANCE</em></h1>
-        <p class="muted">Winner accuracy uses correct picks divided by graded picks. Brier score measures probability error. Lower is better. Margin and total errors are shown in each sport's scoring units.</p>
+        <div class="analytics-header"><h1 id="performance-heading">AI Performance</h1><p>Published picks and historical model replays</p></div>
         <form id="modelPerformanceFilters" class="panel prediction-filters" aria-label="Filter model performance">
           <label>Historical data <select name="dataset"><option value="original">Original replay</option><option value="advanced">Archived box scores</option></select></label>
           <label>League <select name="league"><option value="">All leagues</option><option value="mlb">MLB</option><option value="nfl">NFL</option><option value="nba">NBA</option><option value="nhl">NHL</option></select></label>
           <label>Season <select name="season"><option value="">All seasons</option></select></label>
           <label>Model <select name="model"><option value="">All models</option></select></label>
         </form>
-        <div id="modelPerformance" class="model-performance" aria-live="polite"></div>
+        <div id="performanceSummary" class="performance-summary" aria-label="Performance summary">Loading performance…</div>
+        <div class="analytics-grid">
+          <section class="analytics-card" aria-labelledby="trend-heading">
+            <header>
+              <div><h2 id="trend-heading">Accuracy trend</h2><p id="accuracyTrendScope"></p></div>
+              <div class="analytics-controls">
+                <label><span class="sr-only">Trend source</span><select id="accuracyTrendMode"><option value="live">Published</option><option value="replay">Historical replay</option></select></label>
+                <label><span class="sr-only">Trend date range</span><select id="accuracyTrendRange"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="0">Full history</option></select></label>
+              </div>
+            </header>
+            <div id="accuracyTrendPlot"></div>
+            <p id="accuracyTrendDetail" class="accuracy-insight" role="status"></p>
+          </section>
+          <section class="analytics-card" aria-labelledby="model-compare-heading">
+            <header><div><h2 id="model-compare-heading">Model comparison</h2><p id="modelComparisonScope"></p></div></header>
+            <div class="analytics-controls analytics-compare-controls">
+              <label><span class="sr-only">Comparison and replay trend league</span><select id="comparisonLeague"></select></label>
+              <label><span class="sr-only">Replay cutoff</span><select id="comparisonCutoff"></select></label>
+              <label><span class="sr-only">Comparison metric</span><select id="comparisonMetric"><option value="accuracy">Accuracy</option><option value="brier">Brier score</option><option value="score">Score error</option></select></label>
+            </div>
+            <div id="modelComparisonPlot"></div>
+          </section>
+        </div>
+        <details id="detailedPerformance" class="analytics-card detailed-performance">
+          <summary>Detailed model results</summary>
+          <p class="insight-source">Winner accuracy counts correct picks divided by graded picks. Brier score measures probability error. Lower is better.</p>
+          <div id="modelPerformance" class="model-performance" aria-live="polite"></div>
+        </details>
       </section>
       <section class="page" id="page-status" aria-labelledby="status-heading">
         <h1 class="subhero" id="status-heading">SYSTEM <em>STATUS</em></h1>
@@ -447,7 +476,9 @@
 <script src="./auto-picks.js?v=prediction-details-v1"></script>
 <script src="./season-archive.js?v=prediction-details-v1"></script>
 <script src="./overview.js?v=scoreboard-layout"></script>
-<script src="./prediction-browser.js?v=scoreboard-layout"></script>
+<script src="./performance-visuals.js?v=visual-stats"></script>
+<script src="./team-form.js?v=visual-stats"></script>
+<script src="./prediction-browser.js?v=visual-stats"></script>
 <script src="./public-status.js?v=frozen-root-31"></script>
 </body>
 </html>

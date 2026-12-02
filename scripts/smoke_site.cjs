@@ -45,8 +45,24 @@ async function stageMatchups(page) {
   const pick = { id: 'layout-pick', gameId: game.id, date: day, dateUTC: game.dateUTC, team: game.away,
     opponent: game.home, home: game.home, away: game.away, status: 'pending', locked: true,
     projectedScore: { teamPoints: 116, opponentPoints: 109 } };
+  const earlier = days => new Date(Date.parse(day + 'T18:00:00Z') - days * 86400000).toISOString();
+  const past = (team, offset) => Array.from({ length: 3 }, (_, i) => {
+    const start = earlier(i + offset);
+    return { id: team + i, gameId: team + i, date: start.slice(0, 10), dateUTC: start, team, opponent: 'Verified opponent',
+      status: i % 2 === 0 ? 'win' : 'loss', resultVerifiedAt: new Date(Date.parse(start) + 10800000).toISOString(),
+      automated: true, locked: true, modelVersion: 'ensemble-v2', winProbability: .58,
+      actualScore: { teamPoints: i % 2 === 0 ? 110 : 95, opponentPoints: 100 } };
+  });
+  const teamHistory = [past(game.away, 2), past(game.home, 3)];
+  const recent = history => history.map(pick => ({ gameId: pick.gameId, start: pick.dateUTC, opponent: pick.opponent,
+    scored: pick.actualScore.teamPoints, allowed: pick.actualScore.opponentPoints }));
   const automatic = { picks: [{ ...pick, automated: true, winProbability: .68,
-    explanation: { factors: [{ feature: 'Offensive efficiency', contribution: -.2 }] } }] };
+    explanation: { factors: [{ feature: 'Offensive efficiency', contribution: -.2 }] },
+    teamComparison: { recordedAt: earlier(1), source: 'Verified box scores fixture',
+      away: { team: game.away, recent: recent(teamHistory[0]) },
+      home: { team: game.home, recent: recent(teamHistory[1]) },
+      metrics: { offRating: { away: 111, home: 104, games: 3 } } } },
+    ...teamHistory.flat(), ...past(scheduled.away, 3), ...past(scheduled.home, 4)] };
   const official = { picks: [{ ...pick, id: 'layout-official', analysis: 'Verified fixture for UI testing' }] };
   const files = { 'nba-schedule.json': schedule, 'auto-nba-picks.json': automatic, 'nba-picks.json': official };
   await Promise.all(Object.entries({ ...files, 'snapshot-nba.json': { sport: 'nba', schemaVersion: 1, files } })
@@ -113,6 +129,13 @@ async function main() {
     for (const text of ['68%', '32%', '116 – 109', '52 – 49', 'Offensive efficiency', 'Player availability']) {
       assert.ok((await matchup.innerText()).includes(text), text);
     }
+    await matchup.locator('.matchup-donut').waitFor();
+    const teamCompare = page.locator('#gameTeamComparison');
+    await teamCompare.locator('.team-metric', { hasText: 'Offensive efficiency' }).waitFor();
+    assert.match(await teamCompare.locator('.team-metric', { hasText: 'Offensive efficiency' }).innerText(), /Boston Celtics edge/);
+    assert.equal(await teamCompare.locator('.recent-side li').count(), 6);
+    await page.locator('#jumpTeamComparison').click();
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Team comparison');
     await page.getByRole('button', { name: 'Official Root' }).click();
     await page.locator('#matchup-forecast-1').waitFor();
     assert.equal(await matchup.isVisible(), false);
@@ -123,6 +146,8 @@ async function main() {
     await page.locator('#gameForecasts .matchup-scorecard').first().waitFor();
     assert.match(await page.locator('#gameForecasts').innerText(), /Win probabilities unavailable/);
     assert.match(await page.locator('#game-heading').innerText(), /Portland Trail Blazers at Phoenix Suns/);
+    await page.locator('#gameTeamComparison .team-metric', { hasText: 'Points scored' }).waitFor();
+    assert.equal(await page.locator('#gameTeamComparison .recent-side li').count(), 6);
 
     await page.locator('.frost-leagues a[href="#football"]').click();
     await page.locator('#page-football').waitFor({ state: 'visible' });
@@ -145,6 +170,22 @@ async function main() {
     await page.locator('#gameForecasts .matchup-scorecard').first().waitFor();
     await page.locator('.mobile-nav a[href="#performance"]').click();
     await page.locator('#page-performance').waitFor({ state: 'visible' });
+    await page.locator('#performanceSummary .performance-kpi').first().waitFor();
+    assert.equal(await page.locator('#performanceSummary .performance-kpi').count(), 4);
+    await page.locator('#modelPerformanceFilters select[name="league"]').selectOption('nba');
+    await page.locator('#accuracyTrendRange').selectOption('7');
+    const dots = page.locator('#accuracyTrendPlot button[data-point]');
+    assert.ok(await dots.count() >= 2);
+    await dots.first().focus();
+    assert.equal(await dots.first().getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('#accuracyTrendDetail').innerText(), /graded pick/);
+    await page.locator('#accuracyTrendMode').selectOption('replay');
+    await page.locator('#accuracyTrendPlot button[data-point]').first().waitFor();
+    assert.match(await page.locator('#accuracyTrendScope').innerText(), /NBA.*replay/);
+    await page.locator('#comparisonMetric').selectOption('brier');
+    assert.match(await page.locator('#modelComparisonPlot').innerText(), /Lower is better/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2), false);
+    await page.locator('#detailedPerformance > summary').click();
     await page.locator('#modelPerformance .model-performance-sport').first().waitFor();
     await page.locator('#modelPerformanceFilters select[name="league"]').selectOption('nfl');
     await page.locator('#modelPerformanceFilters select[name="season"]').selectOption('2026');
