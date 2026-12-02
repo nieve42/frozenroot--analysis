@@ -2,7 +2,7 @@
   "sport": "NHL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-02T05:20:11Z",
+  "lastUpdated": "2026-12-02T10:49:25Z",
   "picks": [
     {
       "id": "nhl-auto-401892539",
@@ -10184,7 +10184,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-30T08:17:31Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -10333,7 +10333,14 @@
           "projectedAwayScore": 2.9434812092692852,
           "activeModel": "experimental-score-v4"
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 5,
+        "opponentGoals": 4
+      },
+      "resultVerifiedOn": "2026-12-02",
+      "resultVerifiedAt": "2026-12-02T10:49:25Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892839",
@@ -10351,7 +10358,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-11-30T08:17:31Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -10490,7 +10497,14 @@
           "projectedAwayScore": 3.237825662677731,
           "activeModel": "experimental-score-v4"
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "resultVerifiedOn": "2026-12-02",
+      "resultVerifiedAt": "2026-12-02T10:49:25Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892840",
@@ -11174,16 +11188,16 @@
     }
   ],
   "modelDiagnostics": {
-    "graded": 7,
-    "brier": 0.2239850457142857,
-    "logLoss": 0.6394943500591059,
+    "graded": 9,
+    "brier": 0.22501056111111112,
+    "logLoss": 0.6418974752277631,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 5,
-        "meanProbability": 0.5606,
-        "winRate": 0.4
+        "games": 7,
+        "meanProbability": 0.5495571428571429,
+        "winRate": 0.5714285714285714
       },
       {
         "from": 0.6,
