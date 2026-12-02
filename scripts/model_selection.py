@@ -1,9 +1,10 @@
 """Select winner and score models with independent out-of-time checks."""
 import json
-from math import log
+from math import isfinite, log
 from statistics import mean
 
 import forecast_v4 as v4
+from forecast_v2 import known_history
 from forecast_v3 import METRICS
 from forecast_records import stamp
 
@@ -94,6 +95,52 @@ def rescale(probability, scale):
     return min(.99, .5 + (probability - .5) * scale) if scale != 1. else probability
 
 
+FORM_METRICS = {
+    "mlb": ("ops", "strikeoutWalk"),
+    "nfl": ("yardsPerPlay", "turnovers", "offEPA"),
+    "nba": ("offRating", "defRating", "effectiveFG"),
+    "nhl": ("shotShare", "savePct", "powerPlayPct"),
+}
+
+
+def team_comparison(rows, home, away, as_of, sport):
+    """Freeze verified team results and covered box-score averages at forecast time."""
+    history = sorted(known_history(rows, as_of, verified_finals=True),
+                     key=lambda row: row["date"], reverse=True)
+    source = "MLB Stats API finals and box scores" if sport == "mlb" else "ESPN finals and box scores"
+    if sport == "nfl":
+        source += ", with nflverse EPA where available"
+    snapshot = {"recordedAt": stamp(as_of), "source": source}
+    for side, team in (("away", away), ("home", home)):
+        recent = []
+        seen = set()
+        for row in history:
+            if team not in (row["away"], row["home"]):
+                continue
+            ident = str(row.get("id") or "")
+            if not ident or ident in seen:
+                continue
+            seen.add(ident)
+            role, other = ("home", "away") if row["home"] == team else ("away", "home")
+            recent.append({"gameId": ident, "start": stamp(row["date"]), "opponent": row[other],
+                           "scored": row[role + "_score"], "allowed": row[other + "_score"]})
+            if len(recent) == 5:
+                break
+        snapshot[side] = {"team": team, "recent": recent}
+    sample = min(len(snapshot["away"]["recent"]), len(snapshot["home"]["recent"]))
+    # Compare the same number of games. Require every game in that window to have the metric.
+    by_id = {str(row.get("id") or ""): row.get("advanced", {}) for row in history}
+    if sample >= 3:
+        for key in FORM_METRICS[sport]:
+            values = [[by_id[game["gameId"]].get(snapshot[side]["team"], {}).get(key)
+                       for game in snapshot[side]["recent"][:sample]] for side in ("away", "home")]
+            if all(type(value) in (int, float) and isfinite(value) for series in values for value in series):
+                snapshot.setdefault("metrics", {})[key] = {
+                    "away": round(mean(values[0]), 4), "home": round(mean(values[1]), 4), "games": sample,
+                }
+    return snapshot
+
+
 def publication_forecast(rows, home, away, as_of, sport, models, context, start, selection, entries,
                          *, neutral=False, postseason=False):
     features = v4.feature_state(rows, home, away, as_of, sport, start=start, neutral=neutral,
@@ -127,6 +174,7 @@ def publication_forecast(rows, home, away, as_of, sport, models, context, start,
                            "requestedWinner": selection[0], "evaluatedAt": stamp(as_of)},
         "usedAdvancedFeatures": list(features.coverage) if winner_key == "v3" else [],
         "explanation": {"factors": factors[:5]},
+        "teamComparison": team_comparison(rows, home, away, as_of, sport),
         "shadowPredictions": shadow,
     }
 

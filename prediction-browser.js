@@ -167,12 +167,15 @@
     const dataForGame = ui.matchup(sport, game, pick);
     const scores = (label, pair) => '<div class="breakdown-score"><span>' + label + '</span><strong>' +
       (pair ? pair.join(' – ') : '—') + '</strong></div>';
+    const chances = dataForGame.estimate === null ? '<p class="scorecard-odds-label">Win probabilities unavailable</p>' :
+      '<div class="matchup-chances"><span class="matchup-donut" aria-hidden="true" style="--away-share:' +
+      (100 * dataForGame.estimate).toFixed(2) + '%"></span><div><b>Pregame win chance</b><span>' +
+      data.percent(dataForGame.estimate) + ' · ' + data.percent(1 - dataForGame.estimate) + '</span></div></div>';
     return '<div class="matchup-scorecard" data-sport="' + sport + '"><header><span>' + leagues[sport].label +
       ' <i></i> Matchup</span>' + ui.stateBadge(dataForGame.state) + '</header>' + ui.duel(sport, dataForGame) +
-      (dataForGame.estimate === null ? '<p class="scorecard-odds-label">Win probabilities unavailable</p>' :
-        data.probabilityBar(dataForGame.estimate) + '<p class="scorecard-odds-label">Estimated win probability</p>') +
-      '<div class="breakdown-scores">' + scores(pick?.postStartLock ? 'Post-start projection' : 'Projected final score', dataForGame.projection) +
-      (dataForGame.live ? scores('Live score', dataForGame.live) : dataForGame.actual ? scores('Final score', dataForGame.actual) : '') + '</div></div>';
+      '<div class="breakdown-metrics">' + chances + '<div class="breakdown-scores">' +
+      scores(pick?.postStartLock ? 'Post-start projection' : 'Projected final score', dataForGame.projection) +
+      (dataForGame.live ? scores('Live score', dataForGame.live) : dataForGame.actual ? scores('Final score', dataForGame.actual) : '') + '</div></div></div>';
   }
 
   function forecastDetail(pick, game, index) {
@@ -246,7 +249,7 @@
   function gameSummary(game, picks) {
     const time = timestamp(game?.dateUTC || game?.startUTC || picks[0]?.dateUTC || picks[0]?.date, { year: true });
     return '<span>' + escape(time || 'Time to be announced') + '</span><div><span id="gameLinkStatus" role="status"></span>' +
-      '<button type="button" id="copyGameLink">Copy link</button></div>';
+      '<button type="button" id="jumpTeamComparison">Team comparison ↓</button><button type="button" id="copyGameLink">Copy link</button></div>';
   }
 
   function forecastTabs(picks) {
@@ -261,12 +264,14 @@
     const summary = byId('gameSummary');
     const heading = byId('game-heading');
     const forecasts = byId('gameForecasts');
+    const teamComparison = byId('gameTeamComparison');
     const sportLink = byId('gameSportLink');
     const backLink = byId('gameBackLink');
     backLink.href = previousRoute;
     backLink.textContent = previousRoute === '#history' ? '← Pick archive' : '← Games';
     heading.textContent = 'Game details';
     forecasts.replaceChildren();
+    teamComparison.replaceChildren();
     summary.textContent = 'Loading game…';
     sportLink.href = '#overview';
     sportLink.textContent = 'All sports';
@@ -308,6 +313,13 @@
     forecasts.innerHTML = picks.length ? forecastTabs(picks) + picks.map((pick, index) => forecastDetail(pick, game, index)).join('') :
       '<article class="game-forecast forecast-panel">' + matchupScorecard(sport, null, game) +
       '<section class="breakdown-factors"><h2>Prediction factors</h2><p>A pregame prediction has not been published for this matchup.</p></section></article>';
+    teamComparison.innerHTML = window.FrozenRootTeamForm.render(sport, game, first, value.picks, fromCard?.schedule || slate);
+    byId('jumpTeamComparison').addEventListener('click', () => {
+      const heading = teamComparison.querySelector('h2');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    });
     forecasts.querySelector('.forecast-tabs')?.addEventListener('click', event => {
       const button = event.target.closest('button[aria-controls]');
       if (!button) return;
@@ -536,6 +548,9 @@
     const options = [...keys].map(key => [key, replayName(key)]).sort((a, b) => a[1].localeCompare(b[1]));
     fillFilter(modelSelect, 'All models', options);
     const model = modelSelect.value;
+    window.FrozenRootPerformance.render({
+      groups, model, season, name: replayName, version: value => versionGroups.get(value) || value || 'unrecorded',
+    });
 
     performancePanel.innerHTML = groups.map(({ sport, valid, replay, live, shadow, windows, seasonPicks }) => {
       const { label } = leagues[sport];
