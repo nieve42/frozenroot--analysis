@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-02T05:20:11Z",
+  "generatedAt": "2026-12-02T05:40:31Z",
   "date": "2026-12-01",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -112,8 +112,8 @@
       "away": "Minnesota Wild",
       "home": "Anaheim Ducks",
       "status": "In Progress",
-      "awayScore": "3",
-      "homeScore": "3",
+      "awayScore": "4",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -126,7 +126,7 @@
       "away": "Vegas Golden Knights",
       "home": "Los Angeles Kings",
       "status": "In Progress",
-      "awayScore": "2",
+      "awayScore": "3",
       "homeScore": "3",
       "seasonId": 2026
     }
