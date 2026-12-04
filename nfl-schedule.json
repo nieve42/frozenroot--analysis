@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-03T21:35:46Z",
+  "generatedAt": "2026-12-04T09:43:32Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-07",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -14,9 +14,9 @@
       "postseason": false,
       "away": "Kansas City Chiefs",
       "home": "Los Angeles Rams",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "17",
+      "homeScore": "10",
       "seasonId": 2026
     },
     {
