@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-06T03:20:19Z",
+  "generatedAt": "2026-12-06T07:28:33Z",
   "date": "2026-12-05",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -139,7 +139,7 @@
       "postseason": false,
       "away": "Philadelphia Flyers",
       "home": "Minnesota Wild",
-      "status": "In Progress",
+      "status": "Final",
       "awayScore": "1",
       "homeScore": "2",
       "seasonId": 2026
@@ -153,9 +153,9 @@
       "postseason": false,
       "away": "Utah Mammoth",
       "home": "Los Angeles Kings",
-      "status": "In Progress",
-      "awayScore": "0",
-      "homeScore": "2",
+      "status": "Final",
+      "awayScore": "1",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -167,9 +167,9 @@
       "postseason": false,
       "away": "Dallas Stars",
       "home": "Vancouver Canucks",
-      "status": "In Progress",
-      "awayScore": "0",
-      "homeScore": "0",
+      "status": "Final",
+      "awayScore": "5",
+      "homeScore": "2",
       "seasonId": 2026
     }
   ],
