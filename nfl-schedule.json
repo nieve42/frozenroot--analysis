@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-06T16:41:26Z",
+  "generatedAt": "2026-12-06T19:18:11Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-07",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -28,7 +28,7 @@
       "postseason": false,
       "away": "San Francisco 49ers",
       "home": "New York Giants",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -42,7 +42,7 @@
       "postseason": false,
       "away": "Cincinnati Bengals",
       "home": "Cleveland Browns",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -56,7 +56,7 @@
       "postseason": false,
       "away": "Detroit Lions",
       "home": "Atlanta Falcons",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -70,7 +70,7 @@
       "postseason": false,
       "away": "Green Bay Packers",
       "home": "New Orleans Saints",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -84,7 +84,7 @@
       "postseason": false,
       "away": "Jacksonville Jaguars",
       "home": "Chicago Bears",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -98,7 +98,7 @@
       "postseason": false,
       "away": "Los Angeles Chargers",
       "home": "Tampa Bay Buccaneers",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -112,7 +112,7 @@
       "postseason": false,
       "away": "Washington Commanders",
       "home": "Tennessee Titans",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
