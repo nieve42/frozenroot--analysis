@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-07T08:04:51Z",
+  "generatedAt": "2026-12-07T21:20:30Z",
   "date": "2026-12-07",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Colorado Avalanche",
       "home": "New York Islanders",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "1",
       "seasonId": 2026
     },
     {
