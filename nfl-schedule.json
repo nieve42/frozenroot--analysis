@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-07T03:35:18Z",
+  "generatedAt": "2026-12-07T11:37:20Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-07",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -182,9 +182,9 @@
       "postseason": false,
       "away": "Houston Texans",
       "home": "Pittsburgh Steelers",
-      "status": "In Progress",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "10",
+      "homeScore": "13",
       "seasonId": 2026
     },
     {
