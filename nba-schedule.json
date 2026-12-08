@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-08T02:10:35Z",
+  "generatedAt": "2026-12-08T07:46:00Z",
   "date": "2026-12-07",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Miami Heat",
       "home": "Indiana Pacers",
-      "status": "In Progress",
-      "awayScore": "99",
-      "homeScore": "120",
+      "status": "Final",
+      "awayScore": "110",
+      "homeScore": "138",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Charlotte Hornets",
       "home": "Toronto Raptors",
-      "status": "In Progress",
-      "awayScore": "61",
-      "homeScore": "70",
+      "status": "Final",
+      "awayScore": "111",
+      "homeScore": "117",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Brooklyn Nets",
       "home": "Chicago Bulls",
-      "status": "Halftime",
-      "awayScore": "63",
-      "homeScore": "53",
+      "status": "Final",
+      "awayScore": "118",
+      "homeScore": "91",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Golden State Warriors",
       "home": "New Orleans Pelicans",
-      "status": "In Progress",
-      "awayScore": "47",
-      "homeScore": "42",
+      "status": "Final",
+      "awayScore": "120",
+      "homeScore": "119",
       "seasonId": 2026
     }
   ]
