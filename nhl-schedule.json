@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-07T21:51:07Z",
+  "generatedAt": "2026-12-08T07:40:25Z",
   "date": "2026-12-07",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Columbus Blue Jackets",
       "home": "Tampa Bay Lightning",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "3",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "New Jersey Devils",
       "home": "New York Rangers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "9",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Washington Capitals",
       "home": "Vancouver Canucks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "4",
+      "homeScore": "2",
       "seasonId": 2026
     }
   ],
