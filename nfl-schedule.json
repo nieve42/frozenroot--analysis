@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-07T21:09:30Z",
+  "generatedAt": "2026-12-08T02:05:34Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-07",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -196,7 +196,7 @@
       "postseason": false,
       "away": "Dallas Cowboys",
       "home": "Seattle Seahawks",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
