@@ -1,36 +1,7 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-09T06:50:48Z",
-  "date": "2026-12-08",
+  "generatedAt": "2026-12-09T12:52:22Z",
+  "date": "2026-12-09",
   "dailyReset": "12:01 AM America/Los_Angeles",
-  "games": [
-    {
-      "id": "401937079",
-      "dateUTC": "2026-12-09T00:00Z",
-      "awayTeamId": "2",
-      "homeTeamId": "1",
-      "neutralSite": false,
-      "postseason": false,
-      "away": "Boston Celtics",
-      "home": "Atlanta Hawks",
-      "status": "Final",
-      "awayScore": "111",
-      "homeScore": "97",
-      "seasonId": 2026
-    },
-    {
-      "id": "401937080",
-      "dateUTC": "2026-12-09T02:30Z",
-      "awayTeamId": "24",
-      "homeTeamId": "29",
-      "neutralSite": false,
-      "postseason": false,
-      "away": "San Antonio Spurs",
-      "home": "Memphis Grizzlies",
-      "status": "Final",
-      "awayScore": "109",
-      "homeScore": "91",
-      "seasonId": 2026
-    }
-  ]
+  "games": []
 }
