@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-09T05:42:01Z",
+  "generatedAt": "2026-12-09T06:51:57Z",
   "date": "2026-12-08",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -139,9 +139,9 @@
       "postseason": false,
       "away": "Seattle Kraken",
       "home": "San Jose Sharks",
-      "status": "In Progress",
+      "status": "Final",
       "awayScore": "4",
-      "homeScore": "4",
+      "homeScore": "5",
       "seasonId": 2026
     }
   ],
