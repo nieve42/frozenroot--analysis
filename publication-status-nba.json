@@ -1,13 +1,13 @@
 {
   "sport": "nba",
   "schedule": {
-    "updatedAt": "2026-12-09T23:05:55Z",
-    "checkedAt": "2026-12-09T23:05:55Z",
+    "updatedAt": "2026-12-10T04:15:00Z",
+    "checkedAt": "2026-12-10T04:15:00Z",
     "status": "success"
   },
   "results": {
-    "updatedAt": "2026-12-09T23:05:55Z",
-    "checkedAt": "2026-12-09T23:05:55Z",
+    "updatedAt": "2026-12-10T04:15:00Z",
+    "checkedAt": "2026-12-10T04:15:00Z",
     "status": "success"
   },
   "predictions": {
@@ -15,5 +15,5 @@
     "checkedAt": "2026-12-09T23:05:57Z",
     "status": "success"
   },
-  "lastRunAt": "2026-12-09T23:05:57Z"
+  "lastRunAt": "2026-12-10T04:15:00Z"
 }
