@@ -2,7 +2,7 @@
   "sport": "NFL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-08T13:17:27Z",
+  "lastUpdated": "2026-12-11T10:17:09Z",
   "picks": [
     {
       "id": "nfl-auto-401873010",
@@ -5640,7 +5640,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-08T13:17:26Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 22
@@ -5933,7 +5933,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 9,
+        "opponentPoints": 10
+      },
+      "resultVerifiedOn": "2026-12-11",
+      "resultVerifiedAt": "2026-12-11T10:17:09Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873110",
@@ -10281,16 +10288,16 @@
     }
   ],
   "modelDiagnostics": {
-    "graded": 14,
-    "brier": 0.2214974042857143,
-    "logLoss": 0.6350610445302042,
+    "graded": 15,
+    "brier": 0.22752572733333337,
+    "logLoss": 0.6472287921573988,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 11,
-        "meanProbability": 0.5462181818181818,
-        "winRate": 0.6363636363636364
+        "games": 12,
+        "meanProbability": 0.5472416666666667,
+        "winRate": 0.5833333333333334
       },
       {
         "from": 0.6,

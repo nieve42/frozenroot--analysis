@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-11T00:50:53Z",
+  "generatedAt": "2026-12-11T10:17:08Z",
   "startDate": "2026-12-08",
   "endDate": "2026-12-14",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -14,9 +14,9 @@
       "postseason": false,
       "away": "Minnesota Vikings",
       "home": "New England Patriots",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "10",
+      "homeScore": "9",
       "seasonId": 2026
     },
     {
