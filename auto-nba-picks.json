@@ -2,7 +2,7 @@
   "sport": "NBA",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-11T10:20:50Z",
+  "lastUpdated": "2026-12-12T04:17:26Z",
   "picks": [
     {
       "id": "nba-auto-401909088",
@@ -25997,7 +25997,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-11T10:20:50Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 113,
         "opponentPoints": 111
@@ -26288,20 +26288,27 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 94,
+        "opponentPoints": 84
+      },
+      "resultVerifiedOn": "2026-12-11",
+      "resultVerifiedAt": "2026-12-12T04:17:26Z",
+      "resultSource": "ESPN verified schedule"
     }
   ],
   "modelDiagnostics": {
-    "graded": 59,
-    "brier": 0.24952399949152543,
-    "logLoss": 0.6924172496306266,
+    "graded": 60,
+    "brier": 0.24915582633333333,
+    "logLoss": 0.6916766726135423,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 36,
-        "meanProbability": 0.5457055555555557,
-        "winRate": 0.4722222222222222
+        "games": 37,
+        "meanProbability": 0.5450945945945946,
+        "winRate": 0.4864864864864865
       },
       {
         "from": 0.6,

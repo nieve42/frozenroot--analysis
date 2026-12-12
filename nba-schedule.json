@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-12T01:10:36Z",
+  "generatedAt": "2026-12-12T04:17:25Z",
   "date": "2026-12-11",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "San Antonio Spurs",
       "home": "Boston Celtics",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "84",
+      "homeScore": "94",
       "seasonId": 2026
     }
   ]
