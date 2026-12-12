@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-12T20:48:35Z",
+  "generatedAt": "2026-12-12T23:42:25Z",
   "date": "2026-12-12",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Milwaukee Bucks",
       "home": "Memphis Grizzlies",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "75",
+      "homeScore": "88",
       "seasonId": 2026
     },
     {
