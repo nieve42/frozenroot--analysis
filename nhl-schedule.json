@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-13T17:36:12Z",
+  "generatedAt": "2026-12-13T23:26:57Z",
   "date": "2026-12-13",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Boston Bruins",
       "home": "Carolina Hurricanes",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "1",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Columbus Blue Jackets",
       "home": "New York Rangers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "1",
+      "homeScore": "0",
       "seasonId": 2026
     },
     {
