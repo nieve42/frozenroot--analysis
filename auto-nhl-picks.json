@@ -2,7 +2,7 @@
   "sport": "NHL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-13T09:42:22Z",
+  "lastUpdated": "2026-12-13T09:42:26Z",
   "picks": [
     {
       "id": "nhl-auto-401892539",
@@ -36849,6 +36849,1551 @@
           "savePct": {
             "away": 0.8706,
             "home": 0.9218,
+            "games": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "nhl-auto-401892926",
+      "sport": "NHL",
+      "gameId": "401892926",
+      "date": "2026-12-14",
+      "seasonId": 2026,
+      "dateUTC": "2026-12-14T19:00Z",
+      "team": "Ottawa Senators",
+      "opponent": "Buffalo Sabres",
+      "away": "Buffalo Sabres",
+      "home": "Ottawa Senators",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-12-13T09:42:26Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "modelVersion": "score-baseline-v2",
+      "winProbability": 0.5768,
+      "probabilityStatus": "experimental estimate",
+      "validation": {
+        "sampleGames": 124,
+        "trainingGames": 66,
+        "validationGames": 58,
+        "promoted": false,
+        "v2": {
+          "sampleGames": 124,
+          "trainingGames": 86,
+          "validationGames": 38,
+          "promoted": false,
+          "baseline": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.6734926282242139,
+            "brier": 0.24039471543360297
+          },
+          "candidate": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.677956449355982,
+            "brier": 0.242474786366922
+          },
+          "fallbackReason": "chronological-validation"
+        },
+        "boxscoreGames": 180,
+        "baseline": {
+          "accuracy": 0.6896551724137931,
+          "logLoss": 0.6408861690239255,
+          "brier": 0.22422831017443698
+        },
+        "candidate": {
+          "accuracy": 0.6379310344827587,
+          "logLoss": 0.6682789090569617,
+          "brier": 0.23771950974943318
+        },
+        "availableFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "activeModel": "score-baseline-v2"
+      },
+      "dataCoverage": {
+        "homeGames": 13,
+        "awayGames": 11,
+        "limited": false,
+        "availableAdvancedFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "usedAdvancedFeatures": [],
+        "historyDaysRequested": 25,
+        "historyDaysMissing": 0
+      },
+      "fallbackReason": null,
+      "rawScoreProjection": {
+        "home": 3.219,
+        "away": 2.755
+      },
+      "risk": "MODEL ESTIMATE",
+      "analysis": "The winner and score models were selected using league-specific historical comparisons. The displayed factors come from the selected winner model. Source-reported player availability remains separate from the public winner forecast.",
+      "pregameContext": {
+        "source": "ESPN game summary",
+        "reportedInjuries": [
+          {
+            "team": "Ottawa Senators",
+            "player": "Warren Foegele",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Ottawa Senators",
+            "player": "William Eklund",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Buffalo Sabres",
+            "player": "Mattias Samuelsson",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Buffalo Sabres",
+            "player": "Noah Ostlund",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Buffalo Sabres",
+            "player": "Matt Grzelcyk",
+            "status": "Injured Reserve"
+          }
+        ],
+        "availabilityReports": {
+          "home": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          },
+          "away": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          }
+        },
+        "note": "Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup.",
+        "recordedAt": "2026-12-13T09:42:26Z"
+      },
+      "homeTeamId": "14",
+      "awayTeamId": "2",
+      "shadowPredictions": {
+        "home": {
+          "pickedHome": true,
+          "homeWinProbability": 0.49473684210526314,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "home-team"
+        },
+        "elo": {
+          "pickedHome": true,
+          "homeWinProbability": 0.589885264123798,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "elo"
+        },
+        "v1": {
+          "pickedHome": true,
+          "homeWinProbability": null,
+          "projectedHomeScore": 3.216961105992052,
+          "projectedAwayScore": 2.7649296664063976,
+          "activeModel": "score-form-v1"
+        },
+        "v2": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5767764263067864,
+          "projectedHomeScore": 3.2189296935632803,
+          "projectedAwayScore": 2.7545984941805184,
+          "activeModel": "score-baseline-v2"
+        },
+        "v3": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5767764263067864,
+          "projectedHomeScore": 3.2189296935632803,
+          "projectedAwayScore": 2.7545984941805184,
+          "activeModel": "ensemble-v2"
+        },
+        "v4-form": {
+          "pickedHome": false,
+          "homeWinProbability": 0.35715777160935913,
+          "projectedHomeScore": 3.2189296935632803,
+          "projectedAwayScore": 2.7545984941805184,
+          "activeModel": "experimental-form-v4"
+        },
+        "v4-availability": {
+          "pickedHome": false,
+          "homeWinProbability": 0.48968412655765087,
+          "projectedHomeScore": 3.2189296935632803,
+          "projectedAwayScore": 2.7545984941805184,
+          "activeModel": "experimental-availability-v4"
+        },
+        "v4-score": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5767764263067864,
+          "projectedHomeScore": 2.8956462683235062,
+          "projectedAwayScore": 3.128718738767024,
+          "activeModel": "experimental-score-v4"
+        }
+      },
+      "rawWinProbability": 0.5768,
+      "calibrationGames": 0,
+      "scoreModelVersion": "team-scoring-v2",
+      "modelSelection": {
+        "winner": "v2",
+        "score": "v2",
+        "requestedWinner": "v2",
+        "evaluatedAt": "2026-12-13T09:42:26Z"
+      },
+      "explanation": {
+        "factors": [
+          {
+            "feature": "Scoring matchup",
+            "contribution": 0.30955
+          }
+        ]
+      },
+      "teamComparison": {
+        "recordedAt": "2026-12-13T09:42:26Z",
+        "source": "ESPN finals and box scores",
+        "away": {
+          "team": "Buffalo Sabres",
+          "recent": [
+            {
+              "gameId": "401892913",
+              "start": "2026-12-13T00:00:00Z",
+              "opponent": "Anaheim Ducks",
+              "scored": 3,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892894",
+              "start": "2026-12-11T00:00:00Z",
+              "opponent": "Edmonton Oilers",
+              "scored": 1,
+              "allowed": 3
+            },
+            {
+              "gameId": "401892876",
+              "start": "2026-12-07T01:00:00Z",
+              "opponent": "Seattle Kraken",
+              "scored": 3,
+              "allowed": 5
+            },
+            {
+              "gameId": "401892857",
+              "start": "2026-12-05T02:00:00Z",
+              "opponent": "Vancouver Canucks",
+              "scored": 6,
+              "allowed": 4
+            },
+            {
+              "gameId": "401892850",
+              "start": "2026-12-04T01:00:00Z",
+              "opponent": "Calgary Flames",
+              "scored": 4,
+              "allowed": 0
+            }
+          ]
+        },
+        "home": {
+          "team": "Ottawa Senators",
+          "recent": [
+            {
+              "gameId": "401892915",
+              "start": "2026-12-13T00:00:00Z",
+              "opponent": "Edmonton Oilers",
+              "scored": 0,
+              "allowed": 1
+            },
+            {
+              "gameId": "401892896",
+              "start": "2026-12-11T00:00:00Z",
+              "opponent": "Vegas Golden Knights",
+              "scored": 5,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892882",
+              "start": "2026-12-09T00:00:00Z",
+              "opponent": "Anaheim Ducks",
+              "scored": 6,
+              "allowed": 1
+            },
+            {
+              "gameId": "401892873",
+              "start": "2026-12-07T00:00:00Z",
+              "opponent": "Montreal Canadiens",
+              "scored": 2,
+              "allowed": 1
+            },
+            {
+              "gameId": "401892864",
+              "start": "2026-12-06T00:00:00Z",
+              "opponent": "Tampa Bay Lightning",
+              "scored": 4,
+              "allowed": 0
+            }
+          ]
+        },
+        "metrics": {
+          "shotShare": {
+            "away": 0.5039,
+            "home": 0.4602,
+            "games": 5
+          },
+          "savePct": {
+            "away": 0.8837,
+            "home": 0.9534,
+            "games": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "nhl-auto-401892927",
+      "sport": "NHL",
+      "gameId": "401892927",
+      "date": "2026-12-14",
+      "seasonId": 2026,
+      "dateUTC": "2026-12-15T00:00Z",
+      "team": "Florida Panthers",
+      "opponent": "Philadelphia Flyers",
+      "away": "Florida Panthers",
+      "home": "Philadelphia Flyers",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-12-13T09:42:26Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "modelVersion": "score-baseline-v2",
+      "winProbability": 0.5134,
+      "probabilityStatus": "experimental estimate",
+      "validation": {
+        "sampleGames": 124,
+        "trainingGames": 66,
+        "validationGames": 58,
+        "promoted": false,
+        "v2": {
+          "sampleGames": 124,
+          "trainingGames": 86,
+          "validationGames": 38,
+          "promoted": false,
+          "baseline": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.6734926282242139,
+            "brier": 0.24039471543360297
+          },
+          "candidate": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.677956449355982,
+            "brier": 0.242474786366922
+          },
+          "fallbackReason": "chronological-validation"
+        },
+        "boxscoreGames": 180,
+        "baseline": {
+          "accuracy": 0.6896551724137931,
+          "logLoss": 0.6408861690239255,
+          "brier": 0.22422831017443698
+        },
+        "candidate": {
+          "accuracy": 0.6379310344827587,
+          "logLoss": 0.6682789090569617,
+          "brier": 0.23771950974943318
+        },
+        "availableFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "activeModel": "score-baseline-v2"
+      },
+      "dataCoverage": {
+        "homeGames": 10,
+        "awayGames": 10,
+        "limited": false,
+        "availableAdvancedFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "usedAdvancedFeatures": [],
+        "historyDaysRequested": 25,
+        "historyDaysMissing": 0
+      },
+      "fallbackReason": null,
+      "rawScoreProjection": {
+        "home": 2.984,
+        "away": 3.064
+      },
+      "risk": "MODEL ESTIMATE",
+      "analysis": "The winner and score models were selected using league-specific historical comparisons. The displayed factors come from the selected winner model. Source-reported player availability remains separate from the public winner forecast.",
+      "pregameContext": {
+        "source": "ESPN game summary",
+        "reportedInjuries": [
+          {
+            "team": "Philadelphia Flyers",
+            "player": "Porter Martone",
+            "status": "Day-To-Day"
+          },
+          {
+            "team": "Philadelphia Flyers",
+            "player": "Dan Vladar",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Philadelphia Flyers",
+            "player": "Nikita Grebenkin",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Florida Panthers",
+            "player": "Matthew Tkachuk",
+            "status": "Day-To-Day"
+          },
+          {
+            "team": "Florida Panthers",
+            "player": "Lars Eller",
+            "status": "Out"
+          },
+          {
+            "team": "Florida Panthers",
+            "player": "Jonah Gadjovich",
+            "status": "Injured Reserve"
+          }
+        ],
+        "availabilityReports": {
+          "home": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          },
+          "away": {
+            "out": 1,
+            "doubtful": 0,
+            "questionable": 0
+          }
+        },
+        "note": "Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup.",
+        "recordedAt": "2026-12-13T09:42:26Z"
+      },
+      "homeTeamId": "15",
+      "awayTeamId": "26",
+      "shadowPredictions": {
+        "home": {
+          "pickedHome": true,
+          "homeWinProbability": 0.49473684210526314,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "home-team"
+        },
+        "elo": {
+          "pickedHome": false,
+          "homeWinProbability": 0.46383444775017746,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "elo"
+        },
+        "v1": {
+          "pickedHome": false,
+          "homeWinProbability": null,
+          "projectedHomeScore": 3.001526324588206,
+          "projectedAwayScore": 3.0511944353084606,
+          "activeModel": "score-form-v1"
+        },
+        "v2": {
+          "pickedHome": false,
+          "homeWinProbability": 0.486626391135008,
+          "projectedHomeScore": 2.9837769724403413,
+          "projectedAwayScore": 3.064037769173129,
+          "activeModel": "score-baseline-v2"
+        },
+        "v3": {
+          "pickedHome": false,
+          "homeWinProbability": 0.486626391135008,
+          "projectedHomeScore": 2.9837769724403413,
+          "projectedAwayScore": 3.064037769173129,
+          "activeModel": "ensemble-v2"
+        },
+        "v4-form": {
+          "pickedHome": true,
+          "homeWinProbability": 0.6095209209574844,
+          "projectedHomeScore": 2.9837769724403413,
+          "projectedAwayScore": 3.064037769173129,
+          "activeModel": "experimental-form-v4"
+        },
+        "v4-availability": {
+          "pickedHome": true,
+          "homeWinProbability": 0.6120804243957484,
+          "projectedHomeScore": 2.9837769724403413,
+          "projectedAwayScore": 3.064037769173129,
+          "activeModel": "experimental-availability-v4"
+        },
+        "v4-score": {
+          "pickedHome": false,
+          "homeWinProbability": 0.486626391135008,
+          "projectedHomeScore": 3.5931134163179856,
+          "projectedAwayScore": 3.63328752699308,
+          "activeModel": "experimental-score-v4"
+        }
+      },
+      "rawWinProbability": 0.5134,
+      "calibrationGames": 0,
+      "scoreModelVersion": "team-scoring-v2",
+      "modelSelection": {
+        "winner": "v2",
+        "score": "v2",
+        "requestedWinner": "v2",
+        "evaluatedAt": "2026-12-13T09:42:26Z"
+      },
+      "explanation": {
+        "factors": [
+          {
+            "feature": "Scoring matchup",
+            "contribution": -0.05351
+          }
+        ]
+      },
+      "teamComparison": {
+        "recordedAt": "2026-12-13T09:42:26Z",
+        "source": "ESPN finals and box scores",
+        "away": {
+          "team": "Florida Panthers",
+          "recent": [
+            {
+              "gameId": "401892916",
+              "start": "2026-12-13T00:00:00Z",
+              "opponent": "Detroit Red Wings",
+              "scored": 5,
+              "allowed": 4
+            },
+            {
+              "gameId": "401892898",
+              "start": "2026-12-11T00:00:00Z",
+              "opponent": "Pittsburgh Penguins",
+              "scored": 2,
+              "allowed": 0
+            },
+            {
+              "gameId": "401892883",
+              "start": "2026-12-09T00:00:00Z",
+              "opponent": "Boston Bruins",
+              "scored": 7,
+              "allowed": 3
+            },
+            {
+              "gameId": "401892860",
+              "start": "2026-12-05T18:00:00Z",
+              "opponent": "Montreal Canadiens",
+              "scored": 2,
+              "allowed": 4
+            },
+            {
+              "gameId": "401892843",
+              "start": "2026-12-04T00:00:00Z",
+              "opponent": "Toronto Maple Leafs",
+              "scored": 2,
+              "allowed": 1
+            }
+          ]
+        },
+        "home": {
+          "team": "Philadelphia Flyers",
+          "recent": [
+            {
+              "gameId": "401892906",
+              "start": "2026-12-12T00:00:00Z",
+              "opponent": "Calgary Flames",
+              "scored": 4,
+              "allowed": 0
+            },
+            {
+              "gameId": "401892887",
+              "start": "2026-12-09T00:00:00Z",
+              "opponent": "Winnipeg Jets",
+              "scored": 3,
+              "allowed": 4
+            },
+            {
+              "gameId": "401892868",
+              "start": "2026-12-06T01:00:00Z",
+              "opponent": "Minnesota Wild",
+              "scored": 1,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892847",
+              "start": "2026-12-04T00:30:00Z",
+              "opponent": "New York Islanders",
+              "scored": 2,
+              "allowed": 3
+            },
+            {
+              "gameId": "401892828",
+              "start": "2026-12-01T00:30:00Z",
+              "opponent": "Toronto Maple Leafs",
+              "scored": 2,
+              "allowed": 3
+            }
+          ]
+        },
+        "metrics": {
+          "shotShare": {
+            "away": 0.4756,
+            "home": 0.5299,
+            "games": 5
+          },
+          "savePct": {
+            "away": 0.9219,
+            "home": 0.8918,
+            "games": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "nhl-auto-401892928",
+      "sport": "NHL",
+      "gameId": "401892928",
+      "date": "2026-12-14",
+      "seasonId": 2026,
+      "dateUTC": "2026-12-15T00:30Z",
+      "team": "Edmonton Oilers",
+      "opponent": "Montreal Canadiens",
+      "away": "Edmonton Oilers",
+      "home": "Montreal Canadiens",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-12-13T09:42:26Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "modelVersion": "score-baseline-v2",
+      "winProbability": 0.5364,
+      "probabilityStatus": "experimental estimate",
+      "validation": {
+        "sampleGames": 124,
+        "trainingGames": 66,
+        "validationGames": 58,
+        "promoted": false,
+        "v2": {
+          "sampleGames": 124,
+          "trainingGames": 86,
+          "validationGames": 38,
+          "promoted": false,
+          "baseline": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.6734926282242139,
+            "brier": 0.24039471543360297
+          },
+          "candidate": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.677956449355982,
+            "brier": 0.242474786366922
+          },
+          "fallbackReason": "chronological-validation"
+        },
+        "boxscoreGames": 180,
+        "baseline": {
+          "accuracy": 0.6896551724137931,
+          "logLoss": 0.6408861690239255,
+          "brier": 0.22422831017443698
+        },
+        "candidate": {
+          "accuracy": 0.6379310344827587,
+          "logLoss": 0.6682789090569617,
+          "brier": 0.23771950974943318
+        },
+        "availableFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "activeModel": "score-baseline-v2"
+      },
+      "dataCoverage": {
+        "homeGames": 12,
+        "awayGames": 12,
+        "limited": false,
+        "availableAdvancedFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "usedAdvancedFeatures": [],
+        "historyDaysRequested": 25,
+        "historyDaysMissing": 0
+      },
+      "fallbackReason": null,
+      "rawScoreProjection": {
+        "home": 2.713,
+        "away": 2.931
+      },
+      "risk": "MODEL ESTIMATE",
+      "analysis": "The winner and score models were selected using league-specific historical comparisons. The displayed factors come from the selected winner model. Source-reported player availability remains separate from the public winner forecast.",
+      "pregameContext": {
+        "source": "ESPN game summary",
+        "reportedInjuries": [
+          {
+            "team": "Montreal Canadiens",
+            "player": "Kaiden Guhle",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Montreal Canadiens",
+            "player": "Ivan Demidov",
+            "status": "Out"
+          },
+          {
+            "team": "Montreal Canadiens",
+            "player": "Chris Kreider",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Edmonton Oilers",
+            "player": "Mattias Janmark",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Edmonton Oilers",
+            "player": "Zach Hyman",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Edmonton Oilers",
+            "player": "Filip Hallander",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Edmonton Oilers",
+            "player": "Frederik Andersen",
+            "status": "Injured Reserve"
+          }
+        ],
+        "availabilityReports": {
+          "home": {
+            "out": 1,
+            "doubtful": 0,
+            "questionable": 0
+          },
+          "away": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          }
+        },
+        "note": "Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup.",
+        "recordedAt": "2026-12-13T09:42:26Z"
+      },
+      "homeTeamId": "10",
+      "awayTeamId": "6",
+      "shadowPredictions": {
+        "home": {
+          "pickedHome": true,
+          "homeWinProbability": 0.49473684210526314,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "home-team"
+        },
+        "elo": {
+          "pickedHome": false,
+          "homeWinProbability": 0.44436489971421766,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "elo"
+        },
+        "v1": {
+          "pickedHome": false,
+          "homeWinProbability": null,
+          "projectedHomeScore": 2.7505977497184886,
+          "projectedAwayScore": 2.9296309099861353,
+          "activeModel": "score-form-v1"
+        },
+        "v2": {
+          "pickedHome": false,
+          "homeWinProbability": 0.46364566643023397,
+          "projectedHomeScore": 2.7128111856993287,
+          "projectedAwayScore": 2.9313227889855162,
+          "activeModel": "score-baseline-v2"
+        },
+        "v3": {
+          "pickedHome": false,
+          "homeWinProbability": 0.46364566643023397,
+          "projectedHomeScore": 2.7128111856993287,
+          "projectedAwayScore": 2.9313227889855162,
+          "activeModel": "ensemble-v2"
+        },
+        "v4-form": {
+          "pickedHome": false,
+          "homeWinProbability": 0.3562637122877931,
+          "projectedHomeScore": 2.7128111856993287,
+          "projectedAwayScore": 2.9313227889855162,
+          "activeModel": "experimental-form-v4"
+        },
+        "v4-availability": {
+          "pickedHome": false,
+          "homeWinProbability": 0.3493485942826143,
+          "projectedHomeScore": 2.7128111856993287,
+          "projectedAwayScore": 2.9313227889855162,
+          "activeModel": "experimental-availability-v4"
+        },
+        "v4-score": {
+          "pickedHome": false,
+          "homeWinProbability": 0.46364566643023397,
+          "projectedHomeScore": 3.166151189124155,
+          "projectedAwayScore": 4.020746010921496,
+          "activeModel": "experimental-score-v4"
+        }
+      },
+      "rawWinProbability": 0.5364,
+      "calibrationGames": 0,
+      "scoreModelVersion": "team-scoring-v2",
+      "modelSelection": {
+        "winner": "v2",
+        "score": "v2",
+        "requestedWinner": "v2",
+        "evaluatedAt": "2026-12-13T09:42:26Z"
+      },
+      "explanation": {
+        "factors": [
+          {
+            "feature": "Scoring matchup",
+            "contribution": -0.14567
+          }
+        ]
+      },
+      "teamComparison": {
+        "recordedAt": "2026-12-13T09:42:26Z",
+        "source": "ESPN finals and box scores",
+        "away": {
+          "team": "Edmonton Oilers",
+          "recent": [
+            {
+              "gameId": "401892915",
+              "start": "2026-12-13T00:00:00Z",
+              "opponent": "Ottawa Senators",
+              "scored": 1,
+              "allowed": 0
+            },
+            {
+              "gameId": "401892894",
+              "start": "2026-12-11T00:00:00Z",
+              "opponent": "Buffalo Sabres",
+              "scored": 3,
+              "allowed": 1
+            },
+            {
+              "gameId": "401892889",
+              "start": "2026-12-09T01:00:00Z",
+              "opponent": "Minnesota Wild",
+              "scored": 5,
+              "allowed": 1
+            },
+            {
+              "gameId": "401892874",
+              "start": "2026-12-07T00:00:00Z",
+              "opponent": "Chicago Blackhawks",
+              "scored": 4,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892851",
+              "start": "2026-12-04T01:00:00Z",
+              "opponent": "Washington Capitals",
+              "scored": 4,
+              "allowed": 2
+            }
+          ]
+        },
+        "home": {
+          "team": "Montreal Canadiens",
+          "recent": [
+            {
+              "gameId": "401892910",
+              "start": "2026-12-12T18:00:00Z",
+              "opponent": "Columbus Blue Jackets",
+              "scored": 5,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892895",
+              "start": "2026-12-11T00:00:00Z",
+              "opponent": "Anaheim Ducks",
+              "scored": 3,
+              "allowed": 4
+            },
+            {
+              "gameId": "401892881",
+              "start": "2026-12-09T00:00:00Z",
+              "opponent": "Vegas Golden Knights",
+              "scored": 3,
+              "allowed": 5
+            },
+            {
+              "gameId": "401892873",
+              "start": "2026-12-07T00:00:00Z",
+              "opponent": "Ottawa Senators",
+              "scored": 1,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892860",
+              "start": "2026-12-05T18:00:00Z",
+              "opponent": "Florida Panthers",
+              "scored": 4,
+              "allowed": 2
+            }
+          ]
+        },
+        "metrics": {
+          "shotShare": {
+            "away": 0.5379,
+            "home": 0.5413,
+            "games": 5
+          },
+          "savePct": {
+            "away": 0.9548,
+            "home": 0.8791,
+            "games": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "nhl-auto-401892929",
+      "sport": "NHL",
+      "gameId": "401892929",
+      "date": "2026-12-14",
+      "seasonId": 2026,
+      "dateUTC": "2026-12-15T02:00Z",
+      "team": "Colorado Avalanche",
+      "opponent": "Utah Mammoth",
+      "away": "Utah Mammoth",
+      "home": "Colorado Avalanche",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-12-13T09:42:26Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "modelVersion": "score-baseline-v2",
+      "winProbability": 0.5934,
+      "probabilityStatus": "experimental estimate",
+      "validation": {
+        "sampleGames": 124,
+        "trainingGames": 66,
+        "validationGames": 58,
+        "promoted": false,
+        "v2": {
+          "sampleGames": 124,
+          "trainingGames": 86,
+          "validationGames": 38,
+          "promoted": false,
+          "baseline": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.6734926282242139,
+            "brier": 0.24039471543360297
+          },
+          "candidate": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.677956449355982,
+            "brier": 0.242474786366922
+          },
+          "fallbackReason": "chronological-validation"
+        },
+        "boxscoreGames": 180,
+        "baseline": {
+          "accuracy": 0.6896551724137931,
+          "logLoss": 0.6408861690239255,
+          "brier": 0.22422831017443698
+        },
+        "candidate": {
+          "accuracy": 0.6379310344827587,
+          "logLoss": 0.6682789090569617,
+          "brier": 0.23771950974943318
+        },
+        "availableFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "activeModel": "score-baseline-v2"
+      },
+      "dataCoverage": {
+        "homeGames": 10,
+        "awayGames": 11,
+        "limited": false,
+        "availableAdvancedFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "usedAdvancedFeatures": [],
+        "historyDaysRequested": 25,
+        "historyDaysMissing": 0
+      },
+      "fallbackReason": null,
+      "rawScoreProjection": {
+        "home": 3.367,
+        "away": 2.8
+      },
+      "risk": "MODEL ESTIMATE",
+      "analysis": "The winner and score models were selected using league-specific historical comparisons. The displayed factors come from the selected winner model. Source-reported player availability remains separate from the public winner forecast.",
+      "pregameContext": {
+        "source": "ESPN game summary",
+        "reportedInjuries": [
+          {
+            "team": "Colorado Avalanche",
+            "player": "Brock Nelson",
+            "status": "Day-To-Day"
+          },
+          {
+            "team": "Colorado Avalanche",
+            "player": "Nathan MacKinnon",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Colorado Avalanche",
+            "player": "Zachary L'Heureux",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Colorado Avalanche",
+            "player": "Josh Manson",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Colorado Avalanche",
+            "player": "Mackenzie Blackwood",
+            "status": "Out"
+          },
+          {
+            "team": "Utah Mammoth",
+            "player": "Mikhail Sergachev",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Utah Mammoth",
+            "player": "Michael Carcone",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Utah Mammoth",
+            "player": "Maveric Lamoureux",
+            "status": "Injured Reserve"
+          }
+        ],
+        "availabilityReports": {
+          "home": {
+            "out": 1,
+            "doubtful": 0,
+            "questionable": 0
+          },
+          "away": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          }
+        },
+        "note": "Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup.",
+        "recordedAt": "2026-12-13T09:42:26Z"
+      },
+      "homeTeamId": "17",
+      "awayTeamId": "129764",
+      "shadowPredictions": {
+        "home": {
+          "pickedHome": true,
+          "homeWinProbability": 0.49473684210526314,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "home-team"
+        },
+        "elo": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5921658442498039,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "elo"
+        },
+        "v1": {
+          "pickedHome": true,
+          "homeWinProbability": null,
+          "projectedHomeScore": 3.3522231640865456,
+          "projectedAwayScore": 2.810143432984285,
+          "activeModel": "score-form-v1"
+        },
+        "v2": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5934158139198709,
+          "projectedHomeScore": 3.367352747071207,
+          "projectedAwayScore": 2.800196222360037,
+          "activeModel": "score-baseline-v2"
+        },
+        "v3": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5934158139198709,
+          "projectedHomeScore": 3.367352747071207,
+          "projectedAwayScore": 2.800196222360037,
+          "activeModel": "ensemble-v2"
+        },
+        "v4-form": {
+          "pickedHome": true,
+          "homeWinProbability": 0.6412892903485896,
+          "projectedHomeScore": 3.367352747071207,
+          "projectedAwayScore": 2.800196222360037,
+          "activeModel": "experimental-form-v4"
+        },
+        "v4-availability": {
+          "pickedHome": true,
+          "homeWinProbability": 0.6144104751075447,
+          "projectedHomeScore": 3.367352747071207,
+          "projectedAwayScore": 2.800196222360037,
+          "activeModel": "experimental-availability-v4"
+        },
+        "v4-score": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5934158139198709,
+          "projectedHomeScore": 3.5252767088723993,
+          "projectedAwayScore": 2.677504093967427,
+          "activeModel": "experimental-score-v4"
+        }
+      },
+      "rawWinProbability": 0.5934,
+      "calibrationGames": 0,
+      "scoreModelVersion": "team-scoring-v2",
+      "modelSelection": {
+        "winner": "v2",
+        "score": "v2",
+        "requestedWinner": "v2",
+        "evaluatedAt": "2026-12-13T09:42:26Z"
+      },
+      "explanation": {
+        "factors": [
+          {
+            "feature": "Scoring matchup",
+            "contribution": 0.3781
+          }
+        ]
+      },
+      "teamComparison": {
+        "recordedAt": "2026-12-13T09:42:26Z",
+        "source": "ESPN finals and box scores",
+        "away": {
+          "team": "Utah Mammoth",
+          "recent": [
+            {
+              "gameId": "401892917",
+              "start": "2026-12-13T00:00:00Z",
+              "opponent": "Chicago Blackhawks",
+              "scored": 7,
+              "allowed": 1
+            },
+            {
+              "gameId": "401892902",
+              "start": "2026-12-11T02:00:00Z",
+              "opponent": "St. Louis Blues",
+              "scored": 3,
+              "allowed": 1
+            },
+            {
+              "gameId": "401892869",
+              "start": "2026-12-06T03:00:00Z",
+              "opponent": "Los Angeles Kings",
+              "scored": 1,
+              "allowed": 4
+            },
+            {
+              "gameId": "401892853",
+              "start": "2026-12-04T03:00:00Z",
+              "opponent": "Vegas Golden Knights",
+              "scored": 1,
+              "allowed": 6
+            },
+            {
+              "gameId": "401892842",
+              "start": "2026-12-03T02:30:00Z",
+              "opponent": "Winnipeg Jets",
+              "scored": 6,
+              "allowed": 5
+            }
+          ]
+        },
+        "home": {
+          "team": "Colorado Avalanche",
+          "recent": [
+            {
+              "gameId": "401892919",
+              "start": "2026-12-13T02:00:00Z",
+              "opponent": "Washington Capitals",
+              "scored": 0,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892886",
+              "start": "2026-12-09T01:00:00Z",
+              "opponent": "St. Louis Blues",
+              "scored": 2,
+              "allowed": 5
+            },
+            {
+              "gameId": "401892877",
+              "start": "2026-12-07T18:00:00Z",
+              "opponent": "New York Islanders",
+              "scored": 2,
+              "allowed": 1
+            },
+            {
+              "gameId": "401892865",
+              "start": "2026-12-06T00:00:00Z",
+              "opponent": "New York Rangers",
+              "scored": 4,
+              "allowed": 3
+            },
+            {
+              "gameId": "401892845",
+              "start": "2026-12-04T00:00:00Z",
+              "opponent": "Detroit Red Wings",
+              "scored": 4,
+              "allowed": 0
+            }
+          ]
+        },
+        "metrics": {
+          "shotShare": {
+            "away": 0.4938,
+            "home": 0.5751,
+            "games": 5
+          },
+          "savePct": {
+            "away": 0.8903,
+            "home": 0.8837,
+            "games": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "nhl-auto-401892930",
+      "sport": "NHL",
+      "gameId": "401892930",
+      "date": "2026-12-14",
+      "seasonId": 2026,
+      "dateUTC": "2026-12-15T03:00Z",
+      "team": "San Jose Sharks",
+      "opponent": "Vancouver Canucks",
+      "away": "Vancouver Canucks",
+      "home": "San Jose Sharks",
+      "pickType": "moneyline",
+      "createdBy": "Frozen Root automated statistical model (not ChatGPT)",
+      "automated": true,
+      "locked": true,
+      "createdAt": "2026-12-13T09:42:26Z",
+      "status": "pending",
+      "projectedScore": {
+        "teamGoals": 4,
+        "opponentGoals": 3
+      },
+      "modelVersion": "score-baseline-v2",
+      "winProbability": 0.592,
+      "probabilityStatus": "experimental estimate",
+      "validation": {
+        "sampleGames": 124,
+        "trainingGames": 66,
+        "validationGames": 58,
+        "promoted": false,
+        "v2": {
+          "sampleGames": 124,
+          "trainingGames": 86,
+          "validationGames": 38,
+          "promoted": false,
+          "baseline": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.6734926282242139,
+            "brier": 0.24039471543360297
+          },
+          "candidate": {
+            "accuracy": 0.5789473684210527,
+            "logLoss": 0.677956449355982,
+            "brier": 0.242474786366922
+          },
+          "fallbackReason": "chronological-validation"
+        },
+        "boxscoreGames": 180,
+        "baseline": {
+          "accuracy": 0.6896551724137931,
+          "logLoss": 0.6408861690239255,
+          "brier": 0.22422831017443698
+        },
+        "candidate": {
+          "accuracy": 0.6379310344827587,
+          "logLoss": 0.6682789090569617,
+          "brier": 0.23771950974943318
+        },
+        "availableFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "activeModel": "score-baseline-v2"
+      },
+      "dataCoverage": {
+        "homeGames": 12,
+        "awayGames": 12,
+        "limited": false,
+        "availableAdvancedFeatures": [
+          "savePct",
+          "shotShare"
+        ],
+        "usedAdvancedFeatures": [],
+        "historyDaysRequested": 25,
+        "historyDaysMissing": 0
+      },
+      "fallbackReason": null,
+      "rawScoreProjection": {
+        "home": 3.634,
+        "away": 3.076
+      },
+      "risk": "MODEL ESTIMATE",
+      "analysis": "The winner and score models were selected using league-specific historical comparisons. The displayed factors come from the selected winner model. Source-reported player availability remains separate from the public winner forecast.",
+      "pregameContext": {
+        "source": "ESPN game summary",
+        "reportedInjuries": [
+          {
+            "team": "San Jose Sharks",
+            "player": "Igor Chernyshov",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "San Jose Sharks",
+            "player": "Quentin Musty",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "San Jose Sharks",
+            "player": "Kyle Keyser",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Vancouver Canucks",
+            "player": "Jake DeBrusk",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Vancouver Canucks",
+            "player": "Brendan Gallagher",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Vancouver Canucks",
+            "player": "Zeev Buium",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Vancouver Canucks",
+            "player": "Filip Chytil",
+            "status": "Injured Reserve"
+          },
+          {
+            "team": "Vancouver Canucks",
+            "player": "Guillaume Brisebois",
+            "status": "Injured Reserve"
+          }
+        ],
+        "availabilityReports": {
+          "home": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          },
+          "away": {
+            "out": 0,
+            "doubtful": 0,
+            "questionable": 0
+          }
+        },
+        "note": "Source-reported injuries only; empty does not mean healthy. Not a verified starting lineup.",
+        "recordedAt": "2026-12-13T09:42:26Z"
+      },
+      "homeTeamId": "18",
+      "awayTeamId": "22",
+      "shadowPredictions": {
+        "home": {
+          "pickedHome": true,
+          "homeWinProbability": 0.49473684210526314,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "home-team"
+        },
+        "elo": {
+          "pickedHome": true,
+          "homeWinProbability": 0.6415256909399317,
+          "projectedHomeScore": null,
+          "projectedAwayScore": null,
+          "activeModel": "elo"
+        },
+        "v1": {
+          "pickedHome": true,
+          "homeWinProbability": null,
+          "projectedHomeScore": 3.5991698064685766,
+          "projectedAwayScore": 3.063829014351685,
+          "activeModel": "score-form-v1"
+        },
+        "v2": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5919780130477126,
+          "projectedHomeScore": 3.634496973276256,
+          "projectedAwayScore": 3.07627432597964,
+          "activeModel": "score-baseline-v2"
+        },
+        "v3": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5919780130477126,
+          "projectedHomeScore": 3.634496973276256,
+          "projectedAwayScore": 3.07627432597964,
+          "activeModel": "ensemble-v2"
+        },
+        "v4-form": {
+          "pickedHome": true,
+          "homeWinProbability": 0.77705669532016,
+          "projectedHomeScore": 3.634496973276256,
+          "projectedAwayScore": 3.07627432597964,
+          "activeModel": "experimental-form-v4"
+        },
+        "v4-availability": {
+          "pickedHome": true,
+          "homeWinProbability": 0.8494040141040512,
+          "projectedHomeScore": 3.634496973276256,
+          "projectedAwayScore": 3.07627432597964,
+          "activeModel": "experimental-availability-v4"
+        },
+        "v4-score": {
+          "pickedHome": true,
+          "homeWinProbability": 0.5919780130477126,
+          "projectedHomeScore": 3.5363622855876606,
+          "projectedAwayScore": 2.1400118851158796,
+          "activeModel": "experimental-score-v4"
+        }
+      },
+      "rawWinProbability": 0.592,
+      "calibrationGames": 0,
+      "scoreModelVersion": "team-scoring-v2",
+      "modelSelection": {
+        "winner": "v2",
+        "score": "v2",
+        "requestedWinner": "v2",
+        "evaluatedAt": "2026-12-13T09:42:26Z"
+      },
+      "explanation": {
+        "factors": [
+          {
+            "feature": "Scoring matchup",
+            "contribution": 0.37215
+          }
+        ]
+      },
+      "teamComparison": {
+        "recordedAt": "2026-12-13T09:42:26Z",
+        "source": "ESPN finals and box scores",
+        "away": {
+          "team": "Vancouver Canucks",
+          "recent": [
+            {
+              "gameId": "401892920",
+              "start": "2026-12-13T03:00:00Z",
+              "opponent": "Los Angeles Kings",
+              "scored": 3,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892903",
+              "start": "2026-12-11T02:00:00Z",
+              "opponent": "Nashville Predators",
+              "scored": 1,
+              "allowed": 5
+            },
+            {
+              "gameId": "401892880",
+              "start": "2026-12-08T02:00:00Z",
+              "opponent": "Washington Capitals",
+              "scored": 2,
+              "allowed": 4
+            },
+            {
+              "gameId": "401892870",
+              "start": "2026-12-06T03:00:00Z",
+              "opponent": "Dallas Stars",
+              "scored": 2,
+              "allowed": 5
+            },
+            {
+              "gameId": "401892857",
+              "start": "2026-12-05T02:00:00Z",
+              "opponent": "Buffalo Sabres",
+              "scored": 4,
+              "allowed": 6
+            }
+          ]
+        },
+        "home": {
+          "team": "San Jose Sharks",
+          "recent": [
+            {
+              "gameId": "401892908",
+              "start": "2026-12-12T03:00:00Z",
+              "opponent": "Los Angeles Kings",
+              "scored": 5,
+              "allowed": 2
+            },
+            {
+              "gameId": "401892893",
+              "start": "2026-12-10T02:30:00Z",
+              "opponent": "Los Angeles Kings",
+              "scored": 3,
+              "allowed": 6
+            },
+            {
+              "gameId": "401892890",
+              "start": "2026-12-09T03:00:00Z",
+              "opponent": "Seattle Kraken",
+              "scored": 5,
+              "allowed": 4
+            },
+            {
+              "gameId": "401892871",
+              "start": "2026-12-06T20:00:00Z",
+              "opponent": "Pittsburgh Penguins",
+              "scored": 2,
+              "allowed": 3
+            },
+            {
+              "gameId": "401892855",
+              "start": "2026-12-05T00:00:00Z",
+              "opponent": "New York Islanders",
+              "scored": 3,
+              "allowed": 2
+            }
+          ]
+        },
+        "metrics": {
+          "shotShare": {
+            "away": 0.4781,
+            "home": 0.5459,
+            "games": 5
+          },
+          "savePct": {
+            "away": 0.8138,
+            "home": 0.8733,
             "games": 5
           }
         }
