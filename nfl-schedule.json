@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-13T09:41:46Z",
+  "generatedAt": "2026-12-13T23:19:20Z",
   "startDate": "2026-12-08",
   "endDate": "2026-12-14",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -28,9 +28,9 @@
       "postseason": false,
       "away": "Atlanta Falcons",
       "home": "Cleveland Browns",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "13",
+      "homeScore": "27",
       "seasonId": 2026
     },
     {
@@ -42,9 +42,9 @@
       "postseason": false,
       "away": "Chicago Bears",
       "home": "Miami Dolphins",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "29",
+      "homeScore": "23",
       "seasonId": 2026
     },
     {
@@ -56,9 +56,9 @@
       "postseason": false,
       "away": "Denver Broncos",
       "home": "New York Jets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "24",
+      "homeScore": "22",
       "seasonId": 2026
     },
     {
@@ -70,9 +70,9 @@
       "postseason": false,
       "away": "Houston Texans",
       "home": "Washington Commanders",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "19",
+      "homeScore": "22",
       "seasonId": 2026
     },
     {
@@ -84,9 +84,9 @@
       "postseason": false,
       "away": "Indianapolis Colts",
       "home": "Philadelphia Eagles",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "27",
+      "homeScore": "0",
       "seasonId": 2026
     },
     {
@@ -98,9 +98,9 @@
       "postseason": false,
       "away": "New Orleans Saints",
       "home": "Carolina Panthers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "35",
+      "homeScore": "52",
       "seasonId": 2026
     },
     {
@@ -112,9 +112,9 @@
       "postseason": false,
       "away": "Tampa Bay Buccaneers",
       "home": "Baltimore Ravens",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "33",
+      "homeScore": "32",
       "seasonId": 2026
     },
     {
@@ -126,9 +126,9 @@
       "postseason": false,
       "away": "Tennessee Titans",
       "home": "Detroit Lions",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "24",
+      "homeScore": "31",
       "seasonId": 2026
     },
     {
@@ -140,9 +140,9 @@
       "postseason": false,
       "away": "Kansas City Chiefs",
       "home": "Cincinnati Bengals",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "20",
+      "homeScore": "30",
       "seasonId": 2026
     },
     {
@@ -154,7 +154,7 @@
       "postseason": false,
       "away": "Los Angeles Chargers",
       "home": "Las Vegas Raiders",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -168,7 +168,7 @@
       "postseason": false,
       "away": "Los Angeles Rams",
       "home": "San Francisco 49ers",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -182,7 +182,7 @@
       "postseason": false,
       "away": "New York Giants",
       "home": "Seattle Seahawks",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
