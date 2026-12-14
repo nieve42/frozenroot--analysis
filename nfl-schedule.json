@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-13T23:19:20Z",
+  "generatedAt": "2026-12-14T00:58:33Z",
   "startDate": "2026-12-08",
   "endDate": "2026-12-14",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -154,9 +154,9 @@
       "postseason": false,
       "away": "Los Angeles Chargers",
       "home": "Las Vegas Raiders",
-      "status": "In Progress",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "41",
+      "homeScore": "18",
       "seasonId": 2026
     },
     {
@@ -168,9 +168,9 @@
       "postseason": false,
       "away": "Los Angeles Rams",
       "home": "San Francisco 49ers",
-      "status": "In Progress",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "12",
+      "homeScore": "27",
       "seasonId": 2026
     },
     {
@@ -182,9 +182,9 @@
       "postseason": false,
       "away": "New York Giants",
       "home": "Seattle Seahawks",
-      "status": "In Progress",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "10",
+      "homeScore": "38",
       "seasonId": 2026
     },
     {
