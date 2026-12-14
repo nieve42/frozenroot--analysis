@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-14T00:58:33Z",
+  "generatedAt": "2026-12-14T10:01:22Z",
   "startDate": "2026-12-08",
   "endDate": "2026-12-14",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -196,9 +196,9 @@
       "postseason": false,
       "away": "Buffalo Bills",
       "home": "Green Bay Packers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "40",
+      "homeScore": "37",
       "seasonId": 2026
     },
     {
