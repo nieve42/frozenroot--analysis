@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-15T04:54:55Z",
+  "generatedAt": "2026-12-15T05:02:57Z",
   "date": "2026-12-14",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -69,7 +69,7 @@
       "postseason": false,
       "away": "Vancouver Canucks",
       "home": "San Jose Sharks",
-      "status": "End of Period",
+      "status": "In Progress",
       "awayScore": "1",
       "homeScore": "3",
       "seasonId": 2026
