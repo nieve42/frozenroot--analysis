@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-15T04:24:56Z",
+  "generatedAt": "2026-12-15T04:54:55Z",
   "date": "2026-12-14",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Utah Mammoth",
       "home": "Colorado Avalanche",
-      "status": "In Progress",
-      "awayScore": "2",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "3",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -69,7 +69,7 @@
       "postseason": false,
       "away": "Vancouver Canucks",
       "home": "San Jose Sharks",
-      "status": "In Progress",
+      "status": "End of Period",
       "awayScore": "1",
       "homeScore": "3",
       "seasonId": 2026
