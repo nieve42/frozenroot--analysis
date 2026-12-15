@@ -2,7 +2,7 @@
   "sport": "NHL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-14T10:02:29Z",
+  "lastUpdated": "2026-12-15T04:24:57Z",
   "picks": [
     {
       "id": "nhl-auto-401892539",
@@ -36898,7 +36898,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-13T09:42:26Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -37180,7 +37180,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 3,
+        "opponentGoals": 4
+      },
+      "resultVerifiedOn": "2026-12-14",
+      "resultVerifiedAt": "2026-12-15T04:24:57Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892927",
@@ -37198,7 +37205,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-13T09:42:26Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -37485,7 +37492,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 3,
+        "opponentGoals": 4
+      },
+      "resultVerifiedOn": "2026-12-14",
+      "resultVerifiedAt": "2026-12-15T04:24:57Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892928",
@@ -37503,7 +37517,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-13T09:42:26Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -37795,7 +37809,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 1,
+        "opponentGoals": 4
+      },
+      "resultVerifiedOn": "2026-12-14",
+      "resultVerifiedAt": "2026-12-15T04:24:57Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892929",
@@ -41823,16 +41844,16 @@
     }
   ],
   "modelDiagnostics": {
-    "graded": 95,
-    "brier": 0.2382302457894737,
-    "logLoss": 0.6698122343672465,
+    "graded": 98,
+    "brier": 0.23995791948979592,
+    "logLoss": 0.67327672121914,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 73,
-        "meanProbability": 0.5455328767123288,
-        "winRate": 0.589041095890411
+        "games": 76,
+        "meanProbability": 0.5454013157894737,
+        "winRate": 0.5657894736842105
       },
       {
         "from": 0.6,
