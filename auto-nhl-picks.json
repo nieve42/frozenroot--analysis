@@ -2,7 +2,7 @@
   "sport": "NHL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-16T03:24:52Z",
+  "lastUpdated": "2026-12-16T09:54:08Z",
   "picks": [
     {
       "id": "nhl-auto-401892539",
@@ -40368,7 +40368,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-14T10:02:29Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -40653,7 +40653,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 2,
+        "opponentGoals": 1
+      },
+      "resultVerifiedOn": "2026-12-16",
+      "resultVerifiedAt": "2026-12-16T09:54:08Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892938",
@@ -40671,7 +40678,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-14T10:02:29Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -40942,7 +40949,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 2,
+        "opponentGoals": 8
+      },
+      "resultVerifiedOn": "2026-12-16",
+      "resultVerifiedAt": "2026-12-16T09:54:08Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892939",
@@ -40960,7 +40974,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-14T10:02:29Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -41270,7 +41284,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 3,
+        "opponentGoals": 2
+      },
+      "resultVerifiedOn": "2026-12-16",
+      "resultVerifiedAt": "2026-12-16T09:54:08Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892940",
@@ -41288,7 +41309,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-14T10:02:29Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -41583,7 +41604,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 2,
+        "opponentGoals": 3
+      },
+      "resultVerifiedOn": "2026-12-16",
+      "resultVerifiedAt": "2026-12-16T09:54:08Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892941",
@@ -41601,7 +41629,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-14T10:02:29Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -41896,7 +41924,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 1,
+        "opponentGoals": 3
+      },
+      "resultVerifiedOn": "2026-12-16",
+      "resultVerifiedAt": "2026-12-16T09:54:08Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892942",
@@ -43162,16 +43197,16 @@
     }
   ],
   "modelDiagnostics": {
-    "graded": 106,
-    "brier": 0.24178471226415094,
-    "logLoss": 0.6770642366863294,
+    "graded": 111,
+    "brier": 0.2432479863063063,
+    "logLoss": 0.6799951207808529,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 83,
-        "meanProbability": 0.5468156626506024,
-        "winRate": 0.5662650602409639
+        "games": 88,
+        "meanProbability": 0.5463284090909091,
+        "winRate": 0.5568181818181818
       },
       {
         "from": 0.6,
