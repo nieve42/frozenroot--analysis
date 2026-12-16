@@ -1,13 +1,13 @@
 {
   "sport": "nfl",
   "schedule": {
-    "updatedAt": "2026-12-16T17:58:53Z",
-    "checkedAt": "2026-12-16T17:58:53Z",
+    "updatedAt": "2026-12-16T18:31:11Z",
+    "checkedAt": "2026-12-16T18:31:11Z",
     "status": "success"
   },
   "results": {
-    "updatedAt": "2026-12-16T17:58:53Z",
-    "checkedAt": "2026-12-16T17:58:53Z",
+    "updatedAt": "2026-12-16T18:31:11Z",
+    "checkedAt": "2026-12-16T18:31:11Z",
     "status": "success"
   },
   "predictions": {
@@ -15,5 +15,5 @@
     "checkedAt": "2026-12-16T17:58:55Z",
     "status": "success"
   },
-  "lastRunAt": "2026-12-16T17:58:55Z"
+  "lastRunAt": "2026-12-16T18:31:11Z"
 }
