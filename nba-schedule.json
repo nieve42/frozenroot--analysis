@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-16T03:29:01Z",
+  "generatedAt": "2026-12-16T06:37:26Z",
   "date": "2026-12-15",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "San Antonio Spurs",
       "home": "Cleveland Cavaliers",
-      "status": "In Progress",
-      "awayScore": "105",
-      "homeScore": "105",
+      "status": "Final",
+      "awayScore": "117",
+      "homeScore": "113",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Denver Nuggets",
       "home": "Portland Trail Blazers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "112",
+      "homeScore": "99",
       "seasonId": 2026
     }
   ]
