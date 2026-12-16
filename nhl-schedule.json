@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-16T03:24:52Z",
+  "generatedAt": "2026-12-16T03:38:11Z",
   "date": "2026-12-15",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -112,7 +112,7 @@
       "away": "Seattle Kraken",
       "home": "Nashville Predators",
       "status": "In Progress",
-      "awayScore": "7",
+      "awayScore": "8",
       "homeScore": "2",
       "seasonId": 2026
     },
@@ -127,7 +127,7 @@
       "home": "Minnesota Wild",
       "status": "In Progress",
       "awayScore": "2",
-      "homeScore": "1",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -141,7 +141,7 @@
       "home": "Utah Mammoth",
       "status": "In Progress",
       "awayScore": "1",
-      "homeScore": "1",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
