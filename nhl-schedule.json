@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-16T21:42:32Z",
+  "generatedAt": "2026-12-17T02:22:48Z",
   "date": "2026-12-16",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "New York Rangers",
       "home": "Philadelphia Flyers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "End of Period",
+      "awayScore": "0",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "New York Islanders",
       "home": "Colorado Avalanche",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "0",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Vancouver Canucks",
       "home": "Anaheim Ducks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "0",
       "seasonId": 2026
     },
     {
