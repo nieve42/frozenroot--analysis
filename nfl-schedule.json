@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-17T22:49:53Z",
+  "generatedAt": "2026-12-18T01:30:52Z",
   "startDate": "2026-12-15",
   "endDate": "2026-12-21",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -14,7 +14,7 @@
       "postseason": false,
       "away": "San Francisco 49ers",
       "home": "Los Angeles Chargers",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
