@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-18T18:52:33Z",
+  "generatedAt": "2026-12-18T22:45:40Z",
   "date": "2026-12-18",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Chicago Blackhawks",
       "home": "Ottawa Senators",
-      "status": "In Progress",
-      "awayScore": "1",
-      "homeScore": "0",
+      "status": "Final",
+      "awayScore": "5",
+      "homeScore": "1",
       "seasonId": 2026
     },
     {
