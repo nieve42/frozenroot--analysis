@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-18T01:34:14Z",
+  "generatedAt": "2026-12-18T02:25:21Z",
   "date": "2026-12-17",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -14,8 +14,8 @@
       "away": "Portland Trail Blazers",
       "home": "Indiana Pacers",
       "status": "In Progress",
-      "awayScore": "70",
-      "homeScore": "59",
+      "awayScore": "103",
+      "homeScore": "95",
       "seasonId": 2026
     },
     {
@@ -28,8 +28,8 @@
       "away": "Dallas Mavericks",
       "home": "Philadelphia 76ers",
       "status": "In Progress",
-      "awayScore": "72",
-      "homeScore": "69",
+      "awayScore": "108",
+      "homeScore": "110",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Atlanta Hawks",
       "home": "Denver Nuggets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "17",
+      "homeScore": "25",
       "seasonId": 2026
     }
   ]
