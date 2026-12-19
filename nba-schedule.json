@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-19T01:25:48Z",
+  "generatedAt": "2026-12-19T06:21:09Z",
   "date": "2026-12-18",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Oklahoma City Thunder",
       "home": "Charlotte Hornets",
-      "status": "In Progress",
-      "awayScore": "65",
-      "homeScore": "66",
+      "status": "Final",
+      "awayScore": "109",
+      "homeScore": "121",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "New York Knicks",
       "home": "Washington Wizards",
-      "status": "Halftime",
-      "awayScore": "52",
-      "homeScore": "56",
+      "status": "Final",
+      "awayScore": "105",
+      "homeScore": "108",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Golden State Warriors",
       "home": "Toronto Raptors",
-      "status": "Halftime",
-      "awayScore": "49",
-      "homeScore": "54",
+      "status": "Final",
+      "awayScore": "112",
+      "homeScore": "115",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Utah Jazz",
       "home": "Boston Celtics",
-      "status": "In Progress",
-      "awayScore": "35",
-      "homeScore": "48",
+      "status": "Final",
+      "awayScore": "129",
+      "homeScore": "144",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Orlando Magic",
       "home": "Brooklyn Nets",
-      "status": "In Progress",
-      "awayScore": "35",
-      "homeScore": "45",
+      "status": "Final",
+      "awayScore": "101",
+      "homeScore": "97",
       "seasonId": 2026
     },
     {
@@ -83,9 +83,9 @@
       "postseason": false,
       "away": "Cleveland Cavaliers",
       "home": "Detroit Pistons",
-      "status": "In Progress",
-      "awayScore": "39",
-      "homeScore": "49",
+      "status": "Final",
+      "awayScore": "109",
+      "homeScore": "118",
       "seasonId": 2026
     },
     {
@@ -97,9 +97,9 @@
       "postseason": false,
       "away": "LA Clippers",
       "home": "Miami Heat",
-      "status": "In Progress",
-      "awayScore": "17",
-      "homeScore": "9",
+      "status": "Final",
+      "awayScore": "106",
+      "homeScore": "117",
       "seasonId": 2026
     },
     {
@@ -111,9 +111,9 @@
       "postseason": false,
       "away": "Houston Rockets",
       "home": "Memphis Grizzlies",
-      "status": "In Progress",
-      "awayScore": "15",
-      "homeScore": "5",
+      "status": "Final",
+      "awayScore": "131",
+      "homeScore": "104",
       "seasonId": 2026
     },
     {
@@ -125,9 +125,9 @@
       "postseason": false,
       "away": "Phoenix Suns",
       "home": "Milwaukee Bucks",
-      "status": "In Progress",
-      "awayScore": "21",
-      "homeScore": "18",
+      "status": "Final",
+      "awayScore": "119",
+      "homeScore": "113",
       "seasonId": 2026
     },
     {
@@ -139,9 +139,9 @@
       "postseason": false,
       "away": "Los Angeles Lakers",
       "home": "Minnesota Timberwolves",
-      "status": "In Progress",
-      "awayScore": "12",
-      "homeScore": "16",
+      "status": "Final",
+      "awayScore": "131",
+      "homeScore": "116",
       "seasonId": 2026
     },
     {
@@ -153,9 +153,9 @@
       "postseason": false,
       "away": "Sacramento Kings",
       "home": "New Orleans Pelicans",
-      "status": "In Progress",
-      "awayScore": "16",
-      "homeScore": "15",
+      "status": "Final",
+      "awayScore": "123",
+      "homeScore": "112",
       "seasonId": 2026
     },
     {
@@ -167,9 +167,9 @@
       "postseason": false,
       "away": "Chicago Bulls",
       "home": "San Antonio Spurs",
-      "status": "In Progress",
-      "awayScore": "12",
-      "homeScore": "12",
+      "status": "Final",
+      "awayScore": "111",
+      "homeScore": "107",
       "seasonId": 2026
     }
   ]
