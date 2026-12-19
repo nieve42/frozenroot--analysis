@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-19T18:23:40Z",
+  "generatedAt": "2026-12-19T22:05:54Z",
   "date": "2026-12-19",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Boston Bruins",
       "home": "New Jersey Devils",
-      "status": "In Progress",
-      "awayScore": "1",
-      "homeScore": "3",
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "5",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Calgary Flames",
       "home": "Florida Panthers",
-      "status": "In Progress",
-      "awayScore": "0",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "1",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Utah Mammoth",
       "home": "Edmonton Oilers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "1",
       "seasonId": 2026
     },
     {
