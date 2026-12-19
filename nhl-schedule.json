@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-19T02:07:11Z",
+  "generatedAt": "2026-12-19T07:52:13Z",
   "date": "2026-12-18",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -27,8 +27,8 @@
       "postseason": false,
       "away": "Nashville Predators",
       "home": "New York Rangers",
-      "status": "In Progress",
-      "awayScore": "3",
+      "status": "Final",
+      "awayScore": "5",
       "homeScore": "1",
       "seasonId": 2026
     },
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Detroit Red Wings",
       "home": "Philadelphia Flyers",
-      "status": "In Progress",
+      "status": "Final",
       "awayScore": "2",
-      "homeScore": "4",
+      "homeScore": "5",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Seattle Kraken",
       "home": "Pittsburgh Penguins",
-      "status": "In Progress",
-      "awayScore": "3",
-      "homeScore": "3",
+      "status": "Final",
+      "awayScore": "4",
+      "homeScore": "5",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Montreal Canadiens",
       "home": "Buffalo Sabres",
-      "status": "In Progress",
-      "awayScore": "2",
-      "homeScore": "0",
+      "status": "Final",
+      "awayScore": "3",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -83,9 +83,9 @@
       "postseason": false,
       "away": "Anaheim Ducks",
       "home": "Minnesota Wild",
-      "status": "In Progress",
+      "status": "Final",
       "awayScore": "2",
-      "homeScore": "1",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -97,9 +97,9 @@
       "postseason": false,
       "away": "Carolina Hurricanes",
       "home": "Colorado Avalanche",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "4",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -111,9 +111,9 @@
       "postseason": false,
       "away": "New York Islanders",
       "home": "Vegas Golden Knights",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "3",
+      "homeScore": "2",
       "seasonId": 2026
     }
   ],
