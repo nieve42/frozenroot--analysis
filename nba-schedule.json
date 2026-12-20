@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-20T01:09:56Z",
+  "generatedAt": "2026-12-20T06:28:28Z",
   "date": "2026-12-19",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Portland Trail Blazers",
       "home": "Charlotte Hornets",
-      "status": "In Progress",
-      "awayScore": "97",
-      "homeScore": "93",
+      "status": "Final",
+      "awayScore": "119",
+      "homeScore": "108",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Orlando Magic",
       "home": "Atlanta Hawks",
-      "status": "Halftime",
-      "awayScore": "50",
-      "homeScore": "57",
+      "status": "Final",
+      "awayScore": "91",
+      "homeScore": "99",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Chicago Bulls",
       "home": "Dallas Mavericks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "107",
+      "homeScore": "128",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Los Angeles Lakers",
       "home": "Denver Nuggets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "114",
+      "homeScore": "106",
       "seasonId": 2026
     }
   ]
