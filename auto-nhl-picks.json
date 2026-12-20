@@ -2,7 +2,7 @@
   "sport": "NHL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-20T17:44:23Z",
+  "lastUpdated": "2026-12-20T21:35:00Z",
   "picks": [
     {
       "id": "nhl-auto-401892539",
@@ -51433,7 +51433,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-19T13:47:43Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -51733,7 +51733,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 1,
+        "opponentGoals": 4
+      },
+      "resultVerifiedOn": "2026-12-20",
+      "resultVerifiedAt": "2026-12-20T21:35:00Z",
+      "resultSource": "ESPN verified schedule"
     },
     {
       "id": "nhl-auto-401892971",
@@ -55464,16 +55471,16 @@
     }
   ],
   "modelDiagnostics": {
-    "graded": 141,
-    "brier": 0.242067635035461,
-    "logLoss": 0.6775854699639914,
+    "graded": 142,
+    "brier": 0.24214327028169016,
+    "logLoss": 0.6777346069314675,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 110,
-        "meanProbability": 0.5488854545454546,
-        "winRate": 0.5727272727272728
+        "games": 111,
+        "meanProbability": 0.5484702702702703,
+        "winRate": 0.5675675675675675
       },
       {
         "from": 0.6,

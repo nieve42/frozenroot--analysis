@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-20T17:44:23Z",
+  "generatedAt": "2026-12-20T21:34:59Z",
   "date": "2026-12-20",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Philadelphia Flyers",
       "home": "Boston Bruins",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "4",
+      "homeScore": "1",
       "seasonId": 2026
     },
     {
