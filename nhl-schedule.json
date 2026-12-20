@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-20T00:55:41Z",
+  "generatedAt": "2026-12-20T01:11:53Z",
   "date": "2026-12-19",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -55,7 +55,7 @@
       "postseason": false,
       "away": "Tampa Bay Lightning",
       "home": "Toronto Maple Leafs",
-      "status": "End of Period",
+      "status": "In Progress",
       "awayScore": "2",
       "homeScore": "0",
       "seasonId": 2026
@@ -69,8 +69,8 @@
       "postseason": false,
       "away": "St. Louis Blues",
       "home": "Washington Capitals",
-      "status": "End of Period",
-      "awayScore": "0",
+      "status": "In Progress",
+      "awayScore": "1",
       "homeScore": "0",
       "seasonId": 2026
     },
@@ -83,7 +83,7 @@
       "postseason": false,
       "away": "Los Angeles Kings",
       "home": "Columbus Blue Jackets",
-      "status": "End of Period",
+      "status": "In Progress",
       "awayScore": "2",
       "homeScore": "1",
       "seasonId": 2026
@@ -97,7 +97,7 @@
       "postseason": false,
       "away": "Montreal Canadiens",
       "home": "Minnesota Wild",
-      "status": "End of Period",
+      "status": "In Progress",
       "awayScore": "2",
       "homeScore": "0",
       "seasonId": 2026
@@ -111,7 +111,7 @@
       "postseason": false,
       "away": "Dallas Stars",
       "home": "Winnipeg Jets",
-      "status": "End of Period",
+      "status": "In Progress",
       "awayScore": "1",
       "homeScore": "1",
       "seasonId": 2026
