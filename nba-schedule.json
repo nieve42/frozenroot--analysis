@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-20T18:30:55Z",
+  "generatedAt": "2026-12-20T22:29:12Z",
   "date": "2026-12-20",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Washington Wizards",
       "home": "Brooklyn Nets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "100",
+      "homeScore": "103",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Houston Rockets",
       "home": "Toronto Raptors",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "79",
+      "homeScore": "82",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Phoenix Suns",
       "home": "Memphis Grizzlies",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "57",
+      "homeScore": "59",
       "seasonId": 2026
     },
     {
