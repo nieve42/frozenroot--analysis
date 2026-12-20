@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-20T01:11:53Z",
+  "generatedAt": "2026-12-20T06:17:00Z",
   "date": "2026-12-19",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Tampa Bay Lightning",
       "home": "Toronto Maple Leafs",
-      "status": "In Progress",
-      "awayScore": "2",
-      "homeScore": "0",
+      "status": "Final",
+      "awayScore": "5",
+      "homeScore": "1",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "St. Louis Blues",
       "home": "Washington Capitals",
-      "status": "In Progress",
-      "awayScore": "1",
-      "homeScore": "0",
+      "status": "Final",
+      "awayScore": "5",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -83,9 +83,9 @@
       "postseason": false,
       "away": "Los Angeles Kings",
       "home": "Columbus Blue Jackets",
-      "status": "In Progress",
-      "awayScore": "2",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "5",
+      "homeScore": "6",
       "seasonId": 2026
     },
     {
@@ -97,9 +97,9 @@
       "postseason": false,
       "away": "Montreal Canadiens",
       "home": "Minnesota Wild",
-      "status": "In Progress",
-      "awayScore": "2",
-      "homeScore": "0",
+      "status": "Final",
+      "awayScore": "4",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -111,9 +111,9 @@
       "postseason": false,
       "away": "Dallas Stars",
       "home": "Winnipeg Jets",
-      "status": "In Progress",
-      "awayScore": "1",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -125,9 +125,9 @@
       "postseason": false,
       "away": "San Jose Sharks",
       "home": "Vancouver Canucks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "1",
       "seasonId": 2026
     }
   ],
