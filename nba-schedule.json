@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-21T01:22:42Z",
+  "generatedAt": "2026-12-21T02:13:48Z",
   "date": "2026-12-20",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Utah Jazz",
       "home": "Cleveland Cavaliers",
-      "status": "In Progress",
-      "awayScore": "108",
-      "homeScore": "112",
+      "status": "Final",
+      "awayScore": "115",
+      "homeScore": "119",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Sacramento Kings",
       "home": "Miami Heat",
-      "status": "In Progress",
-      "awayScore": "106",
-      "homeScore": "117",
+      "status": "Final",
+      "awayScore": "107",
+      "homeScore": "119",
       "seasonId": 2026
     },
     {
@@ -84,8 +84,8 @@
       "away": "Oklahoma City Thunder",
       "home": "Atlanta Hawks",
       "status": "In Progress",
-      "awayScore": "54",
-      "homeScore": "52",
+      "awayScore": "107",
+      "homeScore": "98",
       "seasonId": 2026
     },
     {
@@ -97,9 +97,9 @@
       "postseason": false,
       "away": "San Antonio Spurs",
       "home": "New Orleans Pelicans",
-      "status": "Halftime",
-      "awayScore": "53",
-      "homeScore": "47",
+      "status": "In Progress",
+      "awayScore": "93",
+      "homeScore": "82",
       "seasonId": 2026
     },
     {
@@ -111,9 +111,9 @@
       "postseason": false,
       "away": "Detroit Pistons",
       "home": "Boston Celtics",
-      "status": "In Progress",
-      "awayScore": "17",
-      "homeScore": "15",
+      "status": "Halftime",
+      "awayScore": "63",
+      "homeScore": "65",
       "seasonId": 2026
     },
     {
@@ -125,9 +125,9 @@
       "postseason": false,
       "away": "Golden State Warriors",
       "home": "Milwaukee Bucks",
-      "status": "In Progress",
-      "awayScore": "19",
-      "homeScore": "18",
+      "status": "Halftime",
+      "awayScore": "47",
+      "homeScore": "53",
       "seasonId": 2026
     },
     {
