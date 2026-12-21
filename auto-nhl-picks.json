@@ -2,7 +2,7 @@
   "sport": "NHL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-20T21:35:00Z",
+  "lastUpdated": "2026-12-21T01:15:22Z",
   "picks": [
     {
       "id": "nhl-auto-401892539",
@@ -51758,7 +51758,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-19T13:47:43Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -52063,7 +52063,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 4,
+        "opponentGoals": 1
+      },
+      "resultVerifiedOn": "2026-12-20",
+      "resultVerifiedAt": "2026-12-21T01:15:22Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892973",
@@ -52081,7 +52088,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-19T13:47:43Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamGoals": 4,
         "opponentGoals": 3
@@ -52376,7 +52383,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamGoals": 3,
+        "opponentGoals": 5
+      },
+      "resultVerifiedOn": "2026-12-20",
+      "resultVerifiedAt": "2026-12-21T01:15:22Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nhl-auto-401892972",
@@ -55471,16 +55485,16 @@
     }
   ],
   "modelDiagnostics": {
-    "graded": 142,
-    "brier": 0.24214327028169016,
-    "logLoss": 0.6777346069314675,
+    "graded": 144,
+    "brier": 0.24292760055555554,
+    "logLoss": 0.679318697963601,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 111,
-        "meanProbability": 0.5484702702702703,
-        "winRate": 0.5675675675675675
+        "games": 113,
+        "meanProbability": 0.5485469026548673,
+        "winRate": 0.5663716814159292
       },
       {
         "from": 0.6,
