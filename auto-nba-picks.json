@@ -2,7 +2,7 @@
   "sport": "NBA",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-21T02:13:49Z",
+  "lastUpdated": "2026-12-21T09:07:10Z",
   "picks": [
     {
       "id": "nba-auto-401909088",
@@ -46794,7 +46794,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-20T13:27:18Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 118,
         "opponentPoints": 111
@@ -47110,7 +47110,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 120,
+        "opponentPoints": 110
+      },
+      "resultVerifiedOn": "2026-12-21",
+      "resultVerifiedAt": "2026-12-21T09:07:10Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910155",
@@ -47128,7 +47135,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-20T13:27:19Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 110,
         "opponentPoints": 113
@@ -47435,7 +47442,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 96,
+        "opponentPoints": 109
+      },
+      "resultVerifiedOn": "2026-12-21",
+      "resultVerifiedAt": "2026-12-21T09:07:10Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910156",
@@ -47453,7 +47467,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-20T13:27:19Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 113,
         "opponentPoints": 110
@@ -47745,7 +47759,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 118,
+        "opponentPoints": 115
+      },
+      "resultVerifiedOn": "2026-12-21",
+      "resultVerifiedAt": "2026-12-21T09:07:10Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910157",
@@ -47763,7 +47784,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-20T13:27:20Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 114,
         "opponentPoints": 115
@@ -48074,7 +48095,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 116,
+        "opponentPoints": 101
+      },
+      "resultVerifiedOn": "2026-12-21",
+      "resultVerifiedAt": "2026-12-21T09:07:10Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910158",
@@ -48092,7 +48120,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-20T13:27:20Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 115,
         "opponentPoints": 110
@@ -48408,20 +48436,27 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 132,
+        "opponentPoints": 124
+      },
+      "resultVerifiedOn": "2026-12-21",
+      "resultVerifiedAt": "2026-12-21T09:07:10Z",
+      "resultSource": "ESPN public scoreboard"
     }
   ],
   "modelDiagnostics": {
-    "graded": 124,
-    "brier": 0.24303778153225805,
-    "logLoss": 0.6793603214817657,
+    "graded": 129,
+    "brier": 0.24198616837209302,
+    "logLoss": 0.6772285356600328,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 90,
-        "meanProbability": 0.5438255555555556,
-        "winRate": 0.4888888888888889
+        "games": 95,
+        "meanProbability": 0.5436357894736842,
+        "winRate": 0.5052631578947369
       },
       {
         "from": 0.6,
