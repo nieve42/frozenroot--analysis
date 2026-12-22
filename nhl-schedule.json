@@ -1,82 +1,9 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-22T07:31:22Z",
-  "date": "2026-12-21",
+  "generatedAt": "2026-12-22T15:30:48Z",
+  "date": "2026-12-22",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
-    {
-      "id": "401892978",
-      "dateUTC": "2026-12-21T19:00Z",
-      "awayTeamId": "23",
-      "homeTeamId": "21",
-      "neutralSite": false,
-      "postseason": false,
-      "away": "Washington Capitals",
-      "home": "Toronto Maple Leafs",
-      "status": "Final",
-      "awayScore": "3",
-      "homeScore": "0",
-      "seasonId": 2026
-    },
-    {
-      "id": "401892979",
-      "dateUTC": "2026-12-22T00:00Z",
-      "awayTeamId": "19",
-      "homeTeamId": "26",
-      "neutralSite": false,
-      "postseason": false,
-      "away": "St. Louis Blues",
-      "home": "Florida Panthers",
-      "status": "Final",
-      "awayScore": "7",
-      "homeScore": "5",
-      "seasonId": 2026
-    },
-    {
-      "id": "401892980",
-      "dateUTC": "2026-12-22T00:00Z",
-      "awayTeamId": "29",
-      "homeTeamId": "15",
-      "neutralSite": false,
-      "postseason": false,
-      "away": "Columbus Blue Jackets",
-      "home": "Philadelphia Flyers",
-      "status": "Final",
-      "awayScore": "4",
-      "homeScore": "3",
-      "seasonId": 2026
-    },
-    {
-      "id": "401892981",
-      "dateUTC": "2026-12-22T02:00Z",
-      "awayTeamId": "129764",
-      "homeTeamId": "22",
-      "neutralSite": false,
-      "postseason": false,
-      "away": "Utah Mammoth",
-      "home": "Vancouver Canucks",
-      "status": "Final",
-      "awayScore": "1",
-      "homeScore": "5",
-      "seasonId": 2026
-    },
-    {
-      "id": "401892982",
-      "dateUTC": "2026-12-22T03:00Z",
-      "awayTeamId": "7",
-      "homeTeamId": "37",
-      "neutralSite": false,
-      "postseason": false,
-      "away": "Carolina Hurricanes",
-      "home": "Vegas Golden Knights",
-      "status": "Final",
-      "awayScore": "1",
-      "homeScore": "4",
-      "seasonId": 2026
-    }
-  ],
-  "nextDate": "2026-12-22",
-  "upcomingGames": [
     {
       "id": "401892983",
       "dateUTC": "2026-12-23T00:00Z",
@@ -231,5 +158,7 @@
       "homeScore": null,
       "seasonId": 2026
     }
-  ]
+  ],
+  "nextDate": "2026-12-23",
+  "upcomingGames": []
 }
