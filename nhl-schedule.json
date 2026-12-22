@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-22T00:32:52Z",
+  "generatedAt": "2026-12-22T03:23:08Z",
   "date": "2026-12-21",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "St. Louis Blues",
       "home": "Florida Panthers",
-      "status": "In Progress",
-      "awayScore": "1",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "7",
+      "homeScore": "5",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Columbus Blue Jackets",
       "home": "Philadelphia Flyers",
-      "status": "In Progress",
-      "awayScore": "0",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "4",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Utah Mammoth",
       "home": "Vancouver Canucks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Carolina Hurricanes",
       "home": "Vegas Golden Knights",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "3",
       "seasonId": 2026
     }
   ],
