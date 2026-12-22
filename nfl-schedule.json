@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-21T19:01:36Z",
+  "generatedAt": "2026-12-22T01:29:29Z",
   "startDate": "2026-12-15",
   "endDate": "2026-12-21",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -224,7 +224,7 @@
       "postseason": false,
       "away": "New England Patriots",
       "home": "Kansas City Chiefs",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
