@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-23T02:28:55Z",
+  "generatedAt": "2026-12-23T02:38:09Z",
   "date": "2026-12-22",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -14,8 +14,8 @@
       "away": "Toronto Raptors",
       "home": "Washington Wizards",
       "status": "In Progress",
-      "awayScore": "93",
-      "homeScore": "96",
+      "awayScore": "100",
+      "homeScore": "106",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Detroit Pistons",
       "home": "Oklahoma City Thunder",
-      "status": "Halftime",
-      "awayScore": "69",
-      "homeScore": "60",
+      "status": "In Progress",
+      "awayScore": "79",
+      "homeScore": "65",
       "seasonId": 2026
     },
     {
