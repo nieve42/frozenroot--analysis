@@ -1,13 +1,13 @@
 {
   "sport": "nhl",
   "schedule": {
-    "updatedAt": "2026-12-23T21:55:42Z",
-    "checkedAt": "2026-12-23T21:55:42Z",
+    "updatedAt": "2026-12-24T02:36:20Z",
+    "checkedAt": "2026-12-24T02:36:20Z",
     "status": "success"
   },
   "results": {
-    "updatedAt": "2026-12-23T21:55:42Z",
-    "checkedAt": "2026-12-23T21:55:42Z",
+    "updatedAt": "2026-12-24T02:36:20Z",
+    "checkedAt": "2026-12-24T02:36:20Z",
     "status": "success"
   },
   "predictions": {
@@ -15,5 +15,5 @@
     "checkedAt": "2026-12-23T21:55:44Z",
     "status": "success"
   },
-  "lastRunAt": "2026-12-23T21:55:44Z"
+  "lastRunAt": "2026-12-24T02:36:20Z"
 }
