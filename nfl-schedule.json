@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-26T02:24:25Z",
+  "generatedAt": "2026-12-26T05:58:05Z",
   "startDate": "2026-12-22",
   "endDate": "2026-12-28",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -56,9 +56,9 @@
       "postseason": false,
       "away": "Los Angeles Rams",
       "home": "Seattle Seahawks",
-      "status": "In Progress",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "13",
+      "homeScore": "20",
       "seasonId": 2026
     },
     {
