@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-25T19:52:23Z",
+  "generatedAt": "2026-12-26T00:03:42Z",
   "startDate": "2026-12-22",
   "endDate": "2026-12-28",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -28,9 +28,9 @@
       "postseason": false,
       "away": "Green Bay Packers",
       "home": "Chicago Bears",
-      "status": "In Progress",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "19",
+      "homeScore": "21",
       "seasonId": 2026
     },
     {
@@ -42,7 +42,7 @@
       "postseason": false,
       "away": "Buffalo Bills",
       "home": "Denver Broncos",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
