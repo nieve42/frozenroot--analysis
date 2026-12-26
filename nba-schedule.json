@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-26T18:13:13Z",
+  "generatedAt": "2026-12-26T21:59:24Z",
   "date": "2026-12-26",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Portland Trail Blazers",
       "home": "Washington Wizards",
-      "status": "In Progress",
-      "awayScore": "4",
-      "homeScore": "5",
+      "status": "Final",
+      "awayScore": "113",
+      "homeScore": "123",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Charlotte Hornets",
       "home": "Atlanta Hawks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "72",
+      "homeScore": "71",
       "seasonId": 2026
     },
     {
