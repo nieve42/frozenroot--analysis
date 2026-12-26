@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-25T19:54:34Z",
+  "generatedAt": "2026-12-26T00:08:17Z",
   "date": "2026-12-25",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Miami Heat",
       "home": "Boston Celtics",
-      "status": "In Progress",
-      "awayScore": "5",
-      "homeScore": "11",
+      "status": "Final",
+      "awayScore": "85",
+      "homeScore": "131",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Philadelphia 76ers",
       "home": "Los Angeles Lakers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "End of Period",
+      "awayScore": "95",
+      "homeScore": "88",
       "seasonId": 2026
     },
     {
