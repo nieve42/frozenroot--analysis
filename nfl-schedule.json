@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-26T18:08:14Z",
+  "generatedAt": "2026-12-26T21:54:12Z",
   "startDate": "2026-12-22",
   "endDate": "2026-12-28",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -70,7 +70,7 @@
       "postseason": false,
       "away": "Cincinnati Bengals",
       "home": "Indianapolis Colts",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
