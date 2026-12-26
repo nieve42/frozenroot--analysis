@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-26T00:08:17Z",
+  "generatedAt": "2026-12-26T02:26:25Z",
   "date": "2026-12-25",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Philadelphia 76ers",
       "home": "Los Angeles Lakers",
-      "status": "End of Period",
-      "awayScore": "95",
-      "homeScore": "88",
+      "status": "Final",
+      "awayScore": "126",
+      "homeScore": "104",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Oklahoma City Thunder",
       "home": "Minnesota Timberwolves",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "52",
+      "homeScore": "56",
       "seasonId": 2026
     },
     {
