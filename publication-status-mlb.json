@@ -1,13 +1,13 @@
 {
   "sport": "mlb",
   "schedule": {
-    "updatedAt": "2026-12-26T02:25:23Z",
-    "checkedAt": "2026-12-26T02:25:23Z",
+    "updatedAt": "2026-12-26T06:00:43Z",
+    "checkedAt": "2026-12-26T06:00:43Z",
     "status": "success"
   },
   "results": {
-    "updatedAt": "2026-12-26T02:25:23Z",
-    "checkedAt": "2026-12-26T02:25:23Z",
+    "updatedAt": "2026-12-26T06:00:43Z",
+    "checkedAt": "2026-12-26T06:00:43Z",
     "status": "success"
   },
   "predictions": {
@@ -15,5 +15,5 @@
     "checkedAt": "2026-12-26T02:25:25Z",
     "status": "success"
   },
-  "lastRunAt": "2026-12-26T02:25:25Z"
+  "lastRunAt": "2026-12-26T06:00:43Z"
 }
