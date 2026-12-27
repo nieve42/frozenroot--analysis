@@ -2,7 +2,7 @@
   "sport": "NBA",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-27T01:37:09Z",
+  "lastUpdated": "2026-12-27T08:55:51Z",
   "picks": [
     {
       "id": "nba-auto-401909088",
@@ -60454,7 +60454,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-26T13:17:18Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 115,
         "opponentPoints": 110
@@ -60770,7 +60770,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 94,
+        "opponentPoints": 84
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-27T08:55:51Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910192",
@@ -60788,7 +60795,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-26T13:17:18Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 113,
         "opponentPoints": 114
@@ -61089,7 +61096,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 106,
+        "opponentPoints": 115
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-27T08:55:51Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910193",
@@ -61107,7 +61121,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-26T13:17:18Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 112,
         "opponentPoints": 111
@@ -61418,7 +61432,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 117,
+        "opponentPoints": 109
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-27T08:55:51Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910194",
@@ -61436,7 +61457,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-26T13:17:18Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 111,
         "opponentPoints": 102
@@ -61747,27 +61768,34 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 122,
+        "opponentPoints": 100
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-27T08:55:51Z",
+      "resultSource": "ESPN public scoreboard"
     }
   ],
   "modelDiagnostics": {
-    "graded": 166,
-    "brier": 0.24549371506024098,
-    "logLoss": 0.6842920541252082,
+    "graded": 170,
+    "brier": 0.24460548194117648,
+    "logLoss": 0.6824760163002729,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 120,
-        "meanProbability": 0.5447133333333334,
+        "games": 122,
+        "meanProbability": 0.5452418032786884,
         "winRate": 0.5
       },
       {
         "from": 0.6,
         "to": 0.7,
-        "games": 38,
-        "meanProbability": 0.6362447368421053,
-        "winRate": 0.5526315789473685
+        "games": 40,
+        "meanProbability": 0.6353625,
+        "winRate": 0.575
       },
       {
         "from": 0.7,
