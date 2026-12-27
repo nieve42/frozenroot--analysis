@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-26T21:54:12Z",
+  "generatedAt": "2026-12-27T01:33:00Z",
   "startDate": "2026-12-22",
   "endDate": "2026-12-28",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -70,9 +70,9 @@
       "postseason": false,
       "away": "Cincinnati Bengals",
       "home": "Indianapolis Colts",
-      "status": "In Progress",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "41",
+      "homeScore": "23",
       "seasonId": 2026
     },
     {
@@ -84,7 +84,7 @@
       "postseason": false,
       "away": "Washington Commanders",
       "home": "Minnesota Vikings",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
