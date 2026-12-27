@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-27T16:17:29Z",
+  "generatedAt": "2026-12-27T21:28:14Z",
   "date": "2026-12-27",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Oklahoma City Thunder",
       "home": "Houston Rockets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "43",
+      "homeScore": "43",
       "seasonId": 2026
     },
     {
