@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-27T01:42:57Z",
+  "generatedAt": "2026-12-27T07:12:00Z",
   "date": "2026-12-26",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,7 +13,7 @@
       "postseason": false,
       "away": "Tampa Bay Lightning",
       "home": "Florida Panthers",
-      "status": "In Progress",
+      "status": "Final",
       "awayScore": "1",
       "homeScore": "4",
       "seasonId": 2026
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "New York Islanders",
       "home": "Boston Bruins",
-      "status": "In Progress",
-      "awayScore": "1",
-      "homeScore": "3",
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "5",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "New Jersey Devils",
       "home": "Buffalo Sabres",
-      "status": "End of Period",
+      "status": "Final",
       "awayScore": "1",
-      "homeScore": "2",
+      "homeScore": "5",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Toronto Maple Leafs",
       "home": "Montreal Canadiens",
-      "status": "In Progress",
-      "awayScore": "1",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Pittsburgh Penguins",
       "home": "Carolina Hurricanes",
-      "status": "End of Period",
+      "status": "Final",
       "awayScore": "2",
-      "homeScore": "3",
+      "homeScore": "8",
       "seasonId": 2026
     },
     {
@@ -83,9 +83,9 @@
       "postseason": false,
       "away": "Detroit Red Wings",
       "home": "Nashville Predators",
-      "status": "End of Period",
-      "awayScore": "0",
-      "homeScore": "0",
+      "status": "Final",
+      "awayScore": "1",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -97,9 +97,9 @@
       "postseason": false,
       "away": "Winnipeg Jets",
       "home": "Minnesota Wild",
-      "status": "In Progress",
-      "awayScore": "2",
-      "homeScore": "0",
+      "status": "Final",
+      "awayScore": "3",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -111,9 +111,9 @@
       "postseason": false,
       "away": "Columbus Blue Jackets",
       "home": "Washington Capitals",
-      "status": "In Progress",
-      "awayScore": "3",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "4",
+      "homeScore": "6",
       "seasonId": 2026
     },
     {
@@ -125,9 +125,9 @@
       "postseason": false,
       "away": "Vancouver Canucks",
       "home": "Calgary Flames",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "1",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -139,9 +139,9 @@
       "postseason": false,
       "away": "Utah Mammoth",
       "home": "Los Angeles Kings",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "0",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -153,9 +153,9 @@
       "postseason": false,
       "away": "Vegas Golden Knights",
       "home": "San Jose Sharks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "3",
+      "homeScore": "4",
       "seasonId": 2026
     }
   ],
