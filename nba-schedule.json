@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-27T01:37:09Z",
+  "generatedAt": "2026-12-27T01:42:38Z",
   "date": "2026-12-26",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -70,8 +70,8 @@
       "away": "Toronto Raptors",
       "home": "Orlando Magic",
       "status": "In Progress",
-      "awayScore": "55",
-      "homeScore": "52",
+      "awayScore": "60",
+      "homeScore": "54",
       "seasonId": 2026
     },
     {
@@ -84,8 +84,8 @@
       "away": "Detroit Pistons",
       "home": "Chicago Bulls",
       "status": "In Progress",
-      "awayScore": "32",
-      "homeScore": "26",
+      "awayScore": "36",
+      "homeScore": "30",
       "seasonId": 2026
     },
     {
@@ -97,9 +97,9 @@
       "postseason": false,
       "away": "Phoenix Suns",
       "home": "Dallas Mavericks",
-      "status": "In Progress",
-      "awayScore": "24",
-      "homeScore": "24",
+      "status": "End of Period",
+      "awayScore": "29",
+      "homeScore": "29",
       "seasonId": 2026
     },
     {
