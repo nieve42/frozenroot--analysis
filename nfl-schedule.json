@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-27T16:15:01Z",
+  "generatedAt": "2026-12-27T20:45:15Z",
   "startDate": "2026-12-22",
   "endDate": "2026-12-28",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -98,7 +98,7 @@
       "postseason": false,
       "away": "Carolina Panthers",
       "home": "Pittsburgh Steelers",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -112,7 +112,7 @@
       "postseason": false,
       "away": "Tampa Bay Buccaneers",
       "home": "Atlanta Falcons",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -126,7 +126,7 @@
       "postseason": false,
       "away": "Arizona Cardinals",
       "home": "New Orleans Saints",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -140,7 +140,7 @@
       "postseason": false,
       "away": "Cleveland Browns",
       "home": "Baltimore Ravens",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -154,7 +154,7 @@
       "postseason": false,
       "away": "Los Angeles Chargers",
       "home": "Miami Dolphins",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
@@ -168,7 +168,7 @@
       "postseason": false,
       "away": "New England Patriots",
       "home": "New York Jets",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
