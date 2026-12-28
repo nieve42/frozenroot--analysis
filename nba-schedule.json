@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-28T02:12:39Z",
+  "generatedAt": "2026-12-28T02:14:07Z",
   "date": "2026-12-27",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -98,7 +98,7 @@
       "away": "Portland Trail Blazers",
       "home": "Detroit Pistons",
       "status": "In Progress",
-      "awayScore": "74",
+      "awayScore": "76",
       "homeScore": "92",
       "seasonId": 2026
     },
@@ -112,8 +112,8 @@
       "away": "Atlanta Hawks",
       "home": "San Antonio Spurs",
       "status": "In Progress",
-      "awayScore": "94",
-      "homeScore": "129",
+      "awayScore": "96",
+      "homeScore": "132",
       "seasonId": 2026
     },
     {
@@ -140,7 +140,7 @@
       "away": "Minnesota Timberwolves",
       "home": "Golden State Warriors",
       "status": "In Progress",
-      "awayScore": "16",
+      "awayScore": "19",
       "homeScore": "35",
       "seasonId": 2026
     },
@@ -154,8 +154,8 @@
       "away": "Philadelphia 76ers",
       "home": "LA Clippers",
       "status": "In Progress",
-      "awayScore": "5",
-      "homeScore": "3",
+      "awayScore": "9",
+      "homeScore": "5",
       "seasonId": 2026
     },
     {
@@ -168,8 +168,8 @@
       "away": "Memphis Grizzlies",
       "home": "Los Angeles Lakers",
       "status": "In Progress",
-      "awayScore": "2",
-      "homeScore": "1",
+      "awayScore": "5",
+      "homeScore": "2",
       "seasonId": 2026
     }
   ]
