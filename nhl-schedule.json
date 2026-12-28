@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-28T02:14:11Z",
+  "generatedAt": "2026-12-28T06:25:53Z",
   "date": "2026-12-27",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Dallas Stars",
       "home": "Montreal Canadiens",
-      "status": "In Progress",
+      "status": "Final",
       "awayScore": "2",
-      "homeScore": "2",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -69,7 +69,7 @@
       "postseason": false,
       "away": "Boston Bruins",
       "home": "New Jersey Devils",
-      "status": "In Progress",
+      "status": "Final",
       "awayScore": "4",
       "homeScore": "1",
       "seasonId": 2026
@@ -83,7 +83,7 @@
       "postseason": false,
       "away": "Ottawa Senators",
       "home": "New York Islanders",
-      "status": "In Progress",
+      "status": "Final",
       "awayScore": "1",
       "homeScore": "2",
       "seasonId": 2026
@@ -97,9 +97,9 @@
       "postseason": false,
       "away": "Colorado Avalanche",
       "home": "Anaheim Ducks",
-      "status": "In Progress",
-      "awayScore": "1",
-      "homeScore": "2",
+      "status": "Final",
+      "awayScore": "3",
+      "homeScore": "4",
       "seasonId": 2026
     }
   ],
