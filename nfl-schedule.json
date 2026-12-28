@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2026-12-28T01:12:01Z",
+  "generatedAt": "2026-12-28T02:12:51Z",
   "startDate": "2026-12-22",
   "endDate": "2026-12-28",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -210,7 +210,7 @@
       "postseason": false,
       "away": "Jacksonville Jaguars",
       "home": "Dallas Cowboys",
-      "status": "Scheduled",
+      "status": "In Progress",
       "awayScore": null,
       "homeScore": null,
       "seasonId": 2026
