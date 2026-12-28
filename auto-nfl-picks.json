@@ -2,7 +2,7 @@
   "sport": "NFL",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2026-12-27T08:53:21Z",
+  "lastUpdated": "2026-12-28T01:12:01Z",
   "picks": [
     {
       "id": "nfl-auto-401873010",
@@ -17438,7 +17438,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-22T08:58:25Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 24,
         "opponentPoints": 23
@@ -17738,7 +17738,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 6,
+        "opponentPoints": 16
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-28T01:12:01Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873146",
@@ -17756,7 +17763,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-22T08:58:25Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 22
@@ -18056,7 +18063,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 9,
+        "opponentPoints": 26
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-28T01:12:01Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873148",
@@ -18074,7 +18088,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-22T08:58:25Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 26,
         "opponentPoints": 21
@@ -18374,7 +18388,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 41,
+        "opponentPoints": 16
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-28T01:12:01Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873149",
@@ -18392,7 +18413,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-22T08:58:25Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 22
@@ -18692,7 +18713,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 23,
+        "opponentPoints": 20
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-28T01:12:01Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873150",
@@ -18710,7 +18738,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-22T08:58:26Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 24,
         "opponentPoints": 23
@@ -19010,7 +19038,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 20,
+        "opponentPoints": 22
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-28T01:12:01Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873151",
@@ -19028,7 +19063,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-22T08:58:26Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 21
@@ -19328,7 +19363,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 34,
+        "opponentPoints": 0
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-28T01:12:01Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873152",
@@ -19346,7 +19388,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-22T08:58:26Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 25,
         "opponentPoints": 24
@@ -19646,7 +19688,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 16,
+        "opponentPoints": 10
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-28T01:12:01Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873153",
@@ -19664,7 +19713,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-22T08:58:26Z",
-      "status": "pending",
+      "status": "loss",
       "projectedScore": {
         "teamPoints": 23,
         "opponentPoints": 22
@@ -19964,7 +20013,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 9,
+        "opponentPoints": 20
+      },
+      "resultVerifiedOn": "2026-12-27",
+      "resultVerifiedAt": "2026-12-28T01:12:01Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nfl-auto-401873154",
@@ -20604,16 +20660,16 @@
     }
   ],
   "modelDiagnostics": {
-    "graded": 50,
-    "brier": 0.2337766688,
-    "logLoss": 0.6602596545588475,
+    "graded": 58,
+    "brier": 0.2346984927586207,
+    "logLoss": 0.6621339138479915,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 39,
-        "meanProbability": 0.5515384615384615,
-        "winRate": 0.5641025641025641
+        "games": 47,
+        "meanProbability": 0.5485659574468085,
+        "winRate": 0.5531914893617021
       },
       {
         "from": 0.6,
