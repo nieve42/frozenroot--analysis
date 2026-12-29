@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-28T18:52:14Z",
+  "generatedAt": "2026-12-29T01:52:15Z",
   "date": "2026-12-28",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Vegas Golden Knights",
       "home": "Minnesota Wild",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "3",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Detroit Red Wings",
       "home": "Buffalo Sabres",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "End of Period",
+      "awayScore": "3",
+      "homeScore": "1",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Nashville Predators",
       "home": "Florida Panthers",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "End of Period",
+      "awayScore": "1",
+      "homeScore": "1",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Edmonton Oilers",
       "home": "Washington Capitals",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "End of Period",
+      "awayScore": "2",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Tampa Bay Lightning",
       "home": "Carolina Hurricanes",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "End of Period",
+      "awayScore": "1",
+      "homeScore": "5",
       "seasonId": 2026
     },
     {
@@ -83,9 +83,9 @@
       "postseason": false,
       "away": "San Jose Sharks",
       "home": "Winnipeg Jets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "End of Period",
+      "awayScore": "5",
+      "homeScore": "0",
       "seasonId": 2026
     },
     {
