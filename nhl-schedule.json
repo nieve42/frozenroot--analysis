@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-29T01:52:15Z",
+  "generatedAt": "2026-12-29T04:16:50Z",
   "date": "2026-12-28",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Detroit Red Wings",
       "home": "Buffalo Sabres",
-      "status": "End of Period",
-      "awayScore": "3",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "6",
+      "homeScore": "2",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Nashville Predators",
       "home": "Florida Panthers",
-      "status": "End of Period",
-      "awayScore": "1",
-      "homeScore": "1",
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Edmonton Oilers",
       "home": "Washington Capitals",
-      "status": "End of Period",
+      "status": "Final",
       "awayScore": "2",
-      "homeScore": "2",
+      "homeScore": "4",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Tampa Bay Lightning",
       "home": "Carolina Hurricanes",
-      "status": "End of Period",
-      "awayScore": "1",
-      "homeScore": "5",
+      "status": "Final",
+      "awayScore": "2",
+      "homeScore": "6",
       "seasonId": 2026
     },
     {
@@ -83,7 +83,7 @@
       "postseason": false,
       "away": "San Jose Sharks",
       "home": "Winnipeg Jets",
-      "status": "End of Period",
+      "status": "Final",
       "awayScore": "5",
       "homeScore": "0",
       "seasonId": 2026
@@ -97,9 +97,9 @@
       "postseason": false,
       "away": "Los Angeles Kings",
       "home": "Vancouver Canucks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "End of Period",
+      "awayScore": "1",
+      "homeScore": "2",
       "seasonId": 2026
     }
   ],
