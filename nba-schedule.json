@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-29T03:43:48Z",
+  "generatedAt": "2026-12-29T04:16:49Z",
   "date": "2026-12-28",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -42,8 +42,8 @@
       "away": "Golden State Warriors",
       "home": "Phoenix Suns",
       "status": "In Progress",
-      "awayScore": "70",
-      "homeScore": "88",
+      "awayScore": "97",
+      "homeScore": "107",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Minnesota Timberwolves",
       "home": "Denver Nuggets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "35",
+      "homeScore": "26",
       "seasonId": 2026
     }
   ]
