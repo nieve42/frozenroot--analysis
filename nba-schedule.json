@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-30T01:53:45Z",
+  "generatedAt": "2026-12-30T02:49:26Z",
   "date": "2026-12-29",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Chicago Bulls",
       "home": "Atlanta Hawks",
-      "status": "In Progress",
-      "awayScore": "74",
-      "homeScore": "77",
+      "status": "Final",
+      "awayScore": "111",
+      "homeScore": "112",
       "seasonId": 2026
     },
     {
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Orlando Magic",
       "home": "Charlotte Hornets",
-      "status": "In Progress",
-      "awayScore": "54",
-      "homeScore": "72",
+      "status": "Final",
+      "awayScore": "79",
+      "homeScore": "102",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "LA Clippers",
       "home": "Indiana Pacers",
-      "status": "In Progress",
-      "awayScore": "100",
-      "homeScore": "82",
+      "status": "Final",
+      "awayScore": "118",
+      "homeScore": "120",
       "seasonId": 2026
     },
     {
@@ -56,8 +56,8 @@
       "away": "Miami Heat",
       "home": "Dallas Mavericks",
       "status": "In Progress",
-      "awayScore": "27",
-      "homeScore": "47",
+      "awayScore": "66",
+      "homeScore": "80",
       "seasonId": 2026
     },
     {
@@ -70,8 +70,8 @@
       "away": "San Antonio Spurs",
       "home": "Memphis Grizzlies",
       "status": "In Progress",
-      "awayScore": "45",
-      "homeScore": "23",
+      "awayScore": "89",
+      "homeScore": "68",
       "seasonId": 2026
     },
     {
@@ -83,9 +83,9 @@
       "postseason": false,
       "away": "Milwaukee Bucks",
       "home": "Oklahoma City Thunder",
-      "status": "In Progress",
-      "awayScore": "41",
-      "homeScore": "47",
+      "status": "End of Period",
+      "awayScore": "77",
+      "homeScore": "88",
       "seasonId": 2026
     },
     {
