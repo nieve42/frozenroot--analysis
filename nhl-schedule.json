@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2026-12-30T15:57:36Z",
+  "generatedAt": "2026-12-30T21:21:03Z",
   "date": "2026-12-30",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -13,9 +13,9 @@
       "postseason": false,
       "away": "Washington Capitals",
       "home": "New York Islanders",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "0",
+      "homeScore": "0",
       "seasonId": 2026
     },
     {
