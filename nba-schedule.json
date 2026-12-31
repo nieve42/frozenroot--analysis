@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2026-12-31T02:50:50Z",
+  "generatedAt": "2026-12-31T06:35:29Z",
   "date": "2026-12-30",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -27,9 +27,9 @@
       "postseason": false,
       "away": "Washington Wizards",
       "home": "Toronto Raptors",
-      "status": "In Progress",
-      "awayScore": "87",
-      "homeScore": "100",
+      "status": "Final",
+      "awayScore": "100",
+      "homeScore": "113",
       "seasonId": 2026
     },
     {
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "Boston Celtics",
       "home": "Chicago Bulls",
-      "status": "In Progress",
-      "awayScore": "92",
-      "homeScore": "82",
+      "status": "Final",
+      "awayScore": "115",
+      "homeScore": "100",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Philadelphia 76ers",
       "home": "Phoenix Suns",
-      "status": "In Progress",
-      "awayScore": "42",
-      "homeScore": "42",
+      "status": "Final",
+      "awayScore": "117",
+      "homeScore": "123",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "New York Knicks",
       "home": "Utah Jazz",
-      "status": "In Progress",
-      "awayScore": "49",
-      "homeScore": "31",
+      "status": "Final",
+      "awayScore": "115",
+      "homeScore": "111",
       "seasonId": 2026
     },
     {
@@ -83,9 +83,9 @@
       "postseason": false,
       "away": "Houston Rockets",
       "home": "Golden State Warriors",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "105",
+      "homeScore": "106",
       "seasonId": 2026
     }
   ]
