@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2027-01-01T02:47:08Z",
+  "generatedAt": "2027-01-01T02:55:09Z",
   "date": "2026-12-31",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -98,8 +98,8 @@
       "away": "Los Angeles Lakers",
       "home": "New Orleans Pelicans",
       "status": "In Progress",
-      "awayScore": "86",
-      "homeScore": "76",
+      "awayScore": "92",
+      "homeScore": "80",
       "seasonId": 2026
     },
     {
@@ -112,8 +112,8 @@
       "away": "Miami Heat",
       "home": "Oklahoma City Thunder",
       "status": "In Progress",
-      "awayScore": "75",
-      "homeScore": "78",
+      "awayScore": "86",
+      "homeScore": "86",
       "seasonId": 2026
     },
     {
@@ -126,8 +126,8 @@
       "away": "New York Knicks",
       "home": "Phoenix Suns",
       "status": "In Progress",
-      "awayScore": "32",
-      "homeScore": "41",
+      "awayScore": "36",
+      "homeScore": "48",
       "seasonId": 2026
     }
   ]
