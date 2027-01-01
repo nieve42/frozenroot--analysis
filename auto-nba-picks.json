@@ -2,7 +2,7 @@
   "sport": "NBA",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2027-01-01T02:47:08Z",
+  "lastUpdated": "2027-01-01T11:15:10Z",
   "picks": [
     {
       "id": "nba-auto-401909088",
@@ -73812,7 +73812,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-31T15:21:34Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 115,
         "opponentPoints": 104
@@ -74085,7 +74085,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 116,
+        "opponentPoints": 111
+      },
+      "resultVerifiedOn": "2027-01-01",
+      "resultVerifiedAt": "2027-01-01T11:15:10Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910233",
@@ -74103,7 +74110,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-31T15:21:35Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 117,
         "opponentPoints": 109
@@ -74386,7 +74393,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 114,
+        "opponentPoints": 109
+      },
+      "resultVerifiedOn": "2027-01-01",
+      "resultVerifiedAt": "2027-01-01T11:15:10Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910234",
@@ -74404,7 +74418,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2026-12-31T15:21:35Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 111,
         "opponentPoints": 109
@@ -74692,20 +74706,27 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 121,
+        "opponentPoints": 102
+      },
+      "resultVerifiedOn": "2027-01-01",
+      "resultVerifiedAt": "2027-01-01T11:15:10Z",
+      "resultSource": "ESPN public scoreboard"
     }
   ],
   "modelDiagnostics": {
-    "graded": 207,
-    "brier": 0.23748719623188408,
-    "logLoss": 0.6675100037351898,
+    "graded": 210,
+    "brier": 0.23639149280952382,
+    "logLoss": 0.6652258100712739,
     "confidenceBins": [
       {
         "from": 0.5,
         "to": 0.6,
-        "games": 143,
-        "meanProbability": 0.54556993006993,
-        "winRate": 0.5244755244755245
+        "games": 145,
+        "meanProbability": 0.5456696551724138,
+        "winRate": 0.5310344827586206
       },
       {
         "from": 0.6,
@@ -74717,9 +74738,9 @@
       {
         "from": 0.7,
         "to": 0.8,
-        "games": 13,
-        "meanProbability": 0.7347461538461538,
-        "winRate": 0.8461538461538461
+        "games": 14,
+        "meanProbability": 0.7333428571428572,
+        "winRate": 0.8571428571428571
       }
     ]
   }
