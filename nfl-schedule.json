@@ -1,6 +1,6 @@
 {
   "source": "ESPN NFL public scoreboard",
-  "generatedAt": "2027-01-01T02:50:03Z",
+  "generatedAt": "2027-01-01T08:25:47Z",
   "startDate": "2026-12-29",
   "endDate": "2027-01-04",
   "weekReset": "Tuesday 12:01 AM America/Los_Angeles",
@@ -14,9 +14,9 @@
       "postseason": false,
       "away": "Baltimore Ravens",
       "home": "Cincinnati Bengals",
-      "status": "Halftime",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "30",
+      "homeScore": "37",
       "seasonId": 2026
     },
     {
