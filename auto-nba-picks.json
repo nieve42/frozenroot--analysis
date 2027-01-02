@@ -2,7 +2,7 @@
   "sport": "NBA",
   "source": "Frozen Root free statistical score-form-v1 model using ESPN historical final scores; no live ChatGPT analysis",
   "note": "Automatic pregame forecasts, permanently frozen after creation; official Root + user picks are kept separately and are never overwritten.",
-  "lastUpdated": "2027-01-01T11:15:13Z",
+  "lastUpdated": "2027-01-02T00:45:51Z",
   "picks": [
     {
       "id": "nba-auto-401909088",
@@ -74731,7 +74731,7 @@
       "automated": true,
       "locked": true,
       "createdAt": "2027-01-01T11:15:13Z",
-      "status": "pending",
+      "status": "win",
       "projectedScore": {
         "teamPoints": 112,
         "opponentPoints": 101
@@ -75066,7 +75066,14 @@
             "games": 5
           }
         }
-      }
+      },
+      "actualScore": {
+        "teamPoints": 120,
+        "opponentPoints": 101
+      },
+      "resultVerifiedOn": "2027-01-01",
+      "resultVerifiedAt": "2027-01-02T00:45:51Z",
+      "resultSource": "ESPN public scoreboard"
     },
     {
       "id": "nba-auto-401910236",
@@ -76805,9 +76812,9 @@
     }
   ],
   "modelDiagnostics": {
-    "graded": 210,
-    "brier": 0.23639149280952382,
-    "logLoss": 0.6652258100712739,
+    "graded": 211,
+    "brier": 0.23575313127962086,
+    "logLoss": 0.6638932050033287,
     "confidenceBins": [
       {
         "from": 0.5,
@@ -76819,9 +76826,9 @@
       {
         "from": 0.6,
         "to": 0.7,
-        "games": 51,
-        "meanProbability": 0.6378117647058823,
-        "winRate": 0.6078431372549019
+        "games": 52,
+        "meanProbability": 0.6386442307692307,
+        "winRate": 0.6153846153846154
       },
       {
         "from": 0.7,
