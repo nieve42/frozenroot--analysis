@@ -1,6 +1,6 @@
 {
   "source": "ESPN NHL public scoreboard",
-  "generatedAt": "2027-01-01T22:44:21Z",
+  "generatedAt": "2027-01-02T02:46:02Z",
   "date": "2027-01-01",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -41,9 +41,9 @@
       "postseason": false,
       "away": "New Jersey Devils",
       "home": "Anaheim Ducks",
-      "status": "End of Period",
+      "status": "Final",
       "awayScore": "1",
-      "homeScore": "0",
+      "homeScore": "3",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Philadelphia Flyers",
       "home": "San Jose Sharks",
-      "status": "End of Period",
+      "status": "Final",
       "awayScore": "2",
-      "homeScore": "0",
+      "homeScore": "1",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Minnesota Wild",
       "home": "Pittsburgh Penguins",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Final",
+      "awayScore": "5",
+      "homeScore": "2",
       "seasonId": 2026
     }
   ],
