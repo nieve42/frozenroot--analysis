@@ -1,6 +1,6 @@
 {
   "source": "ESPN NBA public scoreboard",
-  "generatedAt": "2027-01-02T00:45:50Z",
+  "generatedAt": "2027-01-02T02:45:27Z",
   "date": "2027-01-01",
   "dailyReset": "12:01 AM America/Los_Angeles",
   "games": [
@@ -28,8 +28,8 @@
       "away": "Orlando Magic",
       "home": "Detroit Pistons",
       "status": "In Progress",
-      "awayScore": "7",
-      "homeScore": "11",
+      "awayScore": "93",
+      "homeScore": "106",
       "seasonId": 2026
     },
     {
@@ -42,8 +42,8 @@
       "away": "LA Clippers",
       "home": "Toronto Raptors",
       "status": "In Progress",
-      "awayScore": "2",
-      "homeScore": "2",
+      "awayScore": "84",
+      "homeScore": "108",
       "seasonId": 2026
     },
     {
@@ -55,9 +55,9 @@
       "postseason": false,
       "away": "Philadelphia 76ers",
       "home": "Milwaukee Bucks",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "80",
+      "homeScore": "74",
       "seasonId": 2026
     },
     {
@@ -69,9 +69,9 @@
       "postseason": false,
       "away": "Dallas Mavericks",
       "home": "Houston Rockets",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "Halftime",
+      "awayScore": "64",
+      "homeScore": "47",
       "seasonId": 2026
     },
     {
@@ -83,9 +83,9 @@
       "postseason": false,
       "away": "Boston Celtics",
       "home": "Utah Jazz",
-      "status": "Scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "In Progress",
+      "awayScore": "10",
+      "homeScore": "6",
       "seasonId": 2026
     }
   ]
